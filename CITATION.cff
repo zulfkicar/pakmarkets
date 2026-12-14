@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite PakMarkets V1, the table ID and the original provider."
+title: "PakMarkets"
+authors:
+  - family-names: "Ali"
+    given-names: "Muhammad Zulfiqar"
+version: "V1"
+date-released: 2026-12-14
+url: "https://github.com/zulfkicar/pakmarkets/releases/tag/V1"
+abstract: "Pakistan financial data through September 2026. SHA-256 of SHA256SUMS.txt is 3697eb2641d51f0e764d6f2fc6044545d07e52eaeca7a9a48b48fc5afce1d121."
