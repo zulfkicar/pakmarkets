@@ -18,11 +18,15 @@ The observation cutoff is 30 September 2026. Coverage varies by series. Publishe
 
 ## 02   Record matching
 
-Stock code and trading date identify each quotation in the archive of 723 codes. A code can change hands, so a continuous series of quotes under one symbol may span different companies.
+Stock code and trading date identify each quotation in the archive of 723 codes. A code can change hands, so a continuous series of quotes under one symbol may span different companies. Prices are filed under the current code, while index and futures reports use the code printed at the time. A join on `symbol` therefore misses renamed companies. Shell prices appear under WAFI and Dawood Hercules prices under ENGROH.
+
+### Companies missing from the archive
+
+Most companies that left the exchange before 2017 are absent. No code in the archive has its last quotation between 2012 and 2016. In a comparison with PSX daily price files, about 34 of the 53 companies that traded in 2010, stopped before 2017 and were not simply renamed have no prices here. They include Unilever Pakistan, KASB Bank and Lafarge Pakistan Cement. The comparison starts in 2008, so earlier gaps have not been measured. Backtests on this archive have survivorship bias.
 
 The Pakistan Stock Exchange (PSX) membership reports use 27 worksheet names for 17 indices. Each report establishes membership on its own date. Changes between reports remain unknown.
 
-Futures codes can recur across contracts. The first and last request dates distinguish periods of use. For 213 codes covering 10,513 records, the underlying contract remains uncertain.
+Futures codes can recur across contracts. The first and last request dates give the overall span of a code and cannot separate its contracts. Of 2,852 listed periods, 1,913 last more than a year. For 213 codes covering 10,513 records, the underlying contract remains uncertain.
 
 The Karachi Interbank Offered Rate (KIBOR) series contains 45,126 quotes from 5,372 reports on 5,364 dates. Matching by date alone would combine separate reports on eight dates. The report number distinguishes them without implying a publication order. The tables retain the scale printed in each report.
 
@@ -37,9 +41,21 @@ The four groups below account for all 3,629,228 daily share quotations. A price 
 | Prices and volume passed the checks | 1,703,519 |
 | Missing, zero or negative price | 1,541,625 |
 | Prices outside the daily range | 357,024 |
-| Quote without recorded trading | 27,060 |
+| Valid prices without recorded trading | 27,060 |
 
-A quotation passes the full trading check when volume and all four prices are positive and the open and close fall between the low and high. Closing price indicators require only the relevant closes. Missing prices remain blank. A gap in the archive alone cannot establish a market closure.
+A quotation passes the full trading check when volume and all four prices are positive and the open and close fall between the low and high. Closing price indicators require only the relevant closes. The checks run in the order shown. Across all four groups, 1,577,434 quotations have zero volume.
+
+**In the daily share prices, zero means missing.** The open, high, low, close and average price columns contain no blanks. The low is 0 on 1,527,121 rows that have a positive close. Replace zeros with missing values before calculating ranges, minimums or averages. The indicator tables treat zeros as missing. The adjusted price table also leaves them blank in its adjusted columns, but its original price columns keep the zeros.
+
+A gap in the archive alone cannot establish a market closure.
+
+### Opening prices that repeat the previous close
+
+From June 1998 to December 2001 and from 6 May 2005 to 1 November 2013, `open` equals the previous close on more than 99% of traded rows with a price range. The provider's file contains the same values. Do not use `open` in these periods for overnight gaps, intraday returns or Garman-Klass volatility. This also accounts for 304,077 of the 357,024 rows counted above as outside the daily range.
+
+### Placeholder prices
+
+On 1 January 2002, 2003 and 2004, 5 August 2008 and 24 September 2008, the archive replaces the last price of some untraded shares with a round number, usually PKR 10. This affects about 980 quotations in 394 codes, and some placeholders persist for weeks. Nestlé Pakistan moves from PKR 1,464.41 to 10.00 and then 1,330.00 in August 2008. The default indicators include the resulting false returns. Exclude moves into and out of these prices.
 
 ### Orient Rental quotation correction
 
@@ -53,6 +69,8 @@ On 14 May 2024, the archive recorded a closing price of PKR 129.80 for Orient Re
 | Close · PKR | 129.80 | 6.90 |
 | Volume · shares | 6,048 | 1,500 |
 | Reference price · PKR | 129.82 | 6.99 |
+
+This entry is one reviewed example. The rest of the archive has not been screened in the same way, and at least 12 other closes from December 2008 to April 2009 fall far outside the day's range while the average price lies within it.
 
 One quotation can enter multiple rolling averages. Comparing 43 numerical outputs over 2,194 ORM records gives 94,342 cells. With paired nulls equal and NumPy isclose relative and absolute tolerances both 1e-10, 752 cells change across 41 rows. Exact comparison finds 1,040 changes across 293 rows. The correction was recorded on 5 October 2026. The records do not establish which figures were available to traders in 2024.
 
@@ -68,13 +86,23 @@ Lucky Cement split each share into five. From 21 to 25 April, the exchange suspe
 
 The pre-split close of PKR 1,751.45 equals PKR 350.29 per new share. On 28 April the shares closed at PKR 358.88, a gain of 2.45% for the same holding. Comparing the two quoted prices directly gives an apparent loss of 79.51%.
 
-The adjusted series covers 815,000 quotations for 146 stock codes and 1,265 corporate actions. Capital adjustments account for changes such as share splits. Distribution adjustments also account for cash payouts. The share series accounts for changes in units. Volume also reflects consolidations and capital reductions. Capital prices include priced rights. Each admitted event applies to earlier quotes for that provider code through the selected cutoff. Continuity breaks still constrain returns. Archive coverage starts in 1998. Assessed prices start on 11 November 2013 and returns on 12 November. Check retrospective_price_eligible and gross_return_eligible. The conservative_action_return column also excludes unresolved screened dates since the last trade. These retrospective factors have incomplete coverage and cannot certify information available at trading time.
+The adjusted series covers 815,000 quotations for 146 stock codes and 1,265 corporate actions. Capital adjustments account for changes such as share splits. Distribution adjustments also account for cash payouts. The share series accounts for changes in units. Volume also reflects consolidations and capital reductions. Capital prices include priced rights. Each admitted event applies to earlier quotes for that provider code through the selected cutoff. Continuity breaks still constrain returns. Archive coverage starts in 1998. Assessed prices start on 11 November 2013 and returns on 12 November. Check retrospective_price_eligible and gross_return_eligible.
+
+**The adjusted price levels are not continuous.** From November 2013, the reference price is at least 1% below the previous close on 912 dates that have no factor. They affect 134 of the 146 codes, and 315 of the drops exceed 5%. The rows on both sides are marked retrospective_price_eligible, and only 40 of the dates carry open_notice_lead. Millat Tractors' 50% bonus on 22 June 2023 appears as a fall in the adjusted close from PKR 259.55 to 179.64. At least 472 of the dates are cash dividends, which affect only the distribution series. About a third have not been matched to a notice.
+
+Use gross_return within one gross_return_segment. It is blank on all 912 dates, so it avoids the false drops but does not give a complete long-run return.
+
+The conservative_action_return column also excludes unresolved screened dates since the last trade. These retrospective factors have incomplete coverage and cannot certify information available at trading time.
 
 ### Gaps in calculated series
 
-In April and May 2005, prices under the code STML alternated between about PKR 4 and PKR 43. The identity of the security across those jumps remains uncertain. The archive retains the quotations, with 16 log returns left blank. The stricter indicator series also excludes periods with gaps in reference price history.
+Four codes switch between two distant price levels: STML from June 2000 to May 2008, AATM mainly from 1998 to 2002, FRSM from 1998 to 2000, and ISL in June and July 2011. In April and May 2005, for example, STML alternated between about PKR 4 and PKR 43. The identity of the security across those jumps remains uncertain. The archive retains the quotations. Some log returns are blank, but the default indicators still contain 933 one-step returns across these jumps. Exclude the four codes over these periods. The stricter indicator series also excludes periods with gaps in reference price history.
 
-Pakistan Mercantile Exchange (PMEX) reports omit volume on 47 rows. Trading status is unknown on those dates, leaving 145 gaps in the rolling share of observations without trading.
+Pakistan Mercantile Exchange (PMEX) reports omit volume on 47 rows. Trading status is unknown on those dates, leaving 145 gaps in the rolling share of observations without trading. Most other blanks in the PMEX indicators have a different cause. Returns and rolling measures are blank whenever a contract code has more than one quote on a posting date. One-step returns are available on 141,256 of 646,412 rows.
+
+Daily changes in futures open interest stop on 12 May 2023. From 15 May 2023 the source workbooks begin with an empty sheet, which the calculation treats as a missing report. The [open interest records](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_observation) continue to September 2026.
+
+Share indicators also restart after some public holidays for which no closure notice was found. The return after the holiday is blank, and longer windows start again. The closing price indicators use unadjusted prices.
 
 Early observations of broad money (M2) and reserve money are 25 to 35 days apart. The economic series include elapsed days between observations so that users can distinguish a 12-observation window from 12 calendar weeks.
 
@@ -99,6 +127,14 @@ For 61,204 combinations of PMEX contract code and posting date, the reported clo
 
 Four indices appear in both KHistocks and SCS Trade. Excluding every repeated index/date key on either side, 29 of 18,362 matches differ by over 1% of the KHistocks close. A direct join gives 34 of 18,432. PakMarkets preserves both histories.
 
+Some index records are wrong in the source and are not flagged:
+
+- KHistocks levels for 7 January, 8 January, 25 March and 14 April 2015 are the 2016 values for the same dates.
+- The KHistocks KSE-100 close is 0 on five dates in September 2000.
+- Index weights do not add up to about 100% on 60 dates. Between 19 October 2017 and 1 January 2018 the totals reach 465%. On four dates in October 2021 every weight is 0.
+
+The main KIBOR table contains two misprinted bids for 22 December 2006, 1,029.00 and 1,045.00. In six other quotations the bid is above the offer.
+
 ### Matching companies across dates
 
 The [security lookup](https://zulfkicar.github.io/pakmarkets/#table/core.psx_observed_to_durable_mapping) links 615 codes to 605 securities. The remaining 3,758 codes have no confirmed match. The [dated records](https://zulfkicar.github.io/pakmarkets/#table/core.psx_observed_identifier_validity_assertion) show when each match has support.
@@ -109,13 +145,19 @@ Reliance Insurance’s 51% bonus issue had an ex-date of **6 May 2025**. Five PS
 
 For action IDs 114733–114737, `ex_date` uses the confirmed date in the [notices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_corporate_action_observation), [action terms](https://zulfkicar.github.io/pakmarkets/#table/research.actions) and [bonus eligibility](https://zulfkicar.github.io/pakmarkets/#table/core.psx_action_factor_eligibility) tables. The original wording remains in `terms` and `reported_terms`. The five notices describe one event.
 
+### Ex-dates before August 2016
+
+PSX sheets from 2014 to July 2016 print both the last date with entitlement and the first date without it. For these sheets, `ex_date` holds the last date with entitlement and is usually seven days early. This affects 7,238 of the 7,244 notices with an ex-date before 5 August 2016 in the [notices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_corporate_action_observation), [action terms](https://zulfkicar.github.io/pakmarkets/#table/research.actions) and [bonus eligibility](https://zulfkicar.github.io/pakmarkets/#table/core.psx_action_factor_eligibility) tables. The open_notice_lead flags before 15 August 2016 fall on the wrong days for the same reason. The adjustment factors that were checked use the correct dates.
+
+Only 728 of the 116,130 notices carry a stock code, and many company names contain stray spaces.
+
 ### Publication dates and revisions
 
 The first publication dates of the 1,265 corporate actions are unconfirmed. The 9,897 economic observations may reflect later revisions. Historical backtests require independent evidence of what was public on each date.
 
 ### Reproducing the checks
 
-After downloading all tables, install PyArrow, pandas and NumPy and run the [verification script](https://github.com/zulfkicar/pakmarkets/blob/main/verify_methods.py) from the project folder. It checks quotation counts, the Lucky Cement split, ORM corrections, KIBOR rates, PMEX volumes and links between tables.
+After downloading all tables, install PyArrow, pandas and NumPy and run the [verification script](https://github.com/zulfkicar/pakmarkets/blob/main/verify_methods.py) from the project folder. It checks quotation counts, the Lucky Cement split, the number of cells changed by the ORM corrections, KIBOR report and row counts, PMEX volumes and links between tables. It does not check KIBOR rate values or recalculate the indicators.
 
 ```
 python verify_methods.py dataset

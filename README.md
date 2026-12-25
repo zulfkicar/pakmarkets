@@ -1,20 +1,28 @@
 # PakMarkets V1
 
-The 146 adjusted histories use 1,265 reviewed actions. Each action applies to earlier quotes for the same provider code. Of 1,230 additional dates checked, 887 supplied new factors and 343 were withheld, including one superseded schedule. Use the eligibility fields when selecting prices and returns. The optional conservative_action_return excludes intervals crossing unresolved notice dates.
-
-For an earlier V1 download, keep the old checksums and download into a fresh directory. Use matching code, tables and field guide. Identify the snapshot by the SHA-256 of SHA256SUMS.txt when citing results.
+PakMarkets contains historical prices, company announcements, interest rates and economic series for Pakistan. Daily share quotations cover **723 stock codes from 30 June 1998 to 30 September 2026**. The earliest economic series begins in June 1969. Each table has its own reporting period.
 
 [Catalogue](https://zulfkicar.github.io/pakmarkets/) · [Downloads](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) · [Field guide](https://github.com/zulfkicar/pakmarkets/releases/download/V1/field-guide.zip) · [Methods](METHODS.md)
 
-PakMarkets contains historical prices, company announcements, interest rates and economic series for Pakistan. Daily share quotations cover **723 stock codes from 30 June 1998 to 30 September 2026**. The earliest economic series begins in June 1969. Each table has its own reporting period.
-
-The release contains 75 tables and 34,892,538 rows. The field guide defines all 809 columns.
+The release contains 75 tables and 34,892,538 rows. The field guide lists all 809 columns, although 44 definitions only repeat the column name.
 
 | Collection | Tables | Selected datasets |
 |---|---:|---|
 | Market data | 16 | [Share prices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_daily_quotations), [index constituents](https://zulfkicar.github.io/pakmarkets/#table/core.psx_index_constituent_observation), [futures](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_observation), [commodities](https://zulfkicar.github.io/pakmarkets/#table/core.pmex_source_post_date_eod), [KIBOR](https://zulfkicar.github.io/pakmarkets/#table/core.sbp_kibor_fixing), [government auctions](https://zulfkicar.github.io/pakmarkets/#table/core.sbp_government_auction_observation), [economic indicators](https://zulfkicar.github.io/pakmarkets/#table/core.sbp_macro_observation_snapshot) |
 | Calculated indicators | 18 | [Adjusted prices](https://zulfkicar.github.io/pakmarkets/#table/prices.adjusted_history), [share returns and volatility](https://zulfkicar.github.io/pakmarkets/#table/strict.psx_raw_feature_v1), [KIBOR spreads](https://zulfkicar.github.io/pakmarkets/#table/strict.sbp_kibor_curve_feature_v1) |
 | Reference data | 41 | [Trading calendar](https://zulfkicar.github.io/pakmarkets/#table/core.psx_session_calendar), [security identifiers](https://zulfkicar.github.io/pakmarkets/#table/core.psx_observed_to_durable_mapping), [adjustment sources](https://zulfkicar.github.io/pakmarkets/#table/prices.event_evidence) |
+
+## Known limits of V1
+
+Read these before using the data in research. The [methods guide](METHODS.md) gives the details.
+
+- **Adjusted prices are not continuous.** On 912 dates across 134 of the 146 codes, the exchange's reference price fell by 1% or more and no adjustment was applied. These rows are still marked `retrospective_price_eligible`. For returns, use `gross_return` within one `gross_return_segment`. Do not calculate them from adjusted prices.
+- **Zero means missing in the daily share prices.** 42% of rows have a low of 0 and a positive close.
+- **`open` is not always an opening price.** It repeats the previous close from June 1998 to December 2001 and from 6 May 2005 to 1 November 2013.
+- **Most companies that left the exchange before 2017 are absent.** Older backtests will tend to look better than they should.
+- **Ex-dates in company notices printed before August 2016 are usually a week early.**
+- **Default share indicators contain false returns.** The causes include placeholder prices on five dates between 2002 and 2008 and four codes that switch between two price levels.
+- **Daily changes in futures open interest stop on 12 May 2023.** The contract counts continue to September 2026.
 
 ## Download the data
 
@@ -38,7 +46,7 @@ The [96 supporting PDFs](https://zulfkicar.github.io/pakmarkets/#table/prices.ev
 
 | Records | Join columns | Notes |
 |---|---|---|
-| Equities | `symbol`, `trading_date` | Codes can change or be reused. Only 615 of the 4,373 codes in the security lookup have confirmed matches. |
+| Equities | `symbol`, `trading_date` | Codes can change or be reused. Share prices use the current code, while index and futures tables use the code printed at the time. Shell prices, for example, are under `WAFI`. Only 615 of the 4,373 codes in the security lookup have confirmed matches. |
 | KIBOR | `observation_date`, `report_number` | Eight dates have two reports. For a rate, also match `tenor_quantity` and `tenor_unit`. |
 | Commodity prices | `quote_id` | A contract can have several quotes on one posting date. |
 | Economic observations | `series_row_id` | Check `definition_id` for changes in units or frequency. |
@@ -48,6 +56,10 @@ The [96 supporting PDFs](https://zulfkicar.github.io/pakmarkets/#table/prices.ev
 
 ## Coverage and verification
 
+The 146 adjusted histories use 1,265 reviewed actions. Each action applies to earlier quotes for the same provider code. Of 1,230 additional dates checked, 887 supplied new factors and 343 were withheld, including one superseded schedule. The eligibility fields show which prices were assessed. They do not show that every action was found. The optional conservative_action_return excludes intervals crossing unresolved notice dates.
+
+For an earlier V1 download, keep the old checksums and download into a fresh directory. Use matching code, tables and field guide. Identify the snapshot by the SHA-256 of SHA256SUMS.txt when citing results.
+
 The [Reliance Insurance notices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_corporate_action_observation) with action IDs 114733–114737 use **6 May 2025** as the ex-date for the 51% bonus issue. The original wording retains the misprinted year 3035. The [methods guide](METHODS.md#reliance-insurance-bonus-issue) lists the supporting PSX reports.
 
 A quotation can repeat the last close during a trading suspension. The [methods guide](METHODS.md) illustrates this with Lucky Cement’s five-for-one split. It also documents corrections, missing values and conflicting reports. Historical figures may include later revisions. For backtests, establish when each figure became public before using it.
@@ -55,12 +67,12 @@ A quotation can repeat the last close during a trading suspension. The [methods 
 After downloading all tables, run the following checks from the project folder.
 
 ```sh
-python -m pip install pyarrow pandas numpy
+python -m pip install pyarrow pandas numpy pytest
 python verify_methods.py dataset
-python -m unittest discover -s tests -t tests
+python -m pytest -q tests
 ```
 
-The verification script reads the published tables. The [calculation modules](src/pakmarkets) document the underlying logic. Rebuilding every indicator from scratch requires additional source records.
+The verification script checks counts, links and selected examples in the published tables. It does not check KIBOR rate values or recalculate the indicators. The [calculation modules](src/pakmarkets) document the underlying logic. Rebuilding every indicator from scratch requires additional source records.
 
 ## Citation and licences
 
