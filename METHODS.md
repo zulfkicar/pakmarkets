@@ -22,13 +22,13 @@ Stock code and trading date identify each quotation in the archive of 723 codes.
 
 ### Companies missing from the archive
 
-Most companies that left the exchange before 2017 are absent. No code in the archive has its last quotation between 2012 and 2016. In a comparison with PSX daily price files, about 34 of the 53 companies that traded in 2010, stopped before 2017 and were not simply renamed have no prices here. They include Unilever Pakistan, KASB Bank and Lafarge Pakistan Cement. The comparison starts in 2008, so earlier gaps have not been measured. Backtests on this archive have survivorship bias.
+Most companies that left the exchange before 2017 are absent. No code in the archive has its last quotation between 2012 and 2016. In a comparison with PSX daily price files, about 34 of the 53 companies that traded in 2010, stopped before 2017 and were not simply renamed have no prices here. They include Unilever Pakistan, KASB Bank and Lafarge Pakistan Cement. The collection requested the provider's current codes and those still trading in July 2016, so most codes that stopped earlier were never requested. The gap goes back further than 2010: in the PSX pages for 2000, about 290 of 721 traded codes match nothing here, although some are earlier codes of companies that are included. Backtests on this archive have survivorship bias.
 
 The Pakistan Stock Exchange (PSX) membership reports use 27 worksheet names for 17 indices. Each report establishes membership on its own date. Changes between reports remain unknown.
 
 Futures codes can recur across contracts. The first and last request dates give the overall span of a code and cannot separate its contracts. Of 2,852 listed periods, 1,913 last more than a year. For 213 codes covering 10,513 records, the underlying contract remains uncertain.
 
-The Karachi Interbank Offered Rate (KIBOR) series contains 45,126 quotes from 5,372 reports on 5,364 dates. Matching by date alone would combine separate reports on eight dates. The report number distinguishes them without implying a publication order. The tables retain the scale printed in each report.
+The Karachi Interbank Offered Rate (KIBOR) series contains 45,126 quotes from 5,372 listed reports on 5,364 dates. On eight dates the source lists the same PDF twice, so 66 quotes are repeats. The report number distinguishes the two listings. Keep report number 1 to count each quote once. The tables retain the scale printed in each report.
 
 [KIBOR report counts](https://zulfkicar.github.io/pakmarkets/#table/core.sbp_kibor_document) · [Index membership](https://zulfkicar.github.io/pakmarkets/#table/core.psx_index_constituent_observation) · [Verification code](https://github.com/zulfkicar/pakmarkets/blob/main/verify_methods.py)
 
@@ -46,6 +46,8 @@ The four groups below account for all 3,629,228 daily share quotations. A price 
 A quotation passes the full trading check when volume and all four prices are positive and the open and close fall between the low and high. Closing price indicators require only the relevant closes. The checks run in the order shown. Across all four groups, 1,577,434 quotations have zero volume.
 
 **In the daily share prices, zero means missing.** The open, high, low, close and average price columns contain no blanks. The low is 0 on 1,527,121 rows that have a positive close. Replace zeros with missing values before calculating ranges, minimums or averages. The indicator tables treat zeros as missing. The adjusted price table also leaves them blank in its adjusted columns, but its original price columns keep the zeros.
+
+The average price is 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024.
 
 A gap in the archive alone cannot establish a market closure.
 
@@ -88,7 +90,7 @@ The pre-split close of PKR 1,751.45 equals PKR 350.29 per new share. On 28 April
 
 The adjusted series covers 815,000 quotations for 146 stock codes and 1,265 corporate actions. Capital adjustments account for changes such as share splits. Distribution adjustments also account for cash payouts. The share series accounts for changes in units. Volume also reflects consolidations and capital reductions. Capital prices include priced rights. Each admitted event applies to earlier quotes for that provider code through the selected cutoff. Continuity breaks still constrain returns. Archive coverage starts in 1998. Assessed prices start on 11 November 2013 and returns on 12 November. Check retrospective_price_eligible and gross_return_eligible.
 
-**The adjusted price levels are not continuous.** From November 2013, the reference price is at least 1% below the previous close on 912 dates that have no factor. They affect 134 of the 146 codes, and 315 of the drops exceed 5%. The rows on both sides are marked retrospective_price_eligible, and only 40 of the dates carry open_notice_lead. Millat Tractors' 50% bonus on 22 June 2023 appears as a fall in the adjusted close from PKR 259.55 to 179.64. At least 472 of the dates are cash dividends, which affect only the distribution series. About a third have not been matched to a notice.
+**The adjusted price levels are not continuous.** From November 2013, the reference price is at least 1% below the previous close on 912 dates that have no factor. They affect 134 of the 146 codes, and 315 of the drops exceed 5%. The rows on both sides are marked retrospective_price_eligible, and only 40 of the dates carry open_notice_lead. Millat Tractors' 50% bonus on 22 June 2023 appears as a fall in the adjusted close from PKR 259.55 to 179.64. Of the 912 dates, 904 are dividends, bonuses, rights issues or demergers without a factor. Most are cash dividends, which affect only the distribution series. Of these, 179 dates in 75 codes also need a capital factor. Seven dates are quotation errors and one repeats the reset of the previous day.
 
 Use gross_return within one gross_return_segment. It is blank on all 912 dates, so it avoids the false drops but does not give a complete long-run return.
 
@@ -99,6 +101,13 @@ The conservative_action_return column also excludes unresolved screened dates si
 Four codes switch between two distant price levels: STML from June 2000 to May 2008, AATM mainly from 1998 to 2002, FRSM from 1998 to 2000, and ISL in June and July 2011. In April and May 2005, for example, STML alternated between about PKR 4 and PKR 43. The identity of the security across those jumps remains uncertain. The archive retains the quotations. Some log returns are blank, but the default indicators still contain 933 one-step returns across these jumps. Exclude the four codes over these periods. The stricter indicator series also excludes periods with gaps in reference price history.
 
 Pakistan Mercantile Exchange (PMEX) reports omit volume on 47 rows. Trading status is unknown on those dates, leaving 145 gaps in the rolling share of observations without trading. Most other blanks in the PMEX indicators have a different cause. Returns and rolling measures are blank whenever a contract code has more than one quote on a posting date. One-step returns are available on 141,256 of 646,412 rows.
+
+PMEX fields also change meaning over time. The source reports contain the same values.
+
+- From 1 December 2020, high, low and volume for most products appear to cover only the last hours of each session. This is inferred from the size of the ranges and the session times. True range, average true range, close position and volume indicators are not comparable across that date.
+- `close` equals the settlement price until 24 October 2020. From December 2020 it is usually close to the open.
+- Settlement prices on untraded contracts are often fixed placeholders. Check `no_trade` before using them.
+- Milli tola gold prices change unit by a factor of 1,000 in October 2024.
 
 Daily changes in futures open interest stop on 12 May 2023. From 15 May 2023 the source workbooks begin with an empty sheet, which the calculation treats as a missing report. The [open interest records](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_observation) continue to September 2026.
 
@@ -121,7 +130,9 @@ Of the 232 matching calculations, 230 agreed exactly and two fell within the num
 
 ### Duplicate and conflicting records
 
-The source inventory contains 1,093 repeats and 79 conflicts. Comparing the released fields except record ID gives 1,100 repeats and 72 conflicts. Seven WTL-SEP pairs match on all released values. The [duplicate records table](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_duplicate_row) identifies both rows in each pair. Counting both can overstate open interest.
+The source inventory contains 1,093 repeats and 79 conflicts. Comparing the released fields except record ID gives 1,100 repeats and 72 conflicts. Seven WTL-SEP pairs match on all released values. The [duplicate records table](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_duplicate_row) identifies both rows in each pair. Counting both can overstate open interest. The 72 conflicts are not conflicting reports. They are different contracts whose codes were cut short, and 1,780 futures records have a shortened code.
+
+Weekly futures reports state quantities in shares before 26 September 2005 and in contracts from that date.
 
 For 61,204 combinations of PMEX contract code and posting date, the reported closing prices differ. The [comparison table](https://zulfkicar.github.io/pakmarkets/#table/extension.pmex_field_agreement) identifies the fields in dispute. The reported prices remain available in the quotation table.
 
@@ -144,6 +155,12 @@ The [security lookup](https://zulfkicar.github.io/pakmarkets/#table/core.psx_obs
 Reliance Insurance’s 51% bonus issue had an ex-date of **6 May 2025**. Five PSX quotation sheets dated 8–14 April printed `06-May-3035`. Sixteen subsequent sheets from 16 April through 9 May give `06-May-2025`, including the 6 May quotation sheet (page 23, row 23). All list the same book closure period of 8–15 May 2025.
 
 For action IDs 114733–114737, `ex_date` uses the confirmed date in the [notices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_corporate_action_observation), [action terms](https://zulfkicar.github.io/pakmarkets/#table/research.actions) and [bonus eligibility](https://zulfkicar.github.io/pakmarkets/#table/core.psx_action_factor_eligibility) tables. The original wording remains in `terms` and `reported_terms`. The five notices describe one event.
+
+### Dates and coverage of company notices
+
+For 114,737 of the 116,130 notices, `announcement_date` is the date of the PSX quotation sheet that printed the notice. PSX repeats a notice on many sheets, so one event can carry many of these dates. Do not use the column to date an announcement.
+
+The sheets cover 55% of trading sessions from 30 May 2014 to 24 July 2026, chosen because a reference price changed on that day. About 2,800 printed notices were lost in extraction, although nearly all of the events appear on other sheets. The absence of a notice does not show that no event took place.
 
 ### Ex-dates before August 2016
 

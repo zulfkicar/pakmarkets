@@ -20,9 +20,10 @@ Read these before using the data in research. The [methods guide](METHODS.md) gi
 - **Zero means missing in the daily share prices.** 42% of rows have a low of 0 and a positive close.
 - **`open` is not always an opening price.** It repeats the previous close from June 1998 to December 2001 and from 6 May 2005 to 1 November 2013.
 - **Most companies that left the exchange before 2017 are absent.** Older backtests will tend to look better than they should.
-- **Ex-dates in company notices printed before August 2016 are usually a week early.**
+- **Company notice dates need care.** `announcement_date` is the date of the PSX sheet and changes each time a notice is reprinted. Ex-dates printed before August 2016 are usually a week early. The notices come from only 55% of trading sessions.
 - **Default share indicators contain false returns.** The causes include placeholder prices on five dates between 2002 and 2008 and four codes that switch between two price levels.
 - **Daily changes in futures open interest stop on 12 May 2023.** The contract counts continue to September 2026.
+- **Commodity highs, lows and volumes are not comparable across December 2020.** After that date they appear to cover only the last hours of each session.
 
 ## Download the data
 
@@ -47,7 +48,7 @@ The [96 supporting PDFs](https://zulfkicar.github.io/pakmarkets/#table/prices.ev
 | Records | Join columns | Notes |
 |---|---|---|
 | Equities | `symbol`, `trading_date` | Codes can change or be reused. Share prices use the current code, while index and futures tables use the code printed at the time. Shell prices, for example, are under `WAFI`. Only 615 of the 4,373 codes in the security lookup have confirmed matches. |
-| KIBOR | `observation_date`, `report_number` | Eight dates have two reports. For a rate, also match `tenor_quantity` and `tenor_unit`. |
+| KIBOR | `observation_date`, `report_number` | Eight dates list the same report twice. Keep report number 1 to avoid counting it twice. For a rate, also match `tenor_quantity` and `tenor_unit`. |
 | Commodity prices | `quote_id` | A contract can have several quotes on one posting date. |
 | Economic observations | `series_row_id` | Check `definition_id` for changes in units or frequency. |
 | Futures and index members | `record_id` | Each market has separate numbering. Duplicate reports link both `record_id` and `other_record_id`. |
