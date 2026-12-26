@@ -8,7 +8,7 @@ Sources include daily quotation sheets, company notices, spreadsheets, statistic
 
 | Source | Coverage | Related table |
 | --- | --- | --- |
-| KHistocks / Business Recorder | Original share prices and index levels | [Equities](https://zulfkicar.github.io/pakmarkets/#table/core.psx_daily_quotations) |
+| KHistocks / Business Recorder | Share prices and index levels | [Equities](https://zulfkicar.github.io/pakmarkets/#table/core.psx_daily_quotations) |
 | Pakistan Stock Exchange | Lists of stocks in each index, futures reports, calendars and company notices | [Open interest](https://zulfkicar.github.io/pakmarkets/#table/core.psx_futures_oi_observation) |
 | SCS Trade | Daily index levels to compare with KHistocks | [Index levels](https://zulfkicar.github.io/pakmarkets/#table/indices.scs_daily_levels) |
 | Pakistan Mercantile Exchange | Contract codes, prices and trading volume | [Commodities](https://zulfkicar.github.io/pakmarkets/#table/core.pmex_source_post_date_eod) |
@@ -39,31 +39,29 @@ The four groups below account for all 3,629,228 daily share quotations. A price 
 | Row classification | Rows |
 | --- | --- |
 | Prices and volume passed the checks | 1,703,519 |
-| Open, high, low or close recorded as 0 | 1,541,625 |
-| Prices outside the daily range | 357,024 |
-| Valid prices without recorded trading | 27,060 |
+| Open, high, low or close recorded as 0 | 20,968 |
+| Prices outside the daily range | 363,035 |
+| Valid prices without recorded trading | 1,541,706 |
 
 A quotation passes the full trading check when volume and all four prices are positive and the open and close fall between the low and high. Closing price indicators require only the relevant closes. The checks run in the order shown. Across all four groups, 1,577,434 quotations have zero volume.
 
-**In the daily share prices, a zero is not a price.** When a share does not trade, volume is 0 and PSX usually carries the last price forward. The open and close hold that price. The high and low are 0, and the average price is almost always 0 too. This pattern covers 1,518,378 rows, or 42% of the table. The close can be used on these days, except for the placeholder prices and the four codes described below. The open is not a new opening trade.
+**On days without a trade, the price carries forward.** Volume is 0 and PSX usually repeats the last price. The open and close usually hold that price. The provider records the high and low as 0 on most of these days, so PakMarkets fills them with that row's close. The fill covers 1,520,720 rows, or 42% of the table. The close can be used on these days, except for the placeholder prices and the four codes described below. The open is not a new opening trade. On 6,013 filled rows it differs from the close and falls outside the filled high and low. The table above counts these rows as outside the daily range.
 
-To fill the high and low on these days, set both to that row's close, which treats the day as flat. Use the row's own close because it differs from the previous close on about 0.4% of these rows. Flat days lower average ranges, so calculate ranges and range-based volatility from days with trades only. Leave the average price out.
+Filled days have no range. Calculate average ranges and range-based volatility from rows with a volume above 0. The indicator tables were calculated before the fill, so their range measures are blank on the filled days and on later days whose window includes one. Recalculating them from the filled prices gives different results. The adjusted price table has the same fill in its original and adjusted highs and lows.
 
-The indicator tables leave the zeros out. The adjusted price table leaves its adjusted columns blank where the original price is 0, but its original price columns keep the zeros.
+In the open, high, low and close, a 0 means that the price is missing. The close is 0 on 12,676 rows, or 0.35% of the table. Six codes account for 9,984 of them. Another 7,322 rows record trading but lack an open, high or low, and 970 rows without a trade lack an open. In the adjusted price table, the original columns hold 0 for a missing price and the adjusted columns are blank.
 
-The close itself is 0 on 12,676 rows, or 0.35% of the table. Six codes account for 9,984 of them. Another 7,322 rows record trading but lack an open, high or low.
-
-The average price is 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024. It is also 0 on 21,459 other traded rows.
+The average price is usually 0 on days without a trade. It is also 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024. Another 21,459 traded rows also have an average price of 0.
 
 A gap in the archive alone cannot establish a market closure.
 
 ### Opening prices that repeat the previous close
 
-From June 1998 to December 2001 and from 6 May 2005 to 1 November 2013, `open` equals the previous close on more than 99% of traded rows with a price range. The provider's file contains the same values. Do not use `open` in these periods for overnight gaps, intraday returns or Garman-Klass volatility. This also accounts for 304,077 of the 357,024 rows counted above as outside the daily range.
+From June 1998 to December 2001 and from 6 May 2005 to 1 November 2013, `open` equals the previous close on more than 99% of traded rows with a price range. The provider's file contains the same values. Do not use `open` in these periods for overnight gaps, intraday returns or Garman-Klass volatility. This also accounts for most of the 363,035 rows counted above as outside the daily range.
 
 ### Placeholder prices
 
-On 1 January 2002, 2003 and 2004, 5 August 2008 and 24 September 2008, the archive replaces the last price of some untraded shares with a round number, usually PKR 10. This affects about 980 quotations in 394 codes, and some placeholders persist for weeks or years. Nestlé Pakistan moves from PKR 1,464.41 to 10.00 and then 1,330.00 in August 2008. The default indicators include the resulting false returns. Exclude moves into and out of these prices.
+On 1 January 2002, 2003 and 2004, 5 August 2008 and 24 September 2008, the archive replaces the last price of some untraded shares with a round number, usually PKR 10. This affects about 980 quotations in 394 codes, and some placeholders persist for weeks or years. Nestlé Pakistan moves from PKR 1,464.41 to 10.00 and then 1,330.00 in August 2008. The default indicators include the resulting false returns. Exclude moves into and out of these prices. The filled high and low carry the same placeholder, so take period highs and lows from rows with a volume above 0.
 
 ### Orient Rental quotation correction
 

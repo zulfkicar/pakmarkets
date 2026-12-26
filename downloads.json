@@ -354,10 +354,10 @@
     "id": "prices.adjusted_history",
     "path": "tables/prices.adjusted_history.parquet",
     "name": "prices.adjusted_history.parquet",
-    "bytes": 52117750,
-    "sha256": "811a0d1d4f12481e24a89797022915088dec26a6f31accc6cd3fd3a413724287",
+    "bytes": 54035594,
+    "sha256": "775dd7ea2feae4d486840a32b25a6abe957f2d8979237c6d3a07bc42d9e71a59",
     "unpack": "copy",
-    "content_sha256": "811a0d1d4f12481e24a89797022915088dec26a6f31accc6cd3fd3a413724287"
+    "content_sha256": "775dd7ea2feae4d486840a32b25a6abe957f2d8979237c6d3a07bc42d9e71a59"
   },
   {
     "id": "prices.event_factors",
@@ -408,10 +408,10 @@
     "id": "core.psx_daily_quotations",
     "path": "tables/core.psx_daily_quotations.parquet",
     "name": "core.psx_daily_quotations.parquet",
-    "bytes": 45456872,
-    "sha256": "47d9d4b04fbed761775f728525cae0778bec24ff3c81c5c2d38bcd28b9e440ad",
+    "bytes": 46807001,
+    "sha256": "c27ec201b1ac2ea3ffb91722dd59a392b69abe74cc4627ed63f308efc3c0f4c6",
     "unpack": "copy",
-    "content_sha256": "47d9d4b04fbed761775f728525cae0778bec24ff3c81c5c2d38bcd28b9e440ad"
+    "content_sha256": "c27ec201b1ac2ea3ffb91722dd59a392b69abe74cc4627ed63f308efc3c0f4c6"
   },
   {
     "id": "indices.khistocks_daily_levels",
@@ -676,8 +676,8 @@
   },
   {
     "name": "field-guide.zip",
-    "sha256": "cf605607463602a0cd205c2fe71689e32f0db61db8936be9d316791d05c6700d",
-    "bytes": 43808,
+    "sha256": "3a7979aaaadd21a9a468eecb9b7f4edc9ac2b7acd6d967e4b9d3db4170416f57",
+    "bytes": 44011,
     "unpack": "zip"
   }
 ]
