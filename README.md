@@ -17,7 +17,7 @@ The release contains 75 tables and 34,892,538 rows. The field guide lists all 80
 Read these before using the data in research. The [methods guide](METHODS.md) gives the details.
 
 - **Adjusted prices are not continuous.** On 912 dates across 134 of the 146 codes, the exchange's reference price fell by 1% or more and no adjustment was applied. These rows are still marked `retrospective_price_eligible`. For returns, use `gross_return` within one `gross_return_segment`. Do not calculate them from adjusted prices.
-- **Zero means missing in the daily share prices.** 42% of rows have a low of 0 and a positive close.
+- **Days without a trade repeat the last price.** These rows have a volume of 0 and make up 43% of the daily share prices. A high or low recorded as 0 is filled with that row's close. Leave these days out of range measures. Any other price of 0 means that none is available. This includes the average price on 45% of rows.
 - **`open` is not always an opening price.** It repeats the previous close from June 1998 to December 2001 and from 6 May 2005 to 1 November 2013.
 - **Most companies that left the exchange before 2017 are absent.** Older backtests will tend to look better than they should.
 - **Company notice dates need care.** `announcement_date` is the date of the PSX sheet and changes each time a notice is reprinted. Ex-dates printed before August 2016 are usually a week early. The notices come from only 55% of trading sessions.
@@ -29,7 +29,7 @@ Read these before using the data in research. The [methods guide](METHODS.md) gi
 
 For a single table, select **Download** on its catalogue page. Files are available in CSV, Parquet or JSON Lines, depending on the table. Larger CSV files use gzip compression.
 
-For all 75 tables, [download the project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip) and extract it. Run the following command from the project folder with Python 3.11 or later. Allow 3 GB of free space for the 935 MB download and extracted files.
+For all 75 tables, [download the project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip) and extract it. Run the following command from the project folder with Python 3.11 or later. Allow 3 GB of free space for the 938 MB download and extracted files.
 
 ```sh
 python download.py --output dataset
@@ -58,6 +58,8 @@ The [96 supporting PDFs](https://zulfkicar.github.io/pakmarkets/#table/prices.ev
 ## Coverage and verification
 
 The 146 adjusted histories use 1,265 reviewed actions. Each action applies to earlier quotes for the same provider code. Of 1,230 additional dates checked, 887 supplied new factors and 343 were withheld, including one superseded schedule. The eligibility fields show which prices were assessed. They do not show that every action was found. The optional conservative_action_return excludes intervals crossing unresolved notice dates.
+
+V1 was updated on 26 December 2026. In the [daily share prices](https://zulfkicar.github.io/pakmarkets/#table/core.psx_daily_quotations) and [adjusted prices](https://zulfkicar.github.io/pakmarkets/#table/prices.adjusted_history), the high or low was 0 on 1,520,720 and 203,601 rows without a trade. Those zeros now hold the close. In the adjusted table, the adjusted highs and lows were blank on the same rows and now hold the adjusted close. No other data value changed.
 
 For an earlier V1 download, keep the old checksums and download into a fresh directory. Use matching code, tables and field guide. Identify the snapshot by the SHA-256 of SHA256SUMS.txt when citing results.
 

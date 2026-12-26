@@ -46,7 +46,7 @@ def check_equities():
             if '2025-04-18' <= str(d)[:10] <= '2025-04-28':
                 luck[str(d)[:10]] = (price, vol)
     check('Stock codes', len(codes), 723)
-    check('Quote checks', dict(totals), dict(unusable=1541625, inconsistent=357024, quoted=27060, traded=1703519))
+    check('Quote checks', dict(totals), dict(unusable=20968, inconsistent=363035, quoted=1541706, traded=1703519))
     start = luck['2025-04-18'][0]
     end = luck['2025-04-28'][0]
     check('Days with an unchanged price and zero volume', sum(item == (start, 0) for item in luck.values()), 5)
