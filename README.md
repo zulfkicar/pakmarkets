@@ -17,7 +17,7 @@ The release contains 75 tables and 34,892,538 rows. The field guide lists all 80
 Read these before using the data in research. The [methods guide](METHODS.md) gives the details.
 
 - **Adjusted prices are not continuous.** On 912 dates across 134 of the 146 codes, the exchange's reference price fell by 1% or more and no adjustment was applied. These rows are still marked `retrospective_price_eligible`. For returns, use `gross_return` within one `gross_return_segment`. Do not calculate them from adjusted prices.
-- **Zero means missing in the daily share prices.** 42% of rows have a low of 0 and a positive close.
+- **A zero is not a price in the daily share prices.** On days without a trade, volume is 0. The open and close usually carry the last price, and the high, low and average price are 0. This covers 42% of rows. To fill the high and low, use that row's close. Leave these days out of range measures.
 - **`open` is not always an opening price.** It repeats the previous close from June 1998 to December 2001 and from 6 May 2005 to 1 November 2013.
 - **Most companies that left the exchange before 2017 are absent.** Older backtests will tend to look better than they should.
 - **Company notice dates need care.** `announcement_date` is the date of the PSX sheet and changes each time a notice is reprinted. Ex-dates printed before August 2016 are usually a week early. The notices come from only 55% of trading sessions.

@@ -39,17 +39,21 @@ The four groups below account for all 3,629,228 daily share quotations. A price 
 | Row classification | Rows |
 | --- | --- |
 | Prices and volume passed the checks | 1,703,519 |
-| Missing, zero or negative price | 1,541,625 |
+| Open, high, low or close recorded as 0 | 1,541,625 |
 | Prices outside the daily range | 357,024 |
 | Valid prices without recorded trading | 27,060 |
 
 A quotation passes the full trading check when volume and all four prices are positive and the open and close fall between the low and high. Closing price indicators require only the relevant closes. The checks run in the order shown. Across all four groups, 1,577,434 quotations have zero volume.
 
-**In the daily share prices, zero means missing.** The open, high, low, close and average price columns contain no blanks. The low is 0 on 1,527,121 rows that have a positive close. Replace zeros with missing values before calculating ranges, minimums or averages. The indicator tables treat zeros as missing. The adjusted price table also leaves them blank in its adjusted columns, but its original price columns keep the zeros.
+**In the daily share prices, a zero is not a price.** When a share does not trade, volume is 0 and PSX usually carries the last price forward. The open and close hold that price. The high and low are 0, and the average price is almost always 0 too. This pattern covers 1,518,378 rows, or 42% of the table. The close can be used on these days, except for the placeholder prices and the four codes described below. The open is not a new opening trade.
 
-Almost all of these gaps are days without a trade. Of the 1,541,625 rows with a missing price, 1,534,301 have zero volume. The close on those days usually repeats the previous one. Only 7,324 rows with a missing price record trading.
+To fill the high and low on these days, set both to that row's close, which treats the day as flat. Use the row's own close because it differs from the previous close on about 0.4% of these rows. Flat days lower average ranges, so calculate ranges and range-based volatility from days with trades only. Leave the average price out.
 
-The average price is 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024.
+The indicator tables leave the zeros out. The adjusted price table leaves its adjusted columns blank where the original price is 0, but its original price columns keep the zeros.
+
+The close itself is 0 on 12,676 rows, or 0.35% of the table. Six codes account for 9,984 of them. Another 7,322 rows record trading but lack an open, high or low.
+
+The average price is 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024. It is also 0 on 21,459 other traded rows.
 
 A gap in the archive alone cannot establish a market closure.
 
@@ -59,7 +63,7 @@ From June 1998 to December 2001 and from 6 May 2005 to 1 November 2013, `open` e
 
 ### Placeholder prices
 
-On 1 January 2002, 2003 and 2004, 5 August 2008 and 24 September 2008, the archive replaces the last price of some untraded shares with a round number, usually PKR 10. This affects about 980 quotations in 394 codes, and some placeholders persist for weeks. Nestlé Pakistan moves from PKR 1,464.41 to 10.00 and then 1,330.00 in August 2008. The default indicators include the resulting false returns. Exclude moves into and out of these prices.
+On 1 January 2002, 2003 and 2004, 5 August 2008 and 24 September 2008, the archive replaces the last price of some untraded shares with a round number, usually PKR 10. This affects about 980 quotations in 394 codes, and some placeholders persist for weeks or years. Nestlé Pakistan moves from PKR 1,464.41 to 10.00 and then 1,330.00 in August 2008. The default indicators include the resulting false returns. Exclude moves into and out of these prices.
 
 ### Orient Rental quotation correction
 
