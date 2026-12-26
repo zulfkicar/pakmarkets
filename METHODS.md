@@ -47,6 +47,8 @@ A quotation passes the full trading check when volume and all four prices are po
 
 **In the daily share prices, zero means missing.** The open, high, low, close and average price columns contain no blanks. The low is 0 on 1,527,121 rows that have a positive close. Replace zeros with missing values before calculating ranges, minimums or averages. The indicator tables treat zeros as missing. The adjusted price table also leaves them blank in its adjusted columns, but its original price columns keep the zeros.
 
+Almost all of these gaps are days without a trade. Of the 1,541,625 rows with a missing price, 1,534,301 have zero volume. The close on those days usually repeats the previous one. Only 7,324 rows with a missing price record trading.
+
 The average price is 0 on all 69,839 traded rows from 12 May 2023 to 7 March 2024.
 
 A gap in the archive alone cannot establish a market closure.
