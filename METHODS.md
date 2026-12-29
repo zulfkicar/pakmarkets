@@ -51,7 +51,11 @@ In this revision 1,342 newly collected PDFs contributed 61,444 notices. Another 
 
 Early sheets also give a last date **with** entitlement. The revision moved 7,244 ex-dates that previously used the wrong side of this boundary. Where the printed ex-date is a dash, some dates follow the last cum-entitlement date and session calendar. Different sheets still give different ex-dates for 1,012 entries across 189 closures. In a separate comparison of matching terms, at least 139 closures have conflicting dates. The economic adjustment can occur on a different date from the printed ex-date.
 
+Among the first 146 adjusted codes, 66 added events have a most frequently printed ex-date earlier than the adjustment. For the 308 added codes, 71 events have at least one cited notice with a later ex-date. These are different comparisons. Use the notice table for what was printed and the factor table for when the adjustment took effect.
+
 In October 2014 the printed PTC on four Treet rows describes certificates. The footnotes give TCLTC. Use the reviewed identity instead of joining PTC to Pakistan Telecommunication. The seven notices for Fauji Fertilizer Bin Qasim's September 2017 interim payout refer to FFBL. Repeated reports do not generate extra dividends.
+
+For BankIslami's BIPLSC certificates, closures begin one to three days before month end. Notice IDs 117774 and 157675 both give the corrected closure of 29–30 November 2020.
 
 ### Reliance Insurance bonus issue
 
@@ -109,6 +113,12 @@ There are 1,601,519 populated gross returns. Of these, 518,080 use an inferred r
 Among the 1,083,171 benchmark-eligible returns, 47,597 lack a confirmed identity in the original V1 lookup, 109,378 have shared ISIN history and 259 have an open notice on the row. These groups overlap. A company-level study needs a separate dated identity check.
 
 There are 609 unresolved notice dates, of which 529 have a matching quotation. Some describe a payout already identified on a different day. For example, the DCR distribution took effect on 9 August 2019. Earlier sheets also show 15 August, when the market was closed. The ordinary return on 16 August is preserved, while the conservative return is blank.
+
+### Faulty quotations on days without trades
+
+In the 308 added codes, a reference change that corrects a faulty no-trade quotation starts a new segment. In the first 146 codes, a reviewed correction of this kind can leave the return between trades intact.
+
+On 11 December 2014, both BATA and NESTLE repeated prices from 9 December without a trade. The BATA return on 12 December is blank because it crosses a break. For NESTLE, trades on 10 and 12 December both closed at PKR 8,500. Its return on 12 December is zero. Check the segment and previous trade before comparing the two groups.
 
 ### Price factors
 
