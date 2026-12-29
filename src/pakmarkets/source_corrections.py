@@ -1,6 +1,7 @@
 """Apply explicitly reviewed source corrections without changing the raw archive."""
 from decimal import Decimal
 import math
+from .price_eligibility import reference_changed
 
 KEYS = ["source_row_ordinal", "source_symbol", "trading_date"]
 FIELDS = {"open_price_raw", "high_price_raw", "low_price_raw", "close_price_raw",
@@ -20,7 +21,9 @@ def apply_public_corrections(source, journal):
             raise ValueError('Missing key')
     if changes.duplicated(keys+['field']).any():
         raise ValueError('Duplicate correction')
-    frame=frame.set_index(keys,verify_integrity=True)
+    frame=frame.set_index(keys)
+    if not frame.index.is_unique:
+        raise ValueError('Duplicate source key')
     for r in changes.itertuples():
         k=r.symbol,r.trading_date
         if r.field not in allowed or k not in frame.index:
@@ -94,8 +97,8 @@ def apply_source_corrections(source, corrections):
             if j not in predecessors:
                 continue
             reference, previous = frame.loc[j, "reference_price_raw"], frame.loc[predecessors[j], "close_price_raw"]
-            if (pd.notna(reference) and pd.notna(previous) and math.isfinite(reference)
-                    and math.isfinite(previous) and reference > 0 and abs(reference-previous) < .005):
+            if (pd.notna(reference) and pd.notna(previous) and reference > 0 and previous > 0
+                    and not reference_changed(float(reference), float(previous))):
                 frame.loc[j, "reset_break_candidate"] = False
                 frame.loc[j, "reset_break_strong_gt_2pct"] = False
     return frame, {k: sorted(v) for k,v in ids.items()}

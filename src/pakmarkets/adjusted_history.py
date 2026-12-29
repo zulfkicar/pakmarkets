@@ -1,124 +1,90 @@
-"""Identify breaks in the price history of a stock code."""
-from bisect import bisect_right, bisect_left
-from collections import defaultdict
-from decimal import Decimal
-from math import isfinite
-from .price_eligibility import recorded_trade
+"""Find the quotations of a stock code that do not connect with the quotation before them."""
+from datetime import date, datetime
+from .price_eligibility import PLACEHOLDER, REPLACED, positive_price, recorded_trade, reference_changed
+
+# The archive has no reference price before the first date and from 4 to 8 November 2013.
+FIRST_REFERENCE, FIRST_REPORTED_REFERENCE = date(2005, 5, 6), date(2013, 11, 11)
+MISSING_REFERENCES = [(date.min, FIRST_REFERENCE), (date(2013, 11, 4), FIRST_REPORTED_REFERENCE)]
+# Too many opening prices are wrong on these dates to show the previous price.
+UNRELIABLE_DATES = frozenset(map(date.fromisoformat, (
+    "2007-05-04", "2007-08-24", "2007-08-27", "2008-04-16", "2008-04-17",
+    "2008-05-12", "2008-08-05", "2008-09-24", "2008-12-19", "2009-05-04")))
 
 
-def assess_history(rows, records, candidates, official_sessions, *, reference_tolerance=Decimal(".005")):
-    """Flag possible corporate actions, reference price changes and gaps.
+def trading_day(row) -> date:
+    value = row["trading_date"]
+    if isinstance(value, datetime):
+        return value.date()
+    return value if isinstance(value, date) else date.fromisoformat(value)
 
-    The default reference tolerance is half a paisa. A reference change
-    marks a break but does not establish an adjustment factor. A missing
-    session or a gap over 14 days interrupts returns. Documented share
-    entitlements still apply across the gap.
+
+def repeated_cum_quote(row):
+    """Exclude the stale EWIC trade from return endpoints, keeping the raw row.
+
+    PSX daily sheet, 26 September 2024, page 6: the rate is 37.71 after
+    a 10% bonus. The archive repeats the previous OHLC and 65 shares.
+    Restrict this decision to that version of the quotation.
     """
-    rows = sorted(rows, key=lambda r: (r["trading_date"], r["source_row_ordinal"]))
-    if not rows or len({r["trading_date"] for r in rows}) != len(rows):
-        raise ValueError("An assessed history needs unique observed dates")
-    symbol = rows[0]["source_symbol"]
-    if any(r["source_symbol"] != symbol for r in rows):
-        raise ValueError("Assess one observed code at a time")
-    start, end = rows[0]["trading_date"].date(), rows[-1]["trading_date"].date()
-    own = {r["effective_date"] for r in records}
-    admitted = {c for r in records for c in r["candidate_event_ids"]}
-    boundaries = defaultdict(lambda: dict(reasons=set(), candidate_event_ids=set()))
-    for candidate in candidates:
-        day = candidate["ex_date"]
-        if (candidate["symbol_code"] == symbol and start.isoformat() <= day <= end.isoformat()
-                and candidate["candidate_event_id"] not in admitted and day not in own
-                and candidate.get("event_status") != "RESOLVED_SUPERSEDED_SOURCE_SCHEDULE_NOT_AN_EVENT"
-                and candidate["action_class"] != "non_price_observation"):
-            boundaries[day]["reasons"].add("UNREVIEWED_CANDIDATE_DATE")
-            boundaries[day]["candidate_event_ids"].add(candidate["candidate_event_id"])
-    gaps, unavailable_runs, previous_trade, previous_date = [], [], None, None
-    unavailable_start = None
-    sessions = sorted(official_sessions)
-    ordered = sorted(records, key=lambda e: e["effective_date"])
-    aligned = {}
-    for event in ordered:
-        binding = event.get("reference_alignment")
-        if binding:
-            if (binding.get("review_status") != "VERIFIED_NONTRADING_EX_DATE_CARRY"
-                    or binding.get("effective_date") != event["effective_date"]
-                    or binding.get("reference_date", "") <= event["effective_date"]):
-                raise ValueError("Unverified or unordered delayed-reference alignment")
-            aligned[binding["reference_date"]] = event
-    for row in rows:
-        t = row["trading_date"].date()
-        day = t.isoformat()
-        ref = row.get("reference_price_raw")
-        valid_ref = ref is not None and isfinite(ref) and ref > 0
-        if not valid_ref and unavailable_start is None:
-            unavailable_start = day
-            boundaries[day]["reasons"].add("SOURCE_REFERENCE_UNAVAILABLE_RUN_START")
-        elif valid_ref and unavailable_start is not None:
-            unavailable_runs.append(dict(start=unavailable_start, end=previous_date.isoformat()))
-            unavailable_start = None
-            if day not in own:
-                boundaries[day]["reasons"].add("SOURCE_REFERENCE_COVERAGE_RESUMES")
+    return (row["symbol"] == "EWIC" and trading_day(row) == date(2024, 9, 26)
+            and tuple(row.get(k) for k in ("open", "high", "low", "close", "volume", "reference_price"))
+            == (42, 42, 41.95, 41.48, 65, 37.71))
+
+
+def assess_history(rows, events, *, reviewed_breaks=(), accepted_changes=()):
+    """Compare each reference price with the previous quoted close.
+
+    Return one link per row and the reason for each break. Weekends, holidays,
+    missing sessions and long gaps are not breaks. A price that never moved
+    without a reason still connects.
+
+    ``reviewed_breaks`` holds dates on which other records show a false price
+    or a change without known terms. ``accepted_changes`` holds dates on which
+    the reference price only corrects a wrong quotation. Neither can be found
+    from the quotations alone.
+    """
+    if not rows or len({row["symbol"] for row in rows}) != 1:
+        raise ValueError("Assess one stock code at a time")
+    rows = sorted(rows, key=trading_day)
+    days = [trading_day(row) for row in rows]
+    if len(set(days)) != len(days):
+        raise ValueError("Each date needs a single quotation")
+    expected = {e.effective_date: float(e.factors()["distribution_reference"]) for e in events}
+    reviewed, accepted = set(reviewed_breaks), set(accepted_changes)
+    if expected.keys() & reviewed:
+        raise ValueError("A date cannot be both an event and a break")
+    links, breaks, previous, waiting = [], {}, None, None
+    for row, day in zip(rows, days):
+        reference, false = row.get("reference_price"), row.get("price_basis") in REPLACED | {PLACEHOLDER}
+        if previous is None:
+            link = "first"
+        elif day in expected:
+            link, waiting = "event", expected[day]
+        elif day in reviewed:
+            link, breaks[day] = "break", "REVIEWED_BREAK"
+        elif false != (previous.get("price_basis") in REPLACED | {PLACEHOLDER}):
+            link, breaks[day] = "break", "PLACEHOLDER_PRICE_STARTS_OR_ENDS"
+        elif false:
+            link = "unknown"
+        elif positive_price(reference) and positive_price(previous["close"]):
+            # After an untraded ex-date the lowered reference price is printed again.
+            repeated = waiting is not None and not reference_changed(reference, waiting)
+            if not reference_changed(reference, previous["close"]) or repeated or day in accepted:
+                link = "same"
             else:
-                gaps.append(dict(date=day, reasons=["SOURCE_REFERENCE_COVERAGE_RESUMES"],
-                                 previous_source_date=previous_date.isoformat(), missing_official_sessions=0))
-        if previous_date is not None:
-            missing_sessions = bisect_left(sessions, t)-bisect_right(sessions, previous_date)
-            reasons = []
-            if missing_sessions:
-                reasons.append("OFFICIAL_SESSION_WITHOUT_SOURCE_ROW")
-            if (t-previous_date).days > 14:
-                reasons.append("SOURCE_DATE_GAP_OVER_14_DAYS")
-            if reasons:
-                gaps.append(dict(date=day, reasons=reasons, previous_source_date=previous_date.isoformat(),
-                                 missing_official_sessions=missing_sessions))
-        if day not in own:
-            alignment = aligned.get(day)
-            aligned_match = False
-            if alignment and previous_trade is not None and valid_ref:
-                if (previous_trade["trading_date"].date().isoformat() != alignment["cum_date"]
-                        or Decimal(str(previous_trade["close_price_raw"])) != Decimal(alignment["cum_close"])):
-                    raise ValueError("Delayed-reference alignment lost its last-traded cum binding")
-                between = [r for r in rows if alignment["effective_date"] <= r["trading_date"].date().isoformat() < day]
-                if not between or any(
-                    r.get("traded_volume_shares_raw") is None
-                    or not isfinite(r["traded_volume_shares_raw"])
-                    or r["traded_volume_shares_raw"] != 0 for r in between
-                ):
-                    raise ValueError("Delayed-reference alignment requires known zero-volume intervening rows")
-                expected = (Decimal(alignment["cum_close"])-Decimal(alignment.get("cash_per_old_share", "0"))
-                            +Decimal(alignment.get("rights_per_old_share", "0"))*Decimal(alignment.get("subscription_price", "0")))/Decimal(alignment["share_multiplier"])
-                if abs(Decimal(str(ref))-expected) > reference_tolerance:
-                    raise ValueError("Delayed-reference alignment does not explain the source reference")
-                aligned_match = True
-            if row["reset_break_candidate"] and not aligned_match:
-                boundaries[day]["reasons"].add("UNEXPLAINED_FROZEN_REFERENCE_RESET")
-            if previous_trade is not None and valid_ref:
-                expected = Decimal(str(previous_trade["close_price_raw"]))
-                prior_day = previous_trade["trading_date"].date().isoformat()
-                for event in ordered:
-                    if prior_day < event["effective_date"] <= day:
-                        expected = (expected - Decimal(event.get("cash_per_old_share", "0"))
-                                    + Decimal(event.get("rights_per_old_share", "0"))
-                                    * Decimal(event.get("subscription_price", "0"))) / Decimal(event["share_multiplier"])
-                if abs(Decimal(str(ref))-expected) > reference_tolerance:
-                    boundaries[day]["reasons"].add("SOURCE_REFERENCE_DIFFERS_FROM_PREVIOUS_TRADE")
-        if recorded_trade(row):
-            previous_trade = row
-        previous_date = t
-    if unavailable_start is not None:
-        unavailable_runs.append(dict(start=unavailable_start, end=end.isoformat()))
-    # A reference restart may also coincide with an ordinary source gap.
-    gap_dates = {}
-    for gap in gaps:
-        if gap["date"] not in gap_dates:
-            gap_dates[gap["date"]] = dict(gap)
+                link, breaks[day] = "break", "REFERENCE_CHANGE_WITHOUT_REVIEWED_TERMS"
+        elif (not positive_price(reference) and row["volume"] == 0 and positive_price(row["close"])
+              and row["close"] == previous["close"] and day >= FIRST_REFERENCE and day not in UNRELIABLE_DATES):
+            link = "same"
         else:
-            gap_dates[gap["date"]]["reasons"] = sorted(set(gap_dates[gap["date"]]["reasons"]+gap["reasons"]))
-            gap_dates[gap["date"]]["missing_official_sessions"] = max(gap_dates[gap["date"]]["missing_official_sessions"], gap["missing_official_sessions"])
-    return dict(symbol=symbol, window_start=start.isoformat(), window_end=end.isoformat(),
-                scope_id=f"{symbol}:history:{start}:{end}", event_ids=[r["event_id"] for r in records],
-                price_rows=len(rows), coverage_status="REFERENCE_AND_CANDIDATE_SCREENED_HISTORY",
-                reference_unavailable_intervals=unavailable_runs,
-                reference_tolerance_pkr=str(reference_tolerance),
-                unresolved_boundaries=[dict(date=day, reasons=sorted(v["reasons"]), candidate_event_ids=sorted(v["candidate_event_ids"]))
-                                       for day, v in sorted(boundaries.items())], return_boundaries=[gap_dates[d] for d in sorted(gap_dates)])
+            link = "unknown"
+        if recorded_trade(row) and not repeated_cum_quote(row):
+            waiting = None
+        links.append(link)
+        previous = row
+    for start, end in MISSING_REFERENCES:
+        missing = [i for i, day in enumerate(days) if start <= day < end and links[i] in ("unknown", "first")]
+        if missing:
+            breaks.setdefault(days[missing[0]], "REFERENCE_PRICES_STOP")
+            if missing[-1] + 1 < len(days):
+                breaks.setdefault(days[missing[-1]], "LAST_DAY_WITHOUT_REFERENCE_PRICE")
+    return dict(links=links, breaks=dict(sorted(breaks.items())))

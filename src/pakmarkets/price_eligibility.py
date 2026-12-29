@@ -1,5 +1,14 @@
-"""Check price ranges, reported trades and trading calendar conflicts."""
+"""Check prices, daily ranges, reported trades and changes in the reference price.
+
+Each row is a dictionary with the columns of the daily share prices.
+"""
 from math import isfinite
+
+# One paisa is rounding. A larger difference shows a dividend, bonus or other change.
+REFERENCE_TOLERANCE = 0.0105
+FILLED = 'high and low filled with close'
+PLACEHOLDER = 'placeholder price'
+REPLACED = frozenset({'placeholder replaced with PSX close', 'wrong price replaced with PSX close'})
 
 
 def positive_price(value):
@@ -7,17 +16,38 @@ def positive_price(value):
 
 
 def recorded_trade(row):
-    volume = row.get('traded_volume_shares_raw')
-    return positive_price(row.get('close_price_raw')) and positive_price(volume)
+    return positive_price(row.get('close')) and positive_price(row.get('volume'))
+
+
+def reference_changed(reference, previous_close):
+    """Whether the exchange changed the price from which the day is measured."""
+    return (positive_price(reference) and positive_price(previous_close)
+            and abs(reference - previous_close) > REFERENCE_TOLERANCE)
 
 
 def range_valid(row, *, close=False, open=False):
-    high, low = row.get('high_price_raw'), row.get('low_price_raw')
+    high, low = row.get('high'), row.get('low')
     if not positive_price(high) or not positive_price(low) or high < low:
         return False
-    return all(positive_price(row.get(name + '_price_raw'))
-               and low <= row[name + '_price_raw'] <= high
+    return all(positive_price(row.get(name)) and low <= row[name] <= high
                for name, required in [('close', close), ('open', open)] if required)
+
+
+def flat_range(row, *, close=False):
+    """High and low for true range, the stochastic measures and the directional index.
+
+    A day without a trade counts as flat, with both equal to the close.
+    """
+    if row.get('volume') == 0:
+        return (row['close'], row['close']) if positive_price(row.get('close')) else (None, None)
+    return (row['high'], row['low']) if range_valid(row, close=close) else (None, None)
+
+
+def observed_range(row, *, close=False, open=False):
+    """Whether a trade set the high and low. Range volatility leaves out all other days."""
+    return positive_price(row.get('volume')) and range_valid(row, close=close, open=open)
+
+
 KIBOR_INFORMATIONAL_FLAGS = frozenset({
     'registered_overprint_glyph_collapse', 'registered_en_dash_tenor_decode',
     'non_two_decimal_bid_precision', 'non_two_decimal_offer_precision',
@@ -32,14 +62,6 @@ AUCTION_RATIO_INFORMATIONAL_FLAGS = frozenset({
 def blocking_flags(flags, informational):
     """Block records with missing flags or warnings outside the informational list."""
     return flags is None or bool(set(flags) - informational)
-
-
-def calendar_blocks(record):
-    """Block unresolved calendar conflicts and contradictory official records."""
-    return bool(record.get('hard_official_conflict', False)) or (
-        bool(record.get('evidence_conflict', False))
-        and not (bool(record.get('canonical_resolved', False))
-                 and bool(record.get('safe_for_official_session_filter', False))))
 
 
 def temporal_ranges(highs, lows, closes, breaks, invalid, *, period=14):

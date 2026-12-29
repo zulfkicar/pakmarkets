@@ -12,6 +12,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from pakmarkets.feature_engine_v1 import (
     FeatureEngineError,
     adx_wilder,
+    amihud_illiquidity,
     assign_segments,
     close_location_value,
     garman_klass_volatility,
@@ -206,6 +207,13 @@ class FeatureEngineV1Tests(unittest.TestCase):
         unclamped = (2.0 * low - high - low) / (high - low)
         self.assertLess(unclamped, -1.0)
         self.assertEqual(close_location_value([high], [low], [low]), [-1.0])
+
+    def test_amihud_averages_over_traded_days(self) -> None:
+        returns, turnovers, segments = [None, .02, 0., .03], [100., 200., 0., 300.], [1] * 4
+        result = amihud_illiquidity(returns, turnovers, segments, size=3, minimum=2)
+        self.assertEqual(result[:3], [None] * 3)
+        self.assertAlmostEqual(result[3], .0001)
+        self.assertEqual(amihud_illiquidity(returns, turnovers, segments, size=3, minimum=3), [None] * 4)
 
     def test_percentile_midrank_is_date_local_and_missing_safe(self) -> None:
         self.assertEqual(percentile_rank([10.0, 20.0, 20.0, None]), [0.0, 0.75, 0.75, None])
