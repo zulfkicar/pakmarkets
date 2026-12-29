@@ -2,10 +2,11 @@
 
 Pass observations in order and supply a segment ID for each row.
 Rolling and lagged calculations require finite inputs within one segment.
-Begin a new segment at a gap, a change in security or a price reset.
+Begin a new segment at a missing session, a change in security or a price reset.
+Weekends and holidays do not begin a segment.
 
 Choose eligible rows before calling these functions. For share prices,
-price_eligibility.py provides checks for price and volume inputs.
+share_indicators.py does this and calculates all share measures.
 """
 
 from __future__ import annotations
@@ -630,6 +631,28 @@ def garman_klass_volatility(
         terms.append(range_term - close_term)
     means = rolling_mean(terms, segments, size)
     return [None if value is None or value < 0.0 else math.sqrt(value) for value in means]
+
+
+def amihud_illiquidity(
+    returns: Sequence[Number | None],
+    turnovers: Sequence[Number | None],
+    segments: Sequence[object],
+    size: int = 20,
+    minimum: int = 10,
+) -> list[MaybeFloat]:
+    """Mean of abs(return) / turnover over the traded days of each window."""
+
+    _validate_parallel(returns, turnovers, segments)
+    result: list[MaybeFloat] = []
+    for index in range(len(returns)):
+        window = _window(returns, segments, index, size)
+        if window is None:
+            result.append(None)
+            continue
+        traded = turnovers[index - size + 1 : index + 1]
+        terms = [abs(change) / float(value) for change, value in zip(window, traded) if _finite(value) and value > 0]
+        result.append(math.fsum(terms) / len(terms) if len(terms) >= minimum else None)
+    return result
 
 
 def close_location_value(

@@ -1,18 +1,26 @@
-"""Check the examples in the methods guide using the downloaded tables, pandas, NumPy and PyArrow."""
+"""Check the counts and examples in the methods guide against the downloaded tables.
+
+The script also runs the published calculation code on a few stock codes and
+compares the results with the tables. It needs pandas, NumPy and PyArrow.
+"""
 import csv
 import json
 import sys
 from collections import Counter
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.compute as pc
+import pyarrow.csv as pcsv
 import pyarrow.parquet as pq
 
 pa.set_cpu_count(1)
 pa.set_io_thread_count(1)
 root = Path(sys.argv[1] if len(sys.argv) > 1 else 'dataset')
-tables = {t['id']: root / t['path'] for t in json.loads((root / 'catalog.json').read_text(encoding='utf8'))['tables']}
+catalog = json.loads((root / 'catalog.json').read_text(encoding='utf8'))['tables']
+tables = {t['id']: root / t['path'] for t in catalog}
 
 def check(label, actual, expected):
     if actual != expected:
@@ -22,8 +30,89 @@ def check(label, actual, expected):
 def batches(table, cols):
     return pq.ParquetFile(tables[table]).iter_batches(columns=cols.split(), use_threads=False)
 
+def rows(table):
+    with tables[table].open(encoding='utf-8-sig', newline='') as src:
+        yield from csv.DictReader(src)
+
+def values(table, field):
+    if tables[table].suffix == '.csv':
+        return Counter(r[field] for r in rows(table))
+    found = Counter()
+    for batch in batches(table, field):
+        found.update({v['values']: v['counts'] for v in batch[0].value_counts().to_pylist()})
+    return found
+
 def count(mask):
     return pc.sum(pc.fill_null(mask, False)).as_py()
+
+def check_files():
+    import hashlib
+    manifest = json.loads(Path(__file__).with_name('downloads.json').read_text(encoding='utf8'))
+    guide, = [item['members'] for item in manifest if item['name'] == 'field-guide.zip']
+    for name, expected in guide.items():
+        with (root / name).open('rb') as stream:
+            check('Matching guide file ' + name, hashlib.file_digest(stream, 'sha256').hexdigest() == expected, True)
+    expected_files = {item['id']: (item['path'], item['content_sha256']) for item in manifest if 'id' in item}
+    check('Catalogue matches the download manifest',
+          {t['id']: (t['path'], t['sha256']) for t in catalog} == expected_files, True)
+    totals = Counter()
+    for t in catalog:
+        with tables[t['id']].open('rb') as f:
+            check('Digest ' + t['id'], hashlib.file_digest(f, 'sha256').hexdigest() == t['sha256'], True)
+        if tables[t['id']].suffix == '.parquet':
+            meta = pq.ParquetFile(tables[t['id']])
+            found = meta.metadata.num_rows, meta.schema_arrow.names
+        elif tables[t['id']].suffix == '.csv':
+            parsing = pcsv.ParseOptions(newlines_in_values=True)
+            with pcsv.open_csv(tables[t['id']], parse_options=parsing, convert_options=pcsv.ConvertOptions(
+                    column_types=dict.fromkeys(t['cols'], pa.string()))) as reader:
+                found = sum(b.num_rows for b in reader), reader.schema.names
+        else:
+            with tables[t['id']].open(encoding='utf8') as f:
+                found = sum(1 for _ in f), t['cols']
+        if found != (t['rows'], t['cols']):
+            raise ValueError(f"{t['id']} differs from the catalogue")
+        totals.update(tables=1, rows=found[0], columns=len(found[1]))
+    check('Release', dict(totals), dict(tables=75, rows=37038237, columns=825))
+    with (root / 'fields.csv').open(encoding='utf8', newline='') as f:
+        fields = [(r['table_id'], r['column']) for r in csv.DictReader(f)]
+    check('Field guide lists each column once, in order', fields == [(t['id'], c) for t in catalog for c in t['cols']], True)
+
+def check_labels():
+    """Labels that show how a value was found."""
+    for table, field, expected in [
+        ('core.psx_daily_quotations', 'price_basis', {
+            'reported': 2095764, 'high and low filled with close': 1478948, 'placeholder price': 35271,
+            'no close reported': 12547, 'placeholder replaced with PSX close': 6562, 'close taken from open': 126,
+            'wrong price replaced with PSX close': 7, 'close confirmed by next reference price': 3}),
+        ('core.psx_daily_quotations', 'reference_basis', {
+            'reported': 1776611, 'not available': 800778, 'inferred from open': 605641,
+            'inferred from unchanged close': 446198}),
+        ('prices.adjusted_history', 'return_status', {
+            'GROSS_PRICE_RETURN': 1079063, 'SOURCE_REFERENCE_UNAVAILABLE': 560374,
+            'GROSS_PRICE_RETURN_INFERRED_REFERENCE': 518080, 'NO_TRADE_PRICE_CARRIED': 513882,
+            'GROSS_ENTITLEMENT_RETURN': 4374, 'UNRESOLVED_ACTION_BOUNDARY': 4082,
+            'RIGHTS_OR_SOURCE_BASIS_POLICY_REQUIRED': 179, 'NO_PREVIOUS_TRADED_PRICE': 113,
+            'GROSS_ENTITLEMENT_CHAIN_RETURN': 2}),
+        ('prices.event_factors', 'evidence_grade', {
+            'printed terms': 2875, 'notice and quotation checked': 1265, 'payout column, amount chosen to fit': 167,
+            'printed terms read from a scan': 147, 'printed terms, subscription at par assumed': 70,
+            'printed terms, one of several versions': 25, 'payout column, individual review': 13,
+            'individual review': 7}),
+        ('core.psx_reset_reconciliation', 'outcome', {
+            'entitlement_reset': 4550, 'reference_lowered_terms_not_reviewed': 151, 'reference_raised': 79,
+            'conflicting': 1}),
+        ('core.psx_session_calendar', 'closure_status', {
+            'observed_session': 6973, 'closed_weekend': 2926, 'closed_no_session_found': 305,
+            'annual_schedule_confirmed_by_strict_notice': 58, 'strict_notice_no_annual_calendar_source': 24,
+            'strict_notice_outside_same_date_annual_schedule': 23, 'listed_holiday_was_trading_day': 7,
+            'session_missing_from_archive': 4}),
+        ('core.sbp_government_auction_observation', 'bid_outcome', {
+            'accepted': 2417, 'bids rejected': 312, 'no bids received': 253, None: 400}),
+        ('core.psx_observed_to_durable_mapping', 'match_supported', {
+            'True': 663, 'False': 243, 'Not applicable': 3467}),
+    ]:
+        check(f'{table} {field}', dict(values(table, field)), expected)
 
 def check_equities():
     totals = Counter()
@@ -46,7 +135,7 @@ def check_equities():
             if '2025-04-18' <= str(d)[:10] <= '2025-04-28':
                 luck[str(d)[:10]] = (price, vol)
     check('Stock codes', len(codes), 723)
-    check('Quote checks', dict(totals), dict(unusable=20968, inconsistent=363035, quoted=1541706, traded=1703519))
+    check('Quote checks', dict(totals), dict(unusable=20810, inconsistent=363033, quoted=1541866, traded=1703519))
     start = luck['2025-04-18'][0]
     end = luck['2025-04-28'][0]
     check('Days with an unchanged price and zero volume', sum(item == (start, 0) for item in luck.values()), 5)
@@ -55,7 +144,7 @@ def check_equities():
     with tables['corrections.psx_source_corrections'].open(encoding='utf-8-sig') as f:
         journal = [v for v in csv.DictReader(f) if v['symbol']=='ORM' and v['trading_date']=='2024-05-14']
     check('ORM reviewed fields', len({r['field'] for r in journal}), 6)
-    check('Rows in the adjusted price history', pq.ParquetFile(tables['prices.adjusted_history']).metadata.num_rows, 815000)
+    check('Rows in the adjusted price history', pq.ParquetFile(tables['prices.adjusted_history']).metadata.num_rows, 2680149)
 
 def check_kibor():
     key = 'observation_date report_number'
@@ -79,59 +168,66 @@ def check_kibor():
     check('Mismatched document counts', sum(docs.get(k)!=rates.get(k) for k in set(docs) | set(rates)), 0)
 
 def check_pmex():
-    missing = mismatch = 0
-    for batch in batches('core.pmex_source_post_date_eod', 'traded_volume no_trade'):
-        volume, flag = batch.columns
+    missing = stated = 0
+    unknown = Counter()
+    for batch in batches('core.pmex_source_post_date_eod', 'traded_volume no_trade posted_date'):
+        volume, flag, day = batch.columns
         missing += volume.null_count
-        mismatch += count(pc.not_equal(pc.is_null(volume), pc.is_null(flag)))
+        stated += count(pc.and_(pc.is_null(volume), pc.is_valid(flag)))
+        for d, v in zip(*(x.filter(pc.and_(pc.is_valid(volume), pc.is_null(flag))).to_pylist() for x in (day, volume))):
+            unknown[v == 0 and d > date(2020, 10, 24)] += 1
     check('Missing PMEX volumes', missing, 47)
-    check('Rows where missing volume and missing trading status disagree', mismatch, 0)
+    check('Rows with a trading status but no volume', stated, 0)
+    check('Zero volumes after 24 October 2020 with an unknown trading status', dict(unknown), {True: 24199})
+
+def check_index_links(issues, members):
+    """A right and its parent can share an ISIN on the same index date."""
+    for issue in issues:
+        for key, prefix in [('record_id', ''), ('other_record_id', 'related_')]:
+            member = members.get(issue[key])
+            if not member or any(member[field] != issue[prefix + field] for field in ('symbol', 'isin')):
+                raise ValueError(f"Index instrument does not match record {issue[key]}")
+            if (member['snapshot_date'], member['index_name']) != (issue['snapshot_date'], issue['index_name']):
+                raise ValueError(f"Wrong index or date for record {issue[key]}")
+
 
 def check_reference():
-    def rows(name):
-        with tables[name].open(encoding='utf-8-sig', newline='') as src:
-            yield from csv.DictReader(src)
-
-    def values(name, field):
-        for batch in batches(name, field):
-            yield from batch[0].to_pylist()
-
     links = list(rows('core.psx_observed_to_durable_mapping'))
     supported = [r['security_id'] for r in links if r['security_id']]
-    check('Supported stock codes', len(supported), 615)
-    check('Distinct securities', len(set(supported)), 605)
+    check('Supported stock codes', len(supported), 663)
+    check('Distinct securities', len(set(supported)), 623)
     check('PMEX groups with conflicting closes',
-          Counter(values('extension.pmex_field_agreement', 'close_agreement'))['DISAGREEMENT'], 61204)
-    check('KIBOR reports without rates', len(list(values('core.sbp_kibor_unresolved_document', 'reason'))), 3)
+          values('extension.pmex_field_agreement', 'close_agreement')['DISAGREEMENT'], 61204)
+    check('KIBOR reports without rates', sum(values('core.sbp_kibor_unresolved_document', 'reason').values()), 3)
     check('Quotes excluded by the stricter window check',
-          Counter(values('extension.history_screen_coverage', 'window_eligible'))[False], 1854019)
+          values('extension.history_screen_coverage', 'window_eligible')[False], 1852617)
     group_sizes = {}
     for b in batches('actions.evidence_clusters','group_id report_count'):
         group_sizes.update(zip(b[0].to_pylist(), b[1].to_pylist()))
     check('Groups of similar reports', len(group_sizes), 359)
-    members = Counter(values('actions.cluster_membership', 'group_id'))
+    members = values('actions.cluster_membership', 'group_id')
     check('Group counts match', dict(members) == group_sizes, True)
-    ricl = set(range(114733, 114738))
-    source = '51% (B ) 06-May-3035'
-    expected = {i: ('2025-05-06', source) for i in ricl}
+    ricl = [*range(114733, 114738), 183217]
     notices = set()
     reports = {}
     for r in rows('core.psx_corporate_action_observation'):
         key = int(r['action_id'])
         notices.add(key)
         if key in ricl:
-            reports[key] = (r['ex_date'], r['terms'])
-    check('Reliance Insurance notices and printed terms', reports == expected, True)
+            reports[key] = (r['ex_date'], r['terms'], r['date_basis'])
+    check('Reliance Insurance notices', reports == dict.fromkeys(
+        ricl, ('2025-05-06', '51% (B )', 'corrected from later sheets')), True)
     terms = {}
     for batch in batches('research.actions', 'action_id ex_date reported_terms'):
         for r in batch.to_pylist():
             if r['action_id'] in ricl:
                 terms[r['action_id']] = (r['ex_date'], r['reported_terms'])
-    check('Reliance Insurance action terms', terms == expected, True)
+    check('Reliance Insurance printed terms', terms == {
+        i: ('2025-05-06', '51% (B )' if i == 183217 else '51% (B ) 06-May-3035') for i in ricl}, True)
     dates = {int(r['action_id']): r['ex_date'] for r in rows('core.psx_action_factor_eligibility')
              if int(r['action_id']) in ricl}
     check('Reliance Insurance bonus check dates', dates == dict.fromkeys(ricl, '2025-05-06'), True)
-    check('Distinct action reports', len(notices), 116130)
+    check('Distinct action reports', len(notices), 190046)
     check('Reports match the terms table', set(values('research.actions','action_id')) == notices, True)
     check('Unknown group members', len(set(values('actions.cluster_membership','action_id')) - notices), 0)
     check('Reports match the bonus test',
@@ -141,10 +237,15 @@ def check_reference():
         issues = list(rows('core.psx_'+kind))
         check(kind, len(issues), expected)
         wanted = {r[k] for r in issues for k in ('record_id','other_record_id')}
-        dates = {}
+        records = {}
         for r in rows('core.psx_'+market):
             if r['record_id'] in wanted:
-                dates[r['record_id']] = r.get('request_date', r.get('snapshot_date'))
+                if r['record_id'] in records:
+                    raise ValueError('Duplicate record ID in ' + market)
+                records[r['record_id']] = r
+        if kind == 'index_duplicate_conflict':
+            check_index_links(issues, records)
+        dates = {k: r.get('request_date', r.get('snapshot_date')) for k, r in records.items()}
         check('Records on the wrong date', sum(dates.get(r[k]) != r.get('request_date', r.get('snapshot_date'))
               for r in issues for k in ('record_id','other_record_id')), 0)
 
@@ -159,46 +260,134 @@ def check_public_orm():
     journal=pd.read_csv(tables['corrections.psx_source_corrections'])
     fixed=apply_public_corrections(q,journal)
     check('Applied ORM values',int((fixed.fillna(-1)!=q.fillna(-1)).sum().sum()),6)
-    y=subset('corrections.psx_corrected_features').set_index(keys,verify_integrity=True).sort_index()
-    frames=[subset(t).set_index(keys,verify_integrity=True).sort_index() for t in
+    y=subset('corrections.psx_corrected_features').set_index(keys).sort_index()
+    frames=[subset(t).set_index(keys).sort_index() for t in
             ['strict.psx_raw_feature_v1','extension.psx_close_input_features','extension.psx_close_indicators']]
+    check('Unique ORM keys',all(f.index.is_unique for f in [y,*frames]),True)
     check('ORM keys',all(f.index.equals(y.index) for f in frames),True)
     x=pd.concat(frames,axis=1)[y.columns]
     check('ORM cells',x.size,94342)
-    for tol,expected in [(0,(1040,293)),(1e-10,(752,41))]:
+    for tol,expected in [(0,(1255,103)),(1e-10,(1255,103))]:
         changed=~np.isclose(x.astype(float),y.astype(float),atol=tol,rtol=tol,equal_nan=True)
         check(f'ORM changes at {tol}',(int(changed.sum()),int(changed.any(axis=1).sum())),expected)
 
 def check_adjustments():
     import pandas as pd
-    import hashlib
-    for name,entry in ((t['id'],t) for t in json.loads((root/'catalog.json').read_text(encoding='utf8'))['tables']):
-        with tables[name].open('rb') as f:
-            check('Digest '+name,hashlib.file_digest(f,'sha256').hexdigest()==entry['sha256'],True)
-    a=pd.read_csv(tables['core.psx_corporate_action_observation'],keep_default_na=False).set_index('action_id')
-    b=pd.read_parquet(tables['research.actions']).set_index('action_id')
-    c=pd.read_csv(tables['core.psx_action_factor_eligibility'],keep_default_na=False).set_index('action_id')
+    a=pd.read_csv(tables['core.psx_corporate_action_observation'],keep_default_na=False,dtype=str).set_index('action_id')
+    b=pd.read_parquet(tables['research.actions'],columns=['action_id','action_type','original_action_type','symbol','reviewed_symbol'])
+    b=b.set_index(b.action_id.astype(str))
+    c=pd.read_csv(tables['core.psx_action_factor_eligibility'],keep_default_na=False,dtype=str).set_index('action_id')
     for frame in (a,b,c):
         check('Same classification',frame.action_type.sort_index().equals(a.action_type.sort_index()),True)
-        check('Earlier Reliance schedule',frame.loc[108712,'action_type'],'bonus_issue_percentage')
-        check('Changed classifications',int((frame.action_type!=frame.original_action_type).sum()),886)
+        check('Earlier Reliance schedule',frame.loc['108712','action_type'],'bonus_issue_percentage')
+        check('Changed classifications',int((frame.action_type!=frame.original_action_type).sum()),14609)
     organic=a.terms.str.replace(r'\s','',regex=True).str.upper().eq('10%BONUS') & a.company_name.str.contains('Organic')
-    check('Organic bonus reports',int((organic & a.action_type.eq('bonus_issue_percentage')).sum()),47)
-    e=pd.read_parquet(tables['prices.event_evidence'])
-    check('Located evidence',int((e.page.notna() & e.sha256.str.len().eq(64)).sum()),6463)
+    check('Organic bonus reports',int((organic & a.action_type.eq('bonus_issue_percentage')).sum()),75)
+    e=pd.read_parquet(tables['prices.event_evidence'],columns=['event_id','page','sha256'])
+    check('Located evidence',int((e.page.ge(1) & e.sha256.str.fullmatch('[a-f0-9]{64}')).sum()),60583)
+    check('Treet certificate notices',b.loc[['129754','61352','61358','61364'],'reviewed_symbol'].tolist(),['TCLTC']*4)
+    check('FFBL ordinary share notices',b.loc[['72085','72088','72091','72095','72099','72102','72104'],'reviewed_symbol'].tolist(),['FFBL']*7)
+    check('Symbols match eligibility records',b.symbol.fillna('').sort_index().tolist()==c.symbol.sort_index().tolist(),True)
+    check('Derivative suffix in notice codes',int(b.symbol.str.contains(r'-(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$',na=False).sum()),0)
     factors=pd.read_csv(tables['prices.event_factors'])
-    check('Factor keys',len(factors.drop_duplicates(['symbol','effective_date'])),1265)
+    check('Factor keys',len(factors.drop_duplicates(['symbol','effective_date'])),4569)
     check('Evidence coverage',set(e.event_id)==set(factors.event_id),True)
-    x=pd.read_parquet(tables['prices.adjusted_history'],columns=['symbol','trading_date','share_unit_factor','gross_return','retrospective_price_eligible','conservative_action_return'])
-    check('Assessed closes',int(x.retrospective_price_eligible.sum()),424834)
-    check('Returns',int(x.gross_return.count()),353623)
-    check('Notice-screened returns',int(x.conservative_action_return.count()),353508)
-    luck=x[x.symbol.eq('LUCK') & x.trading_date.lt('2025-04-28')]
+    adjusted=set(values('prices.adjusted_history','symbol'))
+    check('Codes with adjusted prices',len(adjusted),454)
+    check('Codes with factors',factors.symbol.nunique(),387)
+    check('Factors for other codes',len(set(factors.symbol)-adjusted),0)
+    traded=Counter()
+    for batch in batches('core.psx_daily_quotations','symbol trading_date volume'):
+        code,day,volume=batch.columns
+        recent=pc.and_(pc.greater(volume,0),pc.greater_equal(day.cast(pa.date32()),date(2013,11,11)))
+        traded.update(code.filter(recent).to_pylist())
+    check('Other codes with 1,000 traded days',len({s for s,n in traded.items() if n>=1000}-adjusted),0)
+    flags=[values('prices.adjusted_history',k)[True] for k in ('retrospective_price_eligible','gross_return_eligible')]
+    check('Assessed closes and eligible returns',flags,[1362912,1083439])
+    returns=[0,0]
+    for batch in batches('prices.adjusted_history','gross_return conservative_action_return'):
+        returns=[n+len(x)-x.null_count for n,x in zip(returns,batch.columns)]
+    check('Returns, and those that leave out open notice dates',returns,[1601519,1082865])
+    examples={r['event_id']:r for r in rows('prices.action_examples')}
+    ewic=examples['EWIC-20240926-bonus']
+    check('EWIC first accepted trade',ewic['first_trade_date'],'2024-09-27')
+    check('EWIC bonus return',abs(float(ewic['gross_entitlement_return'])-(37.71*1.1/41.48-1))<1e-12,True)
+    check('Dated leads in calculation inputs',sum(map(len,json.loads(
+        (Path(__file__).parent/'src/pakmarkets/calculation_inputs.json').read_text('utf8'))['open_dates'].values())),609)
+    luck=pd.read_parquet(tables['prices.adjusted_history'],columns=['share_unit_factor'],
+                         filters=[('symbol','=','LUCK'),('trading_date','<',pd.Timestamp('2025-04-28'))])
     check('LUCK pre-split rows',int(luck.share_unit_factor.astype(float).eq(0.2).sum()),6623)
 
+def check_calculations():
+    """Calculate the adjusted prices of four codes and the share indicators of six again.
+
+    The four have no rights issue and need no extra price breaks. This
+    sample derives the terms from the factors. For a check using the
+    supplied terms for all actions, run verify_series.py.
+    """
+    import numpy as np
+    import pandas as pd
+    from src.pakmarkets.price_adjustments import ActionEvent, adjusted_price_rows
+    from src.pakmarkets.share_indicators import share_indicators
+    from src.pakmarkets.source_corrections import apply_public_corrections
+
+    def subset(name, code):
+        return pd.read_parquet(tables[name],filters=[('symbol','=',code)]).sort_values('trading_date')
+    def records(frame):
+        return frame.astype(object).where(frame.notna(),None).to_dict('records')
+    def differences(result, table):
+        found = 0
+        for name, column in result.items():
+            x, y = np.array(column,dtype=object), table[name].astype(object).to_numpy()
+            blank = pd.isna(x), pd.isna(y)
+            both = ~(blank[0] | blank[1])
+            if any(isinstance(v,str) for v in y[both][:1]) and not name.endswith('_factor'):
+                same = x[both] == y[both]
+            else:
+                same = np.isclose(x[both].astype(float),y[both].astype(float),rtol=1e-9,atol=1e-12)
+            found += int((blank[0] != blank[1]).sum() + (~same).sum())
+        return found
+    sessions=[date.fromisoformat(r['calendar_date']) for r in rows('core.psx_session_calendar') if r['closure_status'] in
+              ('observed_session','listed_holiday_was_trading_day','session_missing_from_archive')]
+    terms={r['event_id']: r for r in rows('prices.action_examples')}
+    events={}
+    for r in rows('prices.event_factors'):
+        capital, paid = Decimal(r['capital_reference']), Decimal(r['distribution_reference'])
+        shares, cum = Decimal(r['volume_factor']), terms[r['event_id']]['cum_date']
+        events.setdefault(r['symbol'],[]).append(ActionEvent(
+            r['event_id'],r['symbol'],date.fromisoformat(r['effective_date']),date.fromisoformat(cum),
+            capital/Decimal(r['capital_factor']),shares,(capital-paid)*shares,source_basis='quoted_unadjusted'))
+    cells=wrong=0
+    calculated=('FTMM','PSEL','SYS','TPLI')
+    for code in calculated:
+        table=subset('prices.adjusted_history',code)
+        quotes=subset('core.psx_daily_quotations',code)
+        result=pd.DataFrame(adjusted_price_rows(records(quotes),events[code],
+            notice_dates=[d.date() for d in table.trading_date[table.open_notice_lead]])).drop(columns=['price_basis','reference_basis'])
+        # Compare calendar dates, independent of pandas' timestamp resolution.
+        for name in ('trading_date','previous_traded_date','adjustment_anchor'):
+            result[name], table[name] = (pd.to_datetime(x[name]).dt.strftime('%Y-%m-%d') for x in (result,table))
+        result['applied_event_ids'], table['applied_event_ids'] = (x.applied_event_ids.map(','.join) for x in (result,table))
+        cells+=result.size
+        wrong+=differences(result,table)
+    check('Values of the adjusted prices calculated again, and differences',(cells,wrong),(616892,0))
+    cells=wrong=0
+    journal=pd.read_csv(tables['corrections.psx_source_corrections'])
+    for code in (*calculated,'ASLPS','ORM corrected'):
+        quotes=subset('core.psx_daily_quotations',code.split()[0])
+        name='strict.psx_raw_feature_v1'
+        if code=='ORM corrected':
+            quotes, name = apply_public_corrections(quotes,journal), 'corrections.psx_corrected_features'
+        result=share_indicators(records(quotes),sessions)
+        cells+=len(result)*len(quotes)
+        wrong+=differences(result,subset(name,code.split()[0]))
+    check('Values of the share indicators calculated again, and differences',(cells,wrong),(657690,0))
+
 if __name__ == '__main__':
-    if json.loads((root/'catalog.json').read_text())['dataset_version']=='V1':
-        check_adjustments()
+    check_files()
+    check_labels()
+    check_adjustments()
+    check_calculations()
     check_public_orm()
     check_equities()
     check_kibor()

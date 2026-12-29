@@ -36,6 +36,20 @@ def install(src,dst):
             if digest(dst)!=digest(ready):
                 raise
 
+def preflight(entries,root):
+    """Check the entire destination before installing even a single table.
+
+    The tag stays V1 across corrections. Existing files must agree with the
+    specific revision in downloads.json, including an incomplete earlier run.
+    """
+    for e in entries:
+        expected = {e['path']:e['content_sha256']} if 'path' in e else e['members']
+        for name, checksum in expected.items():
+            path = within(root,name)
+            if path.exists() and (not path.is_file() or digest(path)!=checksum):
+                raise FileExistsError(f'{path} differs from this V1 revision. '
+                                      'Keep the earlier copy and use --output with a new folder.')
+
 def download(entry,root,local=None):
     if 'path' in entry:
         target=within(root,entry['path'])
@@ -43,6 +57,9 @@ def download(entry,root,local=None):
             if digest(target)!=entry['content_sha256']:raise FileExistsError(f'{target} differs from the release. Choose a new output folder to keep both copies.')
             return
     name=entry['name']
+    if entry['unpack']=='zip' and entry.get('members') and all(
+            within(root,k).is_file() and digest(within(root,k))==h for k,h in entry['members'].items()):
+        return
     print('Downloading' if not local else 'Checking',name,flush=True)
     with tempfile.TemporaryDirectory(dir=root) as work:
         work=Path(work)
@@ -54,6 +71,15 @@ def download(entry,root,local=None):
         if file.stat().st_size!=entry['bytes'] or digest(file)!=entry['sha256']:raise ValueError('The downloaded file failed its checksum check. Try again with '+name)
         if entry['unpack']=='zip':
             with zipfile.ZipFile(file) as z:
+                members=entry['members']
+                listed=z.namelist()
+                if set(listed)!=set(members) or len(listed)!=len(members):
+                    raise ValueError('Unexpected field guide contents')
+                for key in listed:
+                    within(root,key)
+                    with z.open(key) as src:
+                        if hashlib.file_digest(src,'sha256').hexdigest()!=members[key]:
+                            raise ValueError(f'Invalid field guide member {key}')
                 for member in z.infolist():
                     if member.is_dir():continue
                     dest=within(root,member.filename)
@@ -75,6 +101,7 @@ def main():
     parser.add_argument('--local',type=Path,help='Use an existing folder of release assets.')
     args=parser.parse_args()
     entries=json.loads(Path(__file__).with_name('downloads.json').read_text(encoding='utf8'))
+    all_entries=entries
     if args.table:
         unknown=set(args.table)-{v.get('id') for v in entries}
         if unknown:parser.error('Unknown table IDs: '+', '.join(sorted(unknown)))
@@ -84,6 +111,7 @@ def main():
     if catalog.exists() and json.loads(catalog.read_text(encoding='utf8')).get('dataset_version')!='V1':
         parser.error('This folder contains a different release. Choose a new folder with --output.')
     root.mkdir(exist_ok=True,parents=True)
+    preflight(all_entries,root)
     for entry in entries:download(entry,root,args.local)
     print('Verified',len(entries),'files in',root)
 
