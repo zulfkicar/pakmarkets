@@ -1,14 +1,14 @@
 # PakMarkets V1
 
-PakMarkets brings together share prices, company notices, index members, futures, commodities, interest rates and economic statistics for Pakistan. Daily quotations cover **723 stock codes** from 30 June 1998 to 30 September 2026. **454 codes have adjusted prices**, including 308 added in this revision.
+PakMarkets brings together share prices, company notices, index members, futures, commodities, interest rates and economic statistics for Pakistan. Daily quotations cover **723 stock codes** from 30 June 1998 to 30 September 2026. **454 codes have adjusted prices**.
 
 [Browse the catalogue](https://zulfkicar.github.io/pakmarkets/) · [Download V1](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) · [Field guide](https://github.com/zulfkicar/pakmarkets/releases/download/V1/field-guide.zip) · [Sources and methods](METHODS.md)
 
-**V1 revision of 29 December 2026.** The release contains 75 tables, 37,038,237 rows and 825 columns. We added 73,916 notices and 3,304 adjustment events, corrected prices on days without trades and recalculated indicators. Futures changes now run through September 2026. The [release notes](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) list the changes.
+**V1 revision of 30 December 2026.** The main download contains 75 tables, 37,491,943 rows and 854 columns. This revision adds verified references and correction records, repairs return intervals and separates source dates from economic dates. The [review evidence](evidence/README.md) lists the changes, limitations and checks.
 
 If you already have V1, keep your old files and checksums. Download the matching code and data into a **new folder**. The V1 name stays the same across revisions.
 
-Of the 73,916 added notices, 61,444 came from 1,342 newly collected PDFs and 12,472 from sheets already held. Three of the older PDFs had no rows in the first release. In total, 1,345 sheet dates appear for the first time.
+**Optional historical research.** [Download the separate archive](https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-historical-research.zip) for earlier features and targets, exchange-weighted averages, dated price comparisons, estimated index membership, earlier futures labels, seven additional instruments in index reports and five provisional identifier leads. The main installer does not load it. [Read the sample definitions](HISTORICAL.md) before using the data.
 
 ## Choose a table
 
@@ -20,7 +20,9 @@ Of the 73,916 added notices, 61,444 came from 1,342 newly collected PDFs and 12,
 
 For a historical price chart, use the appropriate adjusted close in `prices.adjusted_history`. Check `adjustment_segment` and the underlying company first. A price series can cross a gap in identity or an unresolved change in units.
 
-For returns between trades, start with `gross_return` and inspect `return_status`. The table contains 1,601,519 returns, including 518,080 based on inferred reference prices. Filter on `gross_return_eligible` for the 1,083,439 returns based on reported references. Use `conservative_action_return` to leave out intervals with an unresolved notice. Check the time between trades. It can be weeks or months.
+For returns between trades, start with `gross_return` and inspect `return_status`. Of 1,601,542 populated returns, 518,080 depend on inferred reference prices. Filter on `gross_return_eligible` for the 1,083,462 intervals covered by reported references. Use `conservative_action_return` for the 1,083,238 that also avoid open notices. Check the time between trades. It can be weeks or months.
+
+For a corrected price study, start with `corrections.psx_source_corrections`. The [corrected indicators](https://zulfkicar.github.io/pakmarkets/#table/corrections.psx_corrected_features) cover the complete history of 78 affected codes. The original quotation columns remain available. Review the [calculation example](evidence/README.md#using-the-correction-journal) before joining these views.
 
 **PSX price limits.** [Look up the 17 reconstructed regimes](https://zulfkicar.github.io/pakmarkets/price-limits/), [get the CSV](https://zulfkicar.github.io/pakmarkets/price-limits/psx-price-limit-schedule-v1.csv) or [save the two-page PDF](https://zulfkicar.github.io/pakmarkets/price-limits/psx-price-limit-guide-v1.pdf). The guide documents the V1 calculation, differences from historical downside rates and the 2008 floor approximation.
 
@@ -35,7 +37,7 @@ For returns between trades, start with `gross_return` and inspect `return_status
 
 ## Download the data
 
-For one table, choose **Download** on its catalogue page. To install everything, [get the matching project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip), extract it and open a terminal in the folder containing `download.py`. Use Python 3.11 or newer. Allow 4 GB of free space for the 1.44 GB download, 1.76 GB of installed files and temporary copies.
+For one table, choose **Download** on its catalogue page. To install everything, [get the matching project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip), extract it and open a terminal in the folder containing `download.py`. Use Python 3.11 or newer. Allow 4 GB of free space for the 1.55 GB download, 1.87 GB of installed files and temporary copies.
 
 ```sh
 python download.py --output dataset
@@ -63,7 +65,7 @@ The 96 [supporting PDFs](https://zulfkicar.github.io/pakmarkets/#table/prices.ev
 
 ## Coverage and verification
 
-The notice, reviewed-term and bonus-screen tables retain existing notice IDs. The adjusted history is sorted by code and date. Join it by key because row positions and segment boundaries have changed. Sixteen fields were added across the quotation, price-limit, notice, auction, index and event tables.
+The 29 additional fields preserve the earlier column order. Join price histories by code and date. Earlier adjustment segments and restored futures totals have changed. The raw notice IDs, payment dates as printed, provider trading fields and original identity flags remain available. The coverage register now includes all 723 quoted codes, including rows without a confirmed security ID.
 
 From the project folder, after downloading all tables, run the following checks.
 
@@ -71,19 +73,20 @@ From the project folder, after downloading all tables, run the following checks.
 python -m pip install numpy pandas pyarrow pytest
 python verify_methods.py dataset
 python -m pytest -q tests
+python verify_revision.py dataset
 python verify_series.py dataset --symbol EWIC --symbol DCR
 ```
 
-For the complete calculation check, run `python verify_series.py dataset` without a symbol filter. It takes several minutes. The [calculation inputs](src/pakmarkets/calculation_inputs.json) contain numerical event terms and reviewed dates. The check reproduces adjusted prices, returns and the 30 default share indicators. It cannot establish the accuracy of the original providers or the historical availability of their reports.
+For the complete calculation check, run `python verify_series.py dataset` without a symbol filter. It takes several minutes. The [calculation inputs](src/pakmarkets/calculation_inputs.json) contain numerical event terms and reviewed dates. The check reproduces adjusted prices, returns and the 30 default share indicators. It cannot establish the accuracy of the original providers or the historical availability of their reports. Use `python verify_corrections.py dataset` to recalculate the 43 corrected indicator and calendar columns for all 78 codes. To check the optional archive too, run the revision check with the additional argument `--historical path/to/pakmarkets-V1-historical-research.zip`.
 
 ## Citation and licences
 
-Muhammad Zulfiqar Ali. *PakMarkets V1*, revision of 29 December 2026. Cite the table ID, original provider, coverage dates, revision date and source commit. Record any changes and the SHA-256 of `SHA256SUMS.txt` for this revision.
+Muhammad Zulfiqar Ali. *PakMarkets V1*, revision of 30 December 2026. Cite the table ID, original provider, coverage dates, revision date and source commit. Record any changes and the SHA-256 of `SHA256SUMS.txt` for this revision.
 
 ```text
-86ad1387276ecbed32feb9ddae67fa582d78452496a2737ff96cef5115752688
+93fb77da43d19377905be056f3cdadf623117d49be069dde864dbb1d3c17af4c
 ```
 
-The earlier V1 checksum file had SHA-256 `3697eb2641d51f0e764d6f2fc6044545d07e52eaeca7a9a48b48fc5afce1d121`. A tag or a source commit alone cannot recover a previous copy of the data.
+The 29 December 2026 edition used checksum file SHA-256 `86ad1387276ecbed32feb9ddae67fa582d78452496a2737ff96cef5115752688`. An earlier V1 checksum file had SHA-256 `3697eb2641d51f0e764d6f2fc6044545d07e52eaeca7a9a48b48fc5afce1d121`. Keep checksums and copies of the files you used. A tag alone cannot recover a previous download.
 
 [Sources and attribution](RIGHTS.md) · [Data licence](LICENSE-DATA.md) · [Software licence](LICENSE) · [Font licence](docs/FONT-LICENSE.md)

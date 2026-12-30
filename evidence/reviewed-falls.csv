@@ -1,0 +1,152 @@
+symbol,trading_date,prior_observation_date,previous_volume,previous_reference,reference_price,repeated_reference,adjusted_symbol,outcome,prior_term_review,decision
+786,2020-07-01,2020-06-30,0.0,37.13,34.35,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+786,2020-09-08,2020-09-07,0.0,17.7,16.48,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+786,2022-12-16,2022-12-15,0.0,4.15,4.02,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+786R,2025-12-22,2025-12-19,0.0,12.58,2.58,False,False,right_opening_after_halt,,"opening reference of 2.58 after the 19 December halt, not a reset from the ordinary share"
+ADMM,2018-10-22,2018-10-19,0.0,66.0,63.6,False,True,verified_cash_reference_conflict,printed terms do not fit the reference price,"Issuer paid PKR 2.50 per share. Simple subtraction gives 63.50, versus 63.60 on 2018-10-17. No matching price factor."
+AHTM,2019-04-08,2019-04-05,0.0,40.0,38.75,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-18, notice 120461"
+AHTM,2019-10-30,2019-10-29,0.0,38.95,37.7,False,False,delayed_entitlement_match,,"printed cash distribution on 2019-10-10, notice 78764"
+AHTM,2020-11-03,2020-11-02,0.0,49.15,47.65,False,False,delayed_entitlement_match,,"printed cash distribution on 2020-10-19, notice 117686"
+AKZO,2020-03-04,2020-03-03,339200.0,318.76,270.0,False,True,delisting_price_match,reference set to a buyback price during a delisting,"published repurchase price PKR 270, no distribution factor"
+AMBL,2017-07-07,2017-07-06,0.0,6.04,5.5,False,True,repeated_earlier_reference,"wrong or stale quote, no entitlement","return to 5.50 after two inactive 6.04 rights quotations, no investor decision assumed"
+ANTM,2014-12-15,2014-12-12,0.0,15.99,15.3,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+ARPAK,2019-10-29,2019-10-28,0.0,9.0,8.4,False,False,delayed_entitlement_match,,"printed cash distribution on 2019-10-16, notice 79377"
+ARUJ,2014-12-12,2014-12-11,0.0,17.3,16.75,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+ASIC,2021-10-26,2021-10-25,0.0,18.4,15.82,False,False,delayed_entitlement_match,,"printed cash and bonus on 2021-04-21, notice 117979"
+ASLCPS,2017-05-24,2017-05-23,0.0,46.02,41.02,False,False,delayed_entitlement_match,,"ASLCPS, notice 138881, 20% rights at PKR 16, no assumption about take-up on 2017-05-12, 8 intervening inactive sessions"
+ASLCPS,2021-10-26,2021-10-25,0.0,45.15,37.99,False,False,delayed_entitlement_match,,earlier cash notice 91328 on 2021-10-20 and a matching exchange rate
+ASLCPS,2023-05-24,2023-05-23,0.0,37.99,36.82,False,False,delayed_entitlement_match,,"printed cash distribution on 2022-10-20, notice 168831"
+ASRL,2014-12-15,2014-12-12,0.0,8.48,7.65,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+AWTX,2019-10-17,2019-10-16,0.0,359.1,355.35,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-18, notice 120697"
+AWTX,2021-10-26,2021-10-25,0.0,1800.0,1764.75,False,False,delayed_entitlement_match,,"printed cash distribution on 2021-10-12, notice 89504"
+AWWAL,2019-11-08,2019-11-07,0.0,13.0,12.11,False,False,delayed_entitlement_match,,"printed cash distribution on 2019-09-25, notice 117075"
+AWWAL,2020-10-13,2020-10-12,0.0,8.59,7.79,False,False,delayed_entitlement_match,,earlier cash notice 84112 on 2020-10-09 and a matching exchange rate
+AWWAL,2021-10-20,2021-10-18,0.0,11.1,10.78,False,False,delayed_entitlement_match,,"printed cash distribution on 2021-09-28, notice 118134"
+AYTM,2019-11-07,2019-11-06,0.0,434.65,200.0,False,False,delisting_price_match,,"published repurchase price PKR 200, no distribution factor"
+BATA,2014-12-12,2014-12-11,0.0,3399.66,3326.0,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+BFMOD,2014-12-11,2014-12-10,0.0,6.76,6.76,True,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+BML,2021-11-01,2021-10-29,0.0,2.48,2.4,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+CFL,2021-10-20,2021-10-18,0.0,55.0,53.5,False,False,delayed_entitlement_match,,earlier cash notice 90541 on 2021-10-18 and a matching exchange rate
+CJPL,2025-06-24,2025-06-23,4572173.0,6.49,6.49,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+CJPL,2025-06-25,2025-06-24,4572173.0,6.49,7.09,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+CSM,2016-10-21,2016-10-20,19500.0,3.23,3.15,False,False,printed_payout_comparison,,1.65% on par 10 and the exchange market summary
+CSM,2017-10-23,2017-10-20,0.0,3.25,3.17,False,False,printed_payout_comparison,,earlier printed rate and 0.8% payout on 2017-10-19
+DAAG,2014-12-15,2014-12-12,0.0,13.2,12.4,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+DKTM,2014-12-17,2014-12-16,0.0,8.9,8.56,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+DYNO,2014-12-12,2014-12-11,0.0,59.5,56.55,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+ELCM,2014-12-12,2014-12-11,0.0,62.67,59.55,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+ELCM,2019-10-24,2019-10-23,0.0,25.37,24.87,False,False,delayed_entitlement_match,,earlier cash notice 79495 on 2019-10-17 and a matching exchange rate
+EPCLPS,2021-02-24,2021-02-23,20000.0,11.35,11.15,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+EWIC,2023-03-02,2023-03-01,0.0,82.85,75.32,False,True,repeated_earlier_reference,"wrong or stale quote, no entitlement","75.32 basis after the earlier bonus, no second event on the stale reversal"
+FDPL,2014-12-11,2014-12-10,4500.0,1.18,1.18,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+FFLM,2014-12-15,2014-12-12,0.0,3.6,3.5,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+FHAM,2020-03-25,2020-03-24,31500.0,9.64,8.59,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+FIBLM,2014-12-11,2014-12-10,2000.0,2.93,2.93,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+FIMM,2013-12-05,2013-12-04,0.0,91.25,81.25,False,False,delayed_entitlement_match,,earlier printed rate and 100% payout on 2013-10-09
+FIMM,2014-11-26,2014-11-25,0.0,62.96,57.96,False,False,delayed_entitlement_match,,"printed cash distribution on 2014-10-09, notice 129592"
+FIMM,2018-03-01,2018-02-28,0.0,210.0,200.0,False,False,delayed_entitlement_match,,"printed cash distribution on 2017-10-10, notice 140261"
+FIMM,2019-05-23,2019-05-22,0.0,219.57,213.9,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-10, notice 116850"
+FIMM,2022-10-17,2022-10-14,0.0,165.0,159.5,False,False,delayed_entitlement_match,,earlier cash notice 95532 on 2022-10-13 and a matching exchange rate
+FIMM,2023-12-07,2023-12-06,0.0,148.0,143.0,False,False,delayed_entitlement_match,,"printed cash distribution on 2023-10-12, notice 100520"
+FIMM,2024-10-17,2024-10-16,0.0,156.0,141.0,False,False,delayed_entitlement_match,,earlier cash notice 105523 on 2024-10-11 and a matching exchange rate
+FML,2013-11-11,2013-11-08,0.0,,33.78,,True,holder_specific_payout,printed terms do not fit the reference price,"FML 2013 final, PKR 1.50 for other holders and 0.30 for directors, relatives and associates. Neither matches the reference change."
+FML,2014-03-11,2014-03-10,0.0,79.02,77.81,False,True,holder_specific_payout,printed terms do not fit the reference price,"FML 2014 interim, PKR 2.00 for other holders and 0.50 for directors, relatives and associates. Neither matches the reference change."
+FML,2014-10-22,2014-10-21,0.0,68.0,66.81,False,True,holder_specific_payout,printed terms do not fit the reference price,"FML 2014 final, PKR 2.00 for other holders and 0.50 for directors, relatives and associates. Neither matches the reference change."
+FML,2015-05-28,2015-05-27,0.0,57.0,55.47,False,True,holder_specific_payout,printed terms do not fit the reference price,"FML 2015 interim, PKR 2.50 for other holders and 0.70 for directors, relatives and associates. Neither matches the reference change."
+FML,2015-11-13,2015-11-12,0.0,59.85,58.24,False,True,holder_specific_payout,printed terms do not fit the reference price,"FML 2015 final, PKR 2.50 for other holders and 0.80 for directors, relatives and associates. Neither matches the reference change."
+FRSM,2014-12-12,2014-12-11,0.0,44.25,43.26,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+FTSM,2018-11-22,2018-11-20,0.0,10.62,10.51,False,False,printed_payout_comparison,,"notice 123017 and matching printed rate, discrepancy retained"
+FTSM,2021-10-26,2021-10-25,0.0,12.0,11.4,False,False,delayed_entitlement_match,,earlier cash notice 91732 on 2021-10-21 and a matching exchange rate
+GIL,2017-01-27,2017-01-26,0.0,499.0,490.25,False,False,delayed_multiple_entitlements,,distinct printed steps 129673 116316 136154
+GIL,2018-10-16,2018-10-15,0.0,496.64,493.24,False,False,delayed_entitlement_match,,earlier cash notice 76770 on 2018-10-08 and a matching exchange rate
+GIL,2021-10-26,2021-10-25,0.0,490.25,487.25,False,False,delayed_entitlement_match,,"printed cash distribution on 2021-10-07, notice 162572"
+GIL,2024-10-09,2024-10-08,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-10,2024-10-09,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-11,2024-10-10,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-14,2024-10-11,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-15,2024-10-14,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-16,2024-10-15,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-17,2024-10-16,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-18,2024-10-17,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-21,2024-10-18,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-22,2024-10-21,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-23,2024-10-22,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-24,2024-10-23,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-25,2024-10-24,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-28,2024-10-25,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-29,2024-10-28,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-30,2024-10-29,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-10-31,2024-10-30,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-11-01,2024-10-31,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-11-04,2024-11-01,0.0,994.0,994.0,True,False,unchanged_reference_after_no_trade,,"same reference after no volume, no second reset inferred"
+GIL,2024-11-14,2024-11-13,0.0,1000.0,994.0,False,False,repeated_earlier_reference,,same 994 exchange mark as the 7 October reset throughout a zero-volume run
+HAFL,2013-11-26,2013-11-25,0.0,50.28,48.28,False,False,printed_payout_comparison,,earlier printed rate and 20% payout on 2013-10-21
+HAFL,2015-11-18,2015-11-17,0.0,69.5,68.0,False,False,delayed_entitlement_match,,"printed cash distribution on 2015-10-20, notice 65140"
+HAFL,2018-03-27,2018-03-26,0.0,164.83,163.33,False,False,printed_payout_comparison,,earlier printed rate and 15% payout on 2017-10-20
+HAFL,2019-04-24,2019-04-23,0.0,117.49,115.74,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-18, notice 120270"
+HAFL,2020-06-11,2020-06-10,0.0,112.0,110.5,False,False,delayed_entitlement_match,,"printed cash distribution on 2019-10-22, notice 150457"
+HAFL,2020-11-05,2020-11-04,0.0,90.83,88.83,False,False,delayed_entitlement_match,,"printed cash distribution on 2020-10-22, notice 117721"
+HAFL,2021-10-26,2021-10-25,0.0,115.0,113.0,False,False,delayed_entitlement_match,,earlier cash notice 91267 on 2021-10-20 and a matching exchange rate
+HAFL,2023-10-23,2023-10-20,0.0,148.15,146.15,False,False,delayed_entitlement_match,,earlier cash notice 100810 on 2023-10-16 and a matching exchange rate
+HGFA,2018-07-03,2018-07-02,0.0,30.51,17.41,False,True,fund_conversion,scheme or fund conversion without printed terms,"new Class A quotation after fund conversion, no unsupported conversion return"
+HIFA,2018-07-03,2018-07-02,0.0,13.47,6.4,False,True,fund_conversion,scheme or fund conversion without printed terms,"new Class A quotation after fund conversion, no unsupported conversion return"
+HMM,2019-10-22,2019-10-21,0.0,7.21,6.93,False,False,delayed_entitlement_match,,earlier cash notice 79020 on 2019-10-15 and a matching exchange rate
+IDEAL,2019-11-13,2019-11-12,0.0,10.47,9.27,False,False,delayed_entitlement_match,,"IDSM, notice 149887, PKR 1.20 cash on 2019-10-17, 19 intervening inactive sessions"
+JATM,2014-12-15,2014-12-12,0.0,5.55,5.05,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+JSBLR1,2023-07-10,2023-07-07,9000.0,5.39,0.01,False,False,right_reference_change,,"Index record 1423259 supports 9,000 at 4.39 on 7 July. The closing file omits the right. The dated register sets 0.01. Settlement and the reason for the change remain unknown."
+JSIL,2020-03-30,2020-03-27,0.0,10.9,10.1,False,True,verified_trade_correction,nothing printed explains the reference price,same reference and prior mark after applying the V1 correction journal
+JSIL,2020-03-31,2020-03-30,19500.0,10.1,9.9,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+JVDCPS,2018-02-14,2018-02-13,0.0,24.3,23.1,False,True,delayed_entitlement_match,terms not confirmed,"notice 140607, 4 December 2017 ex-date, 50 inactive sessions, elective conversion unresolved"
+KCL,2019-10-24,2019-10-23,0.0,24.67,24.17,False,False,delayed_entitlement_match,,earlier cash notice 79475 on 2019-10-17 and a matching exchange rate
+LEUL,2021-10-26,2021-10-25,0.0,15.23,15.0,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+LPL,2020-03-26,2020-03-25,106500.0,10.21,9.18,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+MACFL,2020-03-25,2020-03-24,2000.0,10.92,9.8,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+MSOTPS,2021-06-21,2021-06-18,0.0,8.84,6.12,False,False,delayed_multiple_entitlements,,distinct printed steps 73181 123854 150373
+MSOTPS,2021-10-26,2021-10-25,0.0,7.35,6.42,False,False,delayed_entitlement_match,,earlier cash notice 90576 on 2021-10-18 and a matching exchange rate
+MSOTPS,2022-11-16,2022-11-15,0.0,6.42,5.26,False,False,delayed_entitlement_match,,"printed cash distribution on 2022-10-19, notice 168790"
+MSOTPS,2024-08-28,2024-08-27,0.0,11.26,9.44,False,False,delayed_entitlement_match,,"printed cash distribution on 2023-10-19, notice 101711"
+MSOTPS,2025-11-20,2025-11-19,0.0,9.76,9.58,False,False,verified_cash_reference_conflict,,"Issuer paid PKR 1.8183 per share. Simple subtraction gives 7.9417, versus 9.58 on 2025-10-17. No matching price factor."
+MUREB,2014-12-12,2014-12-11,0.0,1099.99,1050.0,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+NATM,2018-03-14,2018-03-13,0.0,36.94,34.36,False,False,delayed_multiple_entitlements,,distinct printed steps 139406 73100
+NATM,2018-11-12,2018-11-09,0.0,34.5,31.3,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-17, notice 120071"
+NATM,2021-10-26,2021-10-25,0.0,31.5,26.4,False,False,delayed_multiple_entitlements,,distinct printed steps 149901 90595
+NBPGETF,2023-07-11,2023-07-10,0.0,10.2,10.06,False,False,delayed_entitlement_match,,earlier cash notice 99452 on 2023-07-03 and a matching exchange rate
+NBPGETF,2023-10-02,2023-09-28,0.0,11.0,10.66,False,False,delayed_entitlement_match,,earlier cash notice 100047 on 2023-09-20 and a matching exchange rate
+NCPL,2020-03-26,2020-03-25,30000.0,9.68,9.68,False,True,verified_trade_correction,"wrong reference price, no entitlement",same reference and prior mark after applying the V1 correction journal
+NESTLE,2014-12-12,2014-12-11,0.0,8800.0,8500.0,False,True,verified_stale_no_trade_quote,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+NEXT,2014-12-11,2014-12-10,5500.0,5.21,5.21,False,True,verified_stale_no_trade_quote,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+NITGETF,2021-02-25,2021-02-24,0.0,12.4,12.25,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+NITGETF,2023-07-11,2023-07-10,0.0,11.92,10.99,False,False,printed_payout_comparison,,"notice 173599 and matching printed rate, discrepancy retained"
+OLPM,2014-12-15,2014-12-12,0.0,26.0,25.8,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+ORM,2024-05-15,2024-05-14,6048.0,129.82,6.9,False,True,verified_trade_correction,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+PHDL,2014-12-12,2014-12-11,0.0,69.82,69.0,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+PMRS,2016-01-26,2016-01-25,0.0,145.0,143.0,False,False,delayed_entitlement_match,,earlier cash notice 65704 on 2016-01-20 and a matching exchange rate
+POML,2021-10-26,2021-10-25,0.0,213.62,198.34,False,True,verified_trade_correction,printed terms do not fit the reference price,same reference and prior mark after applying the V1 correction journal
+PSEL,2014-12-11,2014-12-10,48200.0,503.5,503.5,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+PSMC,2024-01-19,2024-01-18,998402.0,662.77,609.0,False,True,delisting_price_match,reference set to a buyback price during a delisting,"published repurchase price PKR 609, no distribution factor"
+RCML,2014-10-30,2014-10-29,0.0,83.5,82.0,False,False,printed_payout_comparison,,earlier printed rate and 15% payout on 2014-10-17
+RCML,2015-11-26,2015-11-25,0.0,104.0,99.0,False,False,delayed_entitlement_match,,"printed cash distribution on 2015-10-19, notice 65065"
+RCML,2017-12-06,2017-12-05,0.0,125.35,123.85,False,False,delayed_entitlement_match,,"printed cash distribution on 2017-10-16, notice 72952"
+RCML,2018-10-31,2018-10-30,0.0,146.08,139.57,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-10-16, notice 120030"
+RCML,2019-11-19,2019-11-18,0.0,138.7,130.7,False,False,delayed_entitlement_match,,"printed cash distribution on 2019-10-17, notice 128429"
+RCML,2021-10-26,2021-10-25,0.0,200.0,195.0,False,False,delayed_entitlement_match,,earlier cash notice 90744 on 2021-10-18 and a matching exchange rate
+RUBY,2014-12-16,2014-12-15,0.0,7.24,6.41,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+SALT,2014-10-28,2014-10-27,0.0,127.0,125.5,False,False,printed_payout_comparison,,earlier printed rate and 15% payout on 2014-10-20
+SCL,2026-04-14,2026-04-13,4788.0,1081.06,750.0,False,True,delisting_price_match,reference set to a buyback price during a delisting,"published repurchase price PKR 750, no distribution factor"
+SFLL,2017-12-14,2017-12-13,0.0,147.0,146.25,False,False,delayed_entitlement_match,,"printed cash distribution on 2017-10-16, notice 72949"
+SFLL,2018-10-29,2018-10-26,0.0,148.0,144.25,False,False,delayed_entitlement_match,,"printed cash distribution on 2018-07-03, notice 142846"
+SGPL,2014-12-11,2014-12-10,3500.0,2.18,2.18,False,True,verified_stale_no_trade_quote,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+SUHJ,2023-07-26,2023-07-25,0.0,26.5,24.51,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+SUHJ,2023-09-06,2023-09-05,0.0,22.67,22.0,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+SZTM,2013-11-20,2013-11-19,0.0,32.47,30.97,False,False,delayed_entitlement_match,,earlier printed rate and 15% payout on 2013-10-11
+SZTM,2015-10-26,2015-10-22,0.0,19.01,18.01,False,False,delayed_entitlement_match,,earlier cash notice 65143 on 2015-10-20 and a matching exchange rate
+SZTM,2017-12-12,2017-12-11,0.0,25.83,24.83,False,False,delayed_entitlement_match,,"printed cash distribution on 2017-10-17, notice 73038"
+SZTM,2018-10-25,2018-10-24,0.0,36.25,35.25,False,False,delayed_entitlement_match,,earlier cash notice 77118 on 2018-10-16 and a matching exchange rate
+TCLTC,2014-10-10,2014-10-09,1500.0,56.8,48.58,False,False,certificate_price_comparison,,"cash and conversion match to paisa using book principal, official method unverified"
+TCLTC,2014-12-12,2014-12-11,0.0,46.5,46.1,False,False,verified_stale_no_trade_quote,,same reference and prior mark after applying the V1 correction journal
+TCLTC,2015-10-15,2015-10-14,87500.0,64.0,50.3,False,False,certificate_price_comparison,,"cash and conversion match to paisa using book principal, official method unverified"
+TCLTC,2017-10-20,2017-10-19,0.0,26.25,16.27,False,False,certificate_price_comparison,,"cash and conversion match to paisa using preceding ordinary close, official method unverified"
+TPLI,2014-12-11,2014-12-10,14500.0,25.85,25.85,False,True,verified_stale_no_trade_quote,"wrong price of 9 December 2014 repeated, or the return from it",same reference and prior mark after applying the V1 correction journal
+UBLPETF,2020-06-25,2020-06-24,0.0,11.44,11.37,False,True,entitlement_reset,printed terms do not fit the reference price,"fund report confirms PKR 0.0655 per unit, scheduled ex-date 25 June"
+UBLPETF,2021-02-25,2021-02-24,0.0,14.15,14.0,False,True,verified_stale_no_trade_quote,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal
+UPFL,2014-12-12,2014-12-11,0.0,8400.0,8330.0,False,True,verified_stale_no_trade_quote,"wrong or stale quote, no entitlement",same reference and prior mark after applying the V1 correction journal

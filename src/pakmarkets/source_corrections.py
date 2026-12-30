@@ -1,6 +1,11 @@
 """Apply explicitly reviewed source corrections without changing the raw archive."""
+import csv
 from decimal import Decimal
+from functools import lru_cache
+import hashlib
+import json
 import math
+from pathlib import Path
 from .price_eligibility import reference_changed
 
 KEYS = ["source_row_ordinal", "source_symbol", "trading_date"]
@@ -8,9 +13,45 @@ FIELDS = {"open_price_raw", "high_price_raw", "low_price_raw", "close_price_raw"
           "average_price_raw", "traded_volume_shares_raw", "reference_price_raw"}
 
 
+@lru_cache(maxsize=1)
+def _reviewed_groups():
+    path = Path(__file__).with_name("correction_groups.csv")
+    with path.open(encoding="utf8", newline="") as stream:
+        return {(r["symbol"], r["trading_date"]): r["sha256"] for r in csv.DictReader(stream)}
+
+
+def _check_groups(changes):
+    """Validate each selected observation against its complete V1 edit set."""
+    reviewed = _reviewed_groups()
+    labelled = "verification_method" in changes
+    for (code, stamp), part in changes.groupby(["symbol", "trading_date"], sort=False, observed=True):
+        key = str(code), stamp.date().isoformat()
+        if not labelled and key not in reviewed:
+            # Earlier callers can still apply their own unlabelled numeric edits.
+            continue
+        if not labelled or key not in reviewed:
+            raise ValueError(f"No matching V1 review for {key}")
+        if not part.verification_method.map(lambda x: isinstance(x, str)).all():
+            raise ValueError(f"Missing verification method for {key}")
+        values = sorted((r.field, float(r.original_value).hex(), float(r.corrected_value).hex(),
+                         r.verification_method) for r in part.itertuples())
+        payload = json.dumps([*key, values], separators=(",", ":")).encode("utf8")
+        if hashlib.sha256(payload).hexdigest() != reviewed[key]:
+            raise ValueError(f"Incomplete or altered V1 correction group for {key}")
+
+
 def apply_public_corrections(source, journal):
-    """Return a corrected copy keyed by public symbol and date."""
+    """Return the corrected copy for the supplied codes, keyed by symbol and date.
+
+    Use every journal field for each selected observation. Labelled changes
+    must match the reviewed V1 entries, in any order. The copy is for share
+    indicators and price comparisons only. A corrected trade
+    gets a new price label in the copy. An inactive rate gets its own label and a flat
+    placeholder. This does not change the original source frame.
+    """
+    import numpy as np
     import pandas as pd
+
     keys=['symbol','trading_date']
     allowed={'open','high','low','close','volume','reference_price','average_price'}
     frame=source.copy()
@@ -24,13 +65,48 @@ def apply_public_corrections(source, journal):
     frame=frame.set_index(keys)
     if not frame.index.is_unique:
         raise ValueError('Duplicate source key')
-    for r in changes.itertuples():
-        k=r.symbol,r.trading_date
-        if r.field not in allowed or k not in frame.index:
+    # Validate the whole journal before assigning any values. Grouped indexing
+    # keeps one price or volume field together across tickers and dates.
+    if not changes['field'].isin(allowed).all():
+        raise ValueError('Unknown field or source key')
+    changed = []
+    for field, part in changes.groupby('field', sort=False):
+        loc = frame.index.get_indexer(pd.MultiIndex.from_frame(part[keys]))
+        if field not in frame or (loc < 0).any():
             raise ValueError('Unknown field or source key')
-        if frame.at[k,r.field]!=r.original_value or not math.isfinite(r.corrected_value):
+        old = pd.to_numeric(part.original_value, errors='raise').to_numpy(dtype=float)
+        new = pd.to_numeric(part.corrected_value, errors='raise').to_numpy(dtype=float)
+        if not (np.isfinite(old).all() and np.isfinite(new).all() and (new >= 0).all()
+                and np.array_equal(frame[field].to_numpy()[loc], old)):
             raise ValueError('Original mismatch or invalid correction')
-        frame.at[k,r.field]=r.corrected_value
+        changed.append((field, loc, new))
+    _check_groups(changes)
+    for field, loc, new in changed:
+        frame.iloc[loc, frame.columns.get_loc(field)] = new
+
+    if 'verification_method' in changes:
+        def positions(*methods):
+            affected = changes.loc[changes.verification_method.isin(methods), keys]
+            return frame.index.get_indexer(pd.MultiIndex.from_frame(affected.drop_duplicates()))
+
+        trades = positions('exchange closing summary', 'exchange closing rate PDF')
+        carried = positions('printed inactive rate')
+        derived = positions('derived untraded reference')
+        if np.intersect1d(trades, carried).size:
+            raise ValueError('Conflicting trade and no-trade entries')
+        if 'volume' in frame:
+            if (frame.iloc[carried]['volume'] != 0).any():
+                raise ValueError('An inactive rate cannot replace a traded quotation')
+            if not frame.iloc[trades]['volume'].gt(0).all():
+                raise ValueError('A corrected trade requires positive volume')
+        if 'price_basis' in frame:
+            column = frame.columns.get_loc('price_basis')
+            if len(trades):
+                frame.iloc[trades, column] = 'PSX corrected quote'
+            if len(carried):
+                frame.iloc[carried, column] = 'PSX corrected inactive rate'
+        if len(derived) and 'reference_basis' in frame:
+            frame.iloc[derived, frame.columns.get_loc('reference_basis')] = 'derived untraded reference'
     return frame.reset_index()[source.columns]
 
 

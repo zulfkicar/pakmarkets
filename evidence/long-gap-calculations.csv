@@ -1,0 +1,45 @@
+symbol,trading_date,outcome,basis,first_printed_or_checked_date,action_ids,sessions_before_provider_change,original_price,reference_price,rate,calculated,qualification
+AHTM,2019-04-08,delayed_entitlement_match,"printed cash distribution on 2018-10-18, notice 120461",2018-10-18,120461,119,40.0,38.75,38.75,38.7500,
+AHTM,2019-10-30,delayed_entitlement_match,"printed cash distribution on 2019-10-10, notice 78764",2019-10-10,78764,14,38.95,37.7,37.70,37.7000,
+AHTM,2020-11-03,delayed_entitlement_match,"printed cash distribution on 2020-10-19, notice 117686",2020-10-19,117686,10,49.15,47.65,47.65,47.6500,
+ARPAK,2019-10-29,delayed_entitlement_match,"printed cash distribution on 2019-10-16, notice 79377",2019-10-16,79377,9,9.0,8.4,8.40,8.4000,
+ASIC,2021-10-26,delayed_entitlement_match,"printed cash and bonus on 2021-04-21, notice 117979",2021-04-21,117979,122,18.4,15.82,15.82,15.81818181818181818181818182,
+ASLCPS,2023-05-24,delayed_entitlement_match,"printed cash distribution on 2022-10-20, notice 168831",2022-10-20,168831,147,37.99,36.82,36.82,36.8200,
+AWTX,2019-10-17,delayed_entitlement_match,"printed cash distribution on 2018-10-18, notice 120697",2018-10-18,120697,245,359.1,355.35,355.35,355.3500,
+AWTX,2021-10-26,delayed_entitlement_match,"printed cash distribution on 2021-10-12, notice 89504",2021-10-12,89504,9,1800.0,1764.75,1764.75,1764.7500,
+AWWAL,2019-11-08,delayed_entitlement_match,"printed cash distribution on 2019-09-25, notice 117075",2019-09-25,117075,32,13.0,12.11,12.11,12.1100,
+AWWAL,2021-10-20,delayed_entitlement_match,"printed cash distribution on 2021-09-28, notice 118134",2021-09-28,118134,15,11.1,10.78,10.78,10.7800,
+FIMM,2014-11-26,delayed_entitlement_match,"printed cash distribution on 2014-10-09, notice 129592",2014-10-09,129592,32,62.96,57.96,57.96,57.9600,
+FIMM,2018-03-01,delayed_entitlement_match,"printed cash distribution on 2017-10-10, notice 140261",2017-10-10,140261,99,210.0,200.0,200.00,200.0000,
+FIMM,2019-05-23,delayed_entitlement_match,"printed cash distribution on 2018-10-10, notice 116850",2018-10-10,116850,157,219.57,213.9,213.90,213.9030,
+FIMM,2023-12-07,delayed_entitlement_match,"printed cash distribution on 2023-10-12, notice 100520",2023-10-12,100520,39,148.0,143.0,143.00,143.0000,
+GIL,2021-10-26,delayed_entitlement_match,"printed cash distribution on 2021-10-07, notice 162572",2021-10-07,162572,12,490.25,487.25,487.25,487.2500,
+HAFL,2015-11-18,delayed_entitlement_match,"printed cash distribution on 2015-10-20, notice 65140",2015-10-20,65140,20,69.5,68.0,68.00,68.0000,
+HAFL,2019-04-24,delayed_entitlement_match,"printed cash distribution on 2018-10-18, notice 120270",2018-10-18,120270,131,117.49,115.74,115.74,115.7400,
+HAFL,2020-06-11,delayed_entitlement_match,"printed cash distribution on 2019-10-22, notice 150457",2019-10-22,150457,159,112.0,110.5,110.50,110.5000,
+HAFL,2020-11-05,delayed_entitlement_match,"printed cash distribution on 2020-10-22, notice 117721",2020-10-22,117721,9,90.83,88.83,88.83,88.8300,
+MSOTPS,2022-11-16,delayed_entitlement_match,"printed cash distribution on 2022-10-19, notice 168790",2022-10-19,168790,19,6.42,5.26,5.26,5.2600,
+MSOTPS,2024-08-28,delayed_entitlement_match,"printed cash distribution on 2023-10-19, notice 101711",2023-10-19,101711,208,11.26,9.44,9.44,9.4400,
+NATM,2018-11-12,delayed_entitlement_match,"printed cash distribution on 2018-10-17, notice 120071",2018-10-17,120071,18,34.5,31.3,31.30,31.3000,
+RCML,2015-11-26,delayed_entitlement_match,"printed cash distribution on 2015-10-19, notice 65065",2015-10-19,65065,27,104.0,99.0,99.00,99.0000,
+RCML,2017-12-06,delayed_entitlement_match,"printed cash distribution on 2017-10-16, notice 72952",2017-10-16,72952,36,125.35,123.85,123.85,123.8500,
+RCML,2018-10-31,delayed_entitlement_match,"printed cash distribution on 2018-10-16, notice 120030",2018-10-16,120030,11,146.08,139.57,139.57,139.5750,146.075 minus 6.50 gives 139.575. The print is 139.57 and the tie rule is unverified
+RCML,2019-11-19,delayed_entitlement_match,"printed cash distribution on 2019-10-17, notice 128429",2019-10-17,128429,23,138.7,130.7,130.70,130.7000,
+SFLL,2017-12-14,delayed_entitlement_match,"printed cash distribution on 2017-10-16, notice 72949",2017-10-16,72949,42,147.0,146.25,146.25,146.2500,
+SFLL,2018-10-29,delayed_entitlement_match,"printed cash distribution on 2018-07-03, notice 142846",2018-07-03,142846,77,148.0,144.25,144.25,144.2500,
+SZTM,2017-12-12,delayed_entitlement_match,"printed cash distribution on 2017-10-17, notice 73038",2017-10-17,73038,39,25.83,24.83,24.83,24.8300,
+GIL,2017-01-27,delayed_multiple_entitlements,distinct printed steps 129673 116316 136154,2014-10-10,129673 116316 136154,572,499.0,490.25,490.25,490.25,2016-04-13 register and sheet absent. Provider records zero volume
+NATM,2018-03-14,delayed_multiple_entitlements,distinct printed steps 139406 73100,2017-07-07,139406 73100,172,36.94,34.36,34.36,34.36,"first rate sheet 10 July after missing 7 July sheet, 23% at PKR 25 confirmed by issuer"
+NATM,2021-10-26,delayed_multiple_entitlements,distinct printed steps 149901 90595,2019-10-17,149901 90595,502,31.5,26.4,26.40,26.40,
+MSOTPS,2021-06-21,delayed_multiple_entitlements,distinct printed steps 73181 123854 150373,2017-10-26,73181 123854 150373,902,8.84,6.12,6.12,6.12,2018 rupees confirmed against issuer report. Earlier percentage label disagrees
+GIL,2024-11-14,repeated_earlier_reference,same 994 exchange mark as the 7 October reset throughout a zero-volume run,2024-10-07,,28,1000.0,994.0,994,,"a provider reversion, not a new distribution"
+FIMM,2013-12-05,delayed_entitlement_match,earlier printed rate and 100% payout on 2013-10-09,2013-10-09,,35,91.25,81.25,81.25,81.25,rendered 2013 schedule
+SZTM,2013-11-20,delayed_entitlement_match,earlier printed rate and 15% payout on 2013-10-11,2013-10-11,,22,32.47,30.97,30.97,30.97,rendered 2013 schedule
+HAFL,2013-11-26,printed_payout_comparison,earlier printed rate and 20% payout on 2013-10-21,2013-10-21,,24,50.28,48.28,48.28,48.28,"payout and XD verified, no unique schedule date asserted"
+RCML,2014-10-30,printed_payout_comparison,earlier printed rate and 15% payout on 2014-10-17,2014-10-17,,9,83.5,82.0,82.0,82.0,"payout and XD verified, no unique schedule date asserted"
+SALT,2014-10-28,printed_payout_comparison,earlier printed rate and 15% payout on 2014-10-20,2014-10-20,,6,127.0,125.5,125.5,125.5,"payout and XD verified, no unique schedule date asserted"
+HAFL,2018-03-27,printed_payout_comparison,earlier printed rate and 15% payout on 2017-10-20,2017-10-20,,108,164.83,163.33,163.33,163.33,"payout and XD verified, no unique schedule date asserted"
+CSM,2017-10-23,printed_payout_comparison,earlier printed rate and 0.8% payout on 2017-10-19,2017-10-19,,2,3.25,3.17,3.17,3.17,"payout and XD verified, no unique schedule date asserted"
+NITGETF,2023-07-11,printed_payout_comparison,"notice 173599 and matching printed rate, discrepancy retained",2023-06-20,173599,12,11.92,10.99,10.99,10.9858,register mark 10.05 on 27 June conflicts with 10.99 printed on 27 June and 3 July
+FTSM,2018-11-22,printed_payout_comparison,"notice 123017 and matching printed rate, discrepancy retained",2018-10-18,123017,24,10.62,10.51,10.51,10.5154,"10.6154 less 0.10 gives 10.5154, while the sheet prints 10.51"
+CSM,2016-10-21,printed_payout_comparison,1.65% on par 10 and the exchange market summary,2016-10-21,,0,3.31,3.15,3.15,3.145,"printed close 3.48 is an endpoint, not the reference. No separate entitlement added"

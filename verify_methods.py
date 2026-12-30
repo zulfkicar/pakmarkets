@@ -73,7 +73,7 @@ def check_files():
         if found != (t['rows'], t['cols']):
             raise ValueError(f"{t['id']} differs from the catalogue")
         totals.update(tables=1, rows=found[0], columns=len(found[1]))
-    check('Release', dict(totals), dict(tables=75, rows=37038237, columns=825))
+    check('Release', dict(totals), dict(tables=75, rows=37491943, columns=854))
     with (root / 'fields.csv').open(encoding='utf8', newline='') as f:
         fields = [(r['table_id'], r['column']) for r in csv.DictReader(f)]
     check('Field guide lists each column once, in order', fields == [(t['id'], c) for t in catalog for c in t['cols']], True)
@@ -82,26 +82,45 @@ def check_labels():
     """Labels that show how a value was found."""
     for table, field, expected in [
         ('core.psx_daily_quotations', 'price_basis', {
-            'reported': 2095764, 'high and low filled with close': 1478948, 'placeholder price': 35271,
+            'reported': 2095753, 'high and low filled with close': 1478844, 'placeholder price': 35271,
+            'stale no-trade quote': 90, 'exchange trade differs': 25,
             'no close reported': 12547, 'placeholder replaced with PSX close': 6562, 'close taken from open': 126,
             'wrong price replaced with PSX close': 7, 'close confirmed by next reference price': 3}),
         ('core.psx_daily_quotations', 'reference_basis', {
-            'reported': 1776611, 'not available': 800778, 'inferred from open': 605641,
+            'reported': 1776611, 'not available': 799261, 'inferred from open': 605641,
+            'PSX closing summary': 1517,
             'inferred from unchanged close': 446198}),
         ('prices.adjusted_history', 'return_status', {
-            'GROSS_PRICE_RETURN': 1079063, 'SOURCE_REFERENCE_UNAVAILABLE': 560374,
+            'GROSS_PRICE_RETURN': 1079085, 'SOURCE_REFERENCE_UNAVAILABLE': 558982,
+            'EXCHANGE_REFERENCE_OUTSIDE_RETURN_SCREEN': 1392,
             'GROSS_PRICE_RETURN_INFERRED_REFERENCE': 518080, 'NO_TRADE_PRICE_CARRIED': 513882,
-            'GROSS_ENTITLEMENT_RETURN': 4374, 'UNRESOLVED_ACTION_BOUNDARY': 4082,
+            'GROSS_ENTITLEMENT_RETURN': 4375, 'UNRESOLVED_ACTION_BOUNDARY': 4059,
             'RIGHTS_OR_SOURCE_BASIS_POLICY_REQUIRED': 179, 'NO_PREVIOUS_TRADED_PRICE': 113,
             'GROSS_ENTITLEMENT_CHAIN_RETURN': 2}),
         ('prices.event_factors', 'evidence_grade', {
-            'printed terms': 2875, 'notice and quotation checked': 1265, 'payout column, amount chosen to fit': 167,
+            'cash per unit confirmed by fund accounts': 1, 'printed terms': 2875, 'notice and quotation checked': 1265, 'payout column, amount chosen to fit': 166,
+            'issuer proposal and exchange rate, date under review': 1,
             'printed terms read from a scan': 147, 'printed terms, subscription at par assumed': 70,
             'printed terms, one of several versions': 25, 'payout column, individual review': 13,
             'individual review': 7}),
         ('core.psx_reset_reconciliation', 'outcome', {
-            'entitlement_reset': 4550, 'reference_lowered_terms_not_reviewed': 151, 'reference_raised': 79,
-            'conflicting': 1}),
+            'certificate_price_comparison': 3,
+            'delayed_entitlement_match': 53,
+            'delayed_multiple_entitlements': 4,
+            'delisting_price_match': 4,
+            'entitlement_reset': 4615,
+            'fund_conversion': 2,
+            'holder_specific_payout': 5,
+            'new_listing_boundary': 1,
+            'printed_payout_comparison': 8,
+            'verified_cash_reference_conflict': 2,
+            'right_reference_change': 1,
+            'reference_raised': 38,
+            'repeated_earlier_reference': 3,
+            'right_opening_after_halt': 1,
+            'unchanged_reference_after_no_trade': 19,
+            'verified_stale_no_trade_quote': 60,
+            'verified_trade_correction': 26}),
         ('core.psx_session_calendar', 'closure_status', {
             'observed_session': 6973, 'closed_weekend': 2926, 'closed_no_session_found': 305,
             'annual_schedule_confirmed_by_strict_notice': 58, 'strict_notice_no_annual_calendar_source': 24,
@@ -110,7 +129,7 @@ def check_labels():
         ('core.sbp_government_auction_observation', 'bid_outcome', {
             'accepted': 2417, 'bids rejected': 312, 'no bids received': 253, None: 400}),
         ('core.psx_observed_to_durable_mapping', 'match_supported', {
-            'True': 663, 'False': 243, 'Not applicable': 3467}),
+            'True': 663, 'False': 308, 'Not applicable': 3467}),
     ]:
         check(f'{table} {field}', dict(values(table, field)), expected)
 
@@ -257,9 +276,12 @@ def check_public_orm():
     def subset(name):
         return pd.read_parquet(tables[name],filters=[('symbol','=','ORM')])
     q=subset('core.psx_daily_quotations')
-    journal=pd.read_csv(tables['corrections.psx_source_corrections'])
+    journal=pd.read_csv(tables['corrections.psx_source_corrections'], dtype={'symbol':str})
+    journal=journal[(journal.symbol=='ORM') & (journal.trading_date=='2024-05-14')]
     fixed=apply_public_corrections(q,journal)
-    check('Applied ORM values',int((fixed.fillna(-1)!=q.fillna(-1)).sum().sum()),6)
+    numeric=['open','high','low','close','volume','reference_price','average_price']
+    check('Applied ORM values',int((fixed[numeric].fillna(-1)!=q[numeric].fillna(-1)).sum().sum()),6)
+    check('Corrected ORM price label',fixed.loc[fixed.trading_date.eq(pd.Timestamp('2024-05-14')),'price_basis'].item(),'PSX corrected quote')
     y=subset('corrections.psx_corrected_features').set_index(keys).sort_index()
     frames=[subset(t).set_index(keys).sort_index() for t in
             ['strict.psx_raw_feature_v1','extension.psx_close_input_features','extension.psx_close_indicators']]
@@ -284,13 +306,13 @@ def check_adjustments():
     organic=a.terms.str.replace(r'\s','',regex=True).str.upper().eq('10%BONUS') & a.company_name.str.contains('Organic')
     check('Organic bonus reports',int((organic & a.action_type.eq('bonus_issue_percentage')).sum()),75)
     e=pd.read_parquet(tables['prices.event_evidence'],columns=['event_id','page','sha256'])
-    check('Located evidence',int((e.page.ge(1) & e.sha256.str.fullmatch('[a-f0-9]{64}')).sum()),60583)
+    check('Located evidence',int((e.page.ge(1) & e.sha256.str.fullmatch('[a-f0-9]{64}')).sum()),60591)
     check('Treet certificate notices',b.loc[['129754','61352','61358','61364'],'reviewed_symbol'].tolist(),['TCLTC']*4)
     check('FFBL ordinary share notices',b.loc[['72085','72088','72091','72095','72099','72102','72104'],'reviewed_symbol'].tolist(),['FFBL']*7)
     check('Symbols match eligibility records',b.symbol.fillna('').sort_index().tolist()==c.symbol.sort_index().tolist(),True)
     check('Derivative suffix in notice codes',int(b.symbol.str.contains(r'-(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$',na=False).sum()),0)
     factors=pd.read_csv(tables['prices.event_factors'])
-    check('Factor keys',len(factors.drop_duplicates(['symbol','effective_date'])),4569)
+    check('Factor keys',len(factors.drop_duplicates(['symbol','effective_date'])),4570)
     check('Evidence coverage',set(e.event_id)==set(factors.event_id),True)
     adjusted=set(values('prices.adjusted_history','symbol'))
     check('Codes with adjusted prices',len(adjusted),454)
@@ -303,17 +325,17 @@ def check_adjustments():
         traded.update(code.filter(recent).to_pylist())
     check('Other codes with 1,000 traded days',len({s for s,n in traded.items() if n>=1000}-adjusted),0)
     flags=[values('prices.adjusted_history',k)[True] for k in ('retrospective_price_eligible','gross_return_eligible')]
-    check('Assessed closes and eligible returns',flags,[1362912,1083439])
+    check('Assessed closes and eligible returns',flags,[1362831,1083462])
     returns=[0,0]
     for batch in batches('prices.adjusted_history','gross_return conservative_action_return'):
         returns=[n+len(x)-x.null_count for n,x in zip(returns,batch.columns)]
-    check('Returns, and those that leave out open notice dates',returns,[1601519,1082865])
+    check('Returns, and those that leave out open notice dates',returns,[1601542,1083238])
     examples={r['event_id']:r for r in rows('prices.action_examples')}
     ewic=examples['EWIC-20240926-bonus']
     check('EWIC first accepted trade',ewic['first_trade_date'],'2024-09-27')
     check('EWIC bonus return',abs(float(ewic['gross_entitlement_return'])-(37.71*1.1/41.48-1))<1e-12,True)
     check('Dated leads in calculation inputs',sum(map(len,json.loads(
-        (Path(__file__).parent/'src/pakmarkets/calculation_inputs.json').read_text('utf8'))['open_dates'].values())),609)
+        (Path(__file__).parent/'src/pakmarkets/calculation_inputs.json').read_text('utf8'))['open_dates'].values())),250)
     luck=pd.read_parquet(tables['prices.adjusted_history'],columns=['share_unit_factor'],
                          filters=[('symbol','=','LUCK'),('trading_date','<',pd.Timestamp('2025-04-28'))])
     check('LUCK pre-split rows',int(luck.share_unit_factor.astype(float).eq(0.2).sum()),6623)
@@ -321,13 +343,14 @@ def check_adjustments():
 def check_calculations():
     """Calculate the adjusted prices of four codes and the share indicators of six again.
 
-    The four have no rights issue and need no extra price breaks. This
-    sample derives the terms from the factors. For a check using the
-    supplied terms for all actions, run verify_series.py.
+    The four have no rights issues. Derive their terms independently
+    from the factors. Supply all reviewed dates, including holidays.
+    For the complete replay using per-event terms, run verify_series.py.
     """
     import numpy as np
     import pandas as pd
     from src.pakmarkets.price_adjustments import ActionEvent, adjusted_price_rows
+    from src.pakmarkets.inputs import CalculationInputs
     from src.pakmarkets.share_indicators import share_indicators
     from src.pakmarkets.source_corrections import apply_public_corrections
 
@@ -359,20 +382,23 @@ def check_calculations():
             capital/Decimal(r['capital_factor']),shares,(capital-paid)*shares,source_basis='quoted_unadjusted'))
     cells=wrong=0
     calculated=('FTMM','PSEL','SYS','TPLI')
+    decisions=CalculationInputs(root)
     for code in calculated:
         table=subset('prices.adjusted_history',code)
         quotes=subset('core.psx_daily_quotations',code)
-        result=pd.DataFrame(adjusted_price_rows(records(quotes),events[code],
-            notice_dates=[d.date() for d in table.trading_date[table.open_notice_lead]])).drop(columns=['price_basis','reference_basis'])
+        args=decisions.adjustments(code)
+        args['events']=events[code]
+        result=pd.DataFrame(adjusted_price_rows(records(quotes),**args)).drop(columns=['price_basis','reference_basis'])
         # Compare calendar dates, independent of pandas' timestamp resolution.
         for name in ('trading_date','previous_traded_date','adjustment_anchor'):
             result[name], table[name] = (pd.to_datetime(x[name]).dt.strftime('%Y-%m-%d') for x in (result,table))
         result['applied_event_ids'], table['applied_event_ids'] = (x.applied_event_ids.map(','.join) for x in (result,table))
         cells+=result.size
         wrong+=differences(result,table)
-    check('Values of the adjusted prices calculated again, and differences',(cells,wrong),(616892,0))
+    check('Values of the adjusted prices calculated again, and differences',(cells,wrong),(665594,0))
     cells=wrong=0
-    journal=pd.read_csv(tables['corrections.psx_source_corrections'])
+    journal=pd.read_csv(tables['corrections.psx_source_corrections'], dtype={'symbol':str})
+    journal=journal[(journal.symbol=='ORM') & (journal.trading_date=='2024-05-14')]
     for code in (*calculated,'ASLPS','ORM corrected'):
         quotes=subset('core.psx_daily_quotations',code.split()[0])
         name='strict.psx_raw_feature_v1'

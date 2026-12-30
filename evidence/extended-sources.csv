@@ -1,0 +1,44 @@
+symbol,day,kind,rate,notice_id,terms,review,source,page,sha256
+FIMM,2013-10-09,price and distribution,81.25,,100%,"rendered rate, XD, payout and par",https://dps.psx.com.pk/download/quote/2013-10-09.pdf,14,7a5b2203ec80dd6e17e5cdeff54f8b7d0c56a76684ced71739aff8b534416906
+SZTM,2013-10-11,price and distribution,30.97,,15%,"rendered rate, XD, payout and par",https://dps.psx.com.pk/download/quote/2013-10-11.pdf,10,e6bcb2fbfcc1bc44fcb7dcbc562ad0fb8e0033c0854f4e83a61b6317d295afea
+HAFL,2013-10-21,price and distribution,48.28,,20%,"rendered rate, XD, payout and par",https://dps.psx.com.pk/download/quote/2013-10-21.pdf,8,7ccb73d80df98498d770349870a2a2c18e7a6ba83ff24e61e1da84b5860fb5bf
+RCML,2014-10-17,price and distribution,82.00,,15%,printed rate and payout,https://dps.psx.com.pk/download/quote/2014-10-17.pdf,9,49c8a8ed834172df51782c075d67e4c91293de5ed36d5000869ead0361190ecb
+SALT,2014-10-20,price and distribution,125.50,,15%,printed rate and payout,https://dps.psx.com.pk/download/quote/2014-10-20.pdf,9,d75475ed485ba773af5ae3b2370b243d2928bb1943e5a625e3bdf8513ecf996f
+HAFL,2017-10-20,price and distribution,163.33,,15%,printed rate and payout,https://dps.psx.com.pk/download/quote/2017-10-20.pdf,11,2bff99dd1db95d9929e49e7052784851b8ca388be680aa5dd3b59afcf44ba01b
+CSM,2017-10-19,price and distribution,3.17,,0.8%,printed rate and payout,https://dps.psx.com.pk/download/quote/2017-10-19.pdf,6,a2599786dfa8cf21d8b00a1c9c9da622910c6ec7e9fd300c3bb8e0991b15834a
+CSM,2016-10-21,price and distribution,3.48,,1.65%,printed rate and payout,https://dps.psx.com.pk/download/quote/2016-10-21.pdf,6,260a2e39b3629ec51ecfee11e9e61d83236ebb2ecc4384011437610b467d4101
+FIMM,2013-10-09,printed schedule,,,100%,rendered schedule for 2013-10-09,https://dps.psx.com.pk/download/quote/2013-10-09.pdf,19,7a5b2203ec80dd6e17e5cdeff54f8b7d0c56a76684ced71739aff8b534416906
+SZTM,2013-10-11,printed schedule,,,15%,rendered schedule for 2013-10-11,https://dps.psx.com.pk/download/quote/2013-10-11.pdf,19,e6bcb2fbfcc1bc44fcb7dcbc562ad0fb8e0033c0854f4e83a61b6317d295afea
+GIL,2014-09-26,printed schedule,,129673,20%,printed schedule for 2014-10-10,https://dps.psx.com.pk/download/quote/2014-09-26.pdf,19,24edac285b357efcd3007306462e239ef404dd4463adfe85f607b65018ced087
+GIL,2015-10-12,printed schedule,,116316,50%,printed schedule for 2015-10-09,https://dps.psx.com.pk/download/quote/2015-10-12.pdf,32,6de7bfcd49436a5502dfbc9a5b335135ca4cd091da3095a5e9332bd3486a69aa
+NATM,2017-06-20,printed schedule,,139406,23% rights at PKR 25,rendered schedule for 2017-07-07,https://dps.psx.com.pk/download/quote/2017-06-20.pdf,24,96b79885c3ed6821ed1ec51526bbaa3bd8bf88f3eeccee40b665289107a1eeec
+NATM,2019-10-01,printed schedule,,149901,21%,printed schedule for 2019-10-17,https://dps.psx.com.pk/download/quote/2019-10-01.pdf,35,6283e3df194672d8e51903ddfeadd73648d1eb0da57a81f0fc73d66cecebf0d6
+MSOTPS,2017-10-19,printed schedule,,73181,PKR 0.81,rendered schedule for 2017-10-26,https://dps.psx.com.pk/download/quote/2017-10-19.pdf,24,a2599786dfa8cf21d8b00a1c9c9da622910c6ec7e9fd300c3bb8e0991b15834a
+MSOTPS,2018-10-22,printed schedule,,123854,PKR 0.82,printed schedule for 2018-10-23,https://dps.psx.com.pk/download/quote/2018-10-22.pdf,39,52b3a057b94e708747b4f8882028faf26c25835c92043fdcc4558bb8a9011af7
+MSOTPS,2019-10-07,printed schedule,,150373,PKR 1.09,printed schedule for 2019-10-17,https://dps.psx.com.pk/download/quote/2019-10-07.pdf,35,acb68b0eb027912b6c4ce48dcbfea68386ee64e04cdd72f5a8ad340afbf20cd5
+GIL,2014-10-10,independent rate,497,129673,,printed rate,https://dps.psx.com.pk/download/quote/2014-10-10.pdf,6,59749e96fcb76fab8ccfafdc216ebacea907a10803996ab52fc19b80848dc958
+GIL,2015-10-09,independent rate,492,116316,,printed rate,https://dps.psx.com.pk/download/quote/2015-10-09.pdf,12,87b21d9333a6409a686bc4181d16c6de930bc4ac8d65cd8b2c57057c616e7274
+NATM,2017-07-10,independent rate,34.71,139406,,printed rate,https://dps.psx.com.pk/download/quote/2017-07-10.pdf,9,4d699f67aab17275797e410093d007cc7fe48177b4b68cb6268648e3aa0efa3d
+NATM,2019-10-17,independent rate,29.40,149901,,printed rate,https://dps.psx.com.pk/download/quote/2019-10-17.pdf,22,2f5459860805a5743e23158243ca7e02e90d13bb3483fb5ca85f2a37cfa862c9
+MSOTPS,2017-10-26,independent rate,8.03,73181,,printed rate,https://dps.psx.com.pk/download/quote/2017-10-26.pdf,11,f255bd6fabdc0f84ec511637ce0c866b626483a2c48921a67d93657eb0dfb660
+MSOTPS,2018-10-23,independent rate,7.21,123854,,printed rate,https://dps.psx.com.pk/download/quote/2018-10-23.pdf,24,188e5bcc49228f8c3d530b72875b7d7864ffae42f542c8e5650cfef6efa19842
+MSOTPS,2019-10-17,independent rate,6.12,150373,,printed rate,https://dps.psx.com.pk/download/quote/2019-10-17.pdf,23,2f5459860805a5743e23158243ca7e02e90d13bb3483fb5ca85f2a37cfa862c9
+NITGETF,2023-06-27,independent rate,10.99,173599,,printed rate,https://dps.psx.com.pk/download/quote/2023-06-27.pdf,27,f00f7f3daf90e03fe6e1fd9d1bbd528370560167c72b26d843c1ff2905a48cc0
+NITGETF,2023-07-03,independent rate,10.99,173599,,printed rate,https://dps.psx.com.pk/download/quote/2023-07-03.pdf,27,d2223dcf2dd940b6971f6dbc7e4c44516ec89f54ad0e00dcabc06516337aa6d9
+GIL,2015-02-11,supplement for absent register,497,,,printed rate,https://dps.psx.com.pk/download/quote/2015-02-11.pdf,6,273e7659c38daf284954876af67961cebba3207d9bbb7917992a9be28111e9ef
+GIL,2015-03-12,supplement for absent register,497,,,printed rate,https://dps.psx.com.pk/download/quote/2015-03-12.pdf,12,7408c60bcb9e26e969382d8dabb7483f602111d99b9a208a682e3be630a260a1
+GIL,2015-04-03,supplement for absent register,497,,,printed rate,https://dps.psx.com.pk/download/quote/2015-04-03.pdf,12,3d3c3dd73baec7c1b47b07667e26d946a5774823a886ca006053eeae60edf280
+GIL,2015-04-22,supplement for absent register,497,,,printed rate,https://dps.psx.com.pk/download/quote/2015-04-22.pdf,12,2e3ba1af375a4719ff4d470c315542272dd3010332716c9657f8f625d8ee0e42
+GIL,2015-10-06,supplement for absent register,497,,,printed rate,https://dps.psx.com.pk/download/quote/2015-10-06.pdf,12,9bf816f463194b1f81ee8b1d9142b72aa9fc6ee7615355579c4c708d3b92ed3a
+GIL,2015-10-16,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2015-10-16.pdf,11,5e54e9d14e327cb37adab2002a17726c767ad37f2723b4441e9ceb6bd255ef3e
+GIL,2015-12-31,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2015-12-31.pdf,11,021a8e75acf50d591179cb9a927cd56e2736a5e68a046e9a57aac8ac4433e0be
+GIL,2016-01-11,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2016-01-11.pdf,15,b301e981f618a517de1330e85f4f808ffaefc84a465f47785703d721cb6111d0
+GIL,2016-01-22,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2016-01-22.pdf,15,f043cff6c5a540cfccf303a41a4df45277502501894655610c0f6cf0c7b96233
+GIL,2016-02-03,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2016-02-03.pdf,15,ca2e99c3c44a62326f657b98bf4c952c536e24c1355cb251caed72f5c42af5aa
+GIL,2016-02-26,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2016-02-26.pdf,15,65721d788939b86e887627aac3f2d369b68af8eb04f464dacd145b0d8d9eb3fe
+GIL,2016-09-23,supplement for absent register,492,,,printed rate,https://dps.psx.com.pk/download/quote/2016-09-23.pdf,15,17b92913b85a4559496d0741b7f06ea203c63db1ffcb5812a4d515c7d0a7ce98
+PMRS,2016-01-22,supplement for absent register,143,,20%,printed rate and payout,https://dps.psx.com.pk/download/quote/2016-01-22.pdf,11,f043cff6c5a540cfccf303a41a4df45277502501894655610c0f6cf0c7b96233
+NBPGETF,2023-06-27,pre-interval rate,10.20,,,printed rate,https://dps.psx.com.pk/download/quote/2023-06-27.pdf,27,f00f7f3daf90e03fe6e1fd9d1bbd528370560167c72b26d843c1ff2905a48cc0
+NATM17,,supporting document,,,,"23% rights at PKR 25, including PKR 15 premium",https://www.psx.com.pk/psx/files-attachment/?file=NATM_Q4_2017.pdf,9,2aeee93b4d7ef278c4aea8e0975e2487fce2518122f76b6b1abdefbd3e3bdacd
+MSOT18,,supporting document,,,,"2018 preference PKR 0.82, 2017 preference PKR 0.81",https://masoodtextile.com/docs/annual/AnnualReport-2018.pdf,54,3a750f7b13c7581546ef7887a62716fcfd92291d7e0e666e0e7357de0c814962
+KSE-old,,supporting document,,,,Closing prices may move with no executed volume under stated conditions,https://www.gosecurities.com.pk/downloads/rulesandregulations/12-RiskManagement.pdf,3,dacfe4581f8de4899e0ceb90f72eeb43fd70bb80786f5fe71d5651ab1b9c3d86

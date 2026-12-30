@@ -1,0 +1,17 @@
+symbol,observed,url,page,sha256
+FML,prior spot price 34.65,https://dps.psx.com.pk/download/quote/2013-10-22.pdf,7,91b803a58b7fc02b87ea9cdb7e5552b73fc104410ae84ab5a342b74ba6caf2ed
+FML,"interim 20%, 7 March ex-session",https://dps.psx.com.pk/download/quote/2014-02-28.pdf,19,e9adfd22f5448e641fb4809996ea2d4dc8a058e24a9dc9b5621117c6dc0161da
+FML,final payout schedule,https://dps.psx.com.pk/download/quote/2014-10-20.pdf,19,d75475ed485ba773af5ae3b2370b243d2928bb1943e5a625e3bdf8513ecf996f
+FML,interim payout schedule,https://dps.psx.com.pk/download/quote/2015-05-13.pdf,32,3e654d8e5e2f586810f01b127d021e84c779ec0eae1ec71faa2e20ed240947b3
+FML,final payout schedule,https://dps.psx.com.pk/download/quote/2015-10-16.pdf,32,5e54e9d14e327cb37adab2002a17726c767ad37f2723b4441e9ceb6bd255ef3e
+ADMM,preceding close 66.00,https://dps.psx.com.pk/download/quote/2018-10-16.pdf,16,6859eda5353e0d300447ba8d7c9ab77b5999ad2c9459bf7220537e28cdbb86b4
+ADMM,printed ex rate 63.60,https://dps.psx.com.pk/download/quote/2018-10-17.pdf,16,9be4b51552b9350163c38b42004797bfb8d129e0c918723a90bf9e6d59e2d2c8
+ADMM,25 percent cash,https://dps.psx.com.pk/download/quote/2018-10-19.pdf,34,e5a0b7fc30a8bacb4dc44f0a0c619d854327efab8c289c1699e856142628682b
+MSOTPS,rupee amount,https://dps.psx.com.pk/download/quote/2025-10-08.pdf,26,cc999f0c0c977f6125e7b674b2711c7318f9e9d96cc58e71667885800376e0dd
+MSOTPS,percentage form,https://dps.psx.com.pk/download/quote/2025-10-08.pdf,27,cc999f0c0c977f6125e7b674b2711c7318f9e9d96cc58e71667885800376e0dd
+MSOTPS,rate after distribution 9.58,https://dps.psx.com.pk/download/quote/2025-10-17.pdf,7,83f0dd8e08301cf5d0287cab42e885da91513ffd44eb3e53eda9fb5584dd894e
+JSBLR1,rate 0.22,https://dps.psx.com.pk/download/quote/2023-07-10.pdf,7,77b58caff5883b8cbf185053d1878a45aca8d5aab5516a5b8a4ebe5596737fa8
+FML,two proposed rates for 2013 final,https://financials.psx.com.pk/lib/DownloadPDF.php?id=FML-ANNUAL-2013,5,7a15a9a03a5ffb8532526a202bda2b6f9406b89bc47d38f571b2cd1d1c6e6284
+FML,two proposed rates for 2014 final,https://financials.psx.com.pk/lib/DownloadPDF.php?id=FML-ANNUAL-2014,5,a30948f7d5ebc1a0590d8fe6f2c93bdf4904673ea50f31460c71f84404d05f3c
+FML,two proposed rates for 2015 final,https://financials.psx.com.pk/lib/DownloadPDF.php?id=FML-ANNUAL-2015,5,e14d5c371b754726c55d999e9727c951162b7d6b958d7b7aa98ce1c0aeb7ed3c
+JSBLR1,scheduled commencement 7 July,https://dps.psx.com.pk/download/attachment/211677-1.pdf,8,f22d45c57798af161470ab4a2cdcb65bf05d7fe2f3a80f7b884f358ceb29c34e

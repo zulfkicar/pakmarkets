@@ -24,6 +24,7 @@ from src.pakmarkets.share_indicators import share_indicators
 FACTORS = ("capital_factor", "distribution_factor", "volume_factor", "share_unit_factor")
 EXACT = ("adjustment_segment", "gross_return_segment", "return_status", "applied_event_ids",
          "retrospective_price_eligible", "recorded_trade_eligible", "gross_return_eligible",
+         "benchmark_price_eligible", "benchmark_gross_return_eligible", "open_notice_lead", "reference_price",
          "previous_traded_date", "adjustment_anchor")
 NUMERIC = ("gross_return", "gross_return_index", "conservative_action_return", "adjusted_volume") + tuple(
     f"{p}_{k}_adjusted" for p in ("open", "high", "low", "close") for k in ("capital", "distribution", "share"))
@@ -134,7 +135,7 @@ def compare_indicators(code, prices, actual, expected):
 
 def check_factors(tables, inputs):
     calculated = {e.event_id: e for group in inputs.events.values() for e in group}
-    if len(calculated) != 4569 or len(calculated) != sum(map(len, inputs.events.values())):
+    if len(calculated) != 4570 or len(calculated) != sum(map(len, inputs.events.values())):
         raise ValueError("Incomplete or duplicate event inputs")
     with (tables / "prices.event_factors.csv").open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -205,7 +206,7 @@ def check(dataset, symbols=()):
     if h or not processed or processed != (subset or set(required)) or adjusted != (processed & set(covered)):
         raise ValueError("Missing or unmatched share codes")
     counts = (len(processed), len(adjusted), indicator_cells, price_cells)
-    if not subset and counts != (723, 454, 108876840, 77724321):
+    if not subset and counts != (723, 454, 108876840, 88444917):
         raise ValueError(f"Incomplete comparison {counts}")
     print(f"Checked {indicator_cells:,} indicator values for {len(processed)} codes")
     print(f"Checked {price_cells:,} adjusted history values for {len(adjusted)} codes")

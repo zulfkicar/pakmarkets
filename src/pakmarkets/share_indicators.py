@@ -86,7 +86,7 @@ def share_indicators(rows, sessions, *, reviewed_breaks=()):
     x["garman_klass_volatility_20"] = garman_klass_volatility(*prices, series, 20)
     # A high or low filled with the close says nothing about the position in the range.
     high, low, last = zip(*((r["high"], r["low"], r["close"])
-                            if range_valid(r, close=True) and r.get("price_basis") != FILLED
+                            if range_valid(r, close=True) and r.get("price_basis") not in {FILLED, "PSX corrected inactive rate"}
                             else (None, None, None) for r in rows))
     x["close_position"] = close_location_value(high, low, last)
 

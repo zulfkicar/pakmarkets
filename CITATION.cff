@@ -5,6 +5,6 @@ authors:
   - family-names: "Ali"
     given-names: "Muhammad Zulfiqar"
 version: "V1"
-date-released: 2026-12-29
+date-released: 2026-12-30
 url: "https://github.com/zulfkicar/pakmarkets/releases/tag/V1"
-abstract: "Pakistan financial data through September 2026. V1 revision 2026-12-29. SHA-256 of SHA256SUMS.txt is 86ad1387276ecbed32feb9ddae67fa582d78452496a2737ff96cef5115752688."
+abstract: "Pakistan financial data through September 2026. V1 revision 2026-12-30. SHA-256 of SHA256SUMS.txt is 93fb77da43d19377905be056f3cdadf623117d49be069dde864dbb1d3c17af4c."

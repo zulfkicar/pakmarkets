@@ -1,0 +1,53 @@
+symbol,day,page,role,sha256,source
+CJPL,2025-06-23,23,closing rate summary,5d0f8f7b5f9402cc8a68853dd80e578d9e178d5c7be76eb26fd983092770eb12,https://dps.psx.com.pk/download/closing_rates/2025-06-23.pdf
+CJPL,2025-06-24,24,closing rate summary,8663655fb610b320e0107c2c60845cfda470a491ca97d760b4e9feb6b514041b,https://dps.psx.com.pk/download/closing_rates/2025-06-24.pdf
+CJPL,2025-06-25,23,closing rate summary,f30b2c6f5aa86a5d0fc4d40f5204dbafbf3114a293bdc0014ccf0baf39bf6373,https://dps.psx.com.pk/download/closing_rates/2025-06-25.pdf
+BML,2021-10-29,12,closing rate summary,0047f2684bebb53c28fc61ae9b4ed4bf0ad331e3d1d0b20a7ca128552e5f7469,https://dps.psx.com.pk/download/closing_rates/2021-10-29.pdf
+SUHJ,2023-08-07,20,closing rate summary,aa547bef0361cc765836ec277abe81b664bf066b85e0af69fb2590e84f2327c2,https://dps.psx.com.pk/download/closing_rates/2023-08-07.pdf
+SUHJ,2023-09-06,18,closing rate summary,85f8d4fbe0f4acd5d940b6c0ba835155299e1f86ae88c7a9265b8be562045b1b,https://dps.psx.com.pk/download/closing_rates/2023-09-06.pdf
+SUHJ,2023-07-26,19,closing rate summary,95812ac6e7e38daaab1641d106d6e7ac82eb88c6f407e761b6beae3d91b5a4a4,https://dps.psx.com.pk/download/closing_rates/2023-07-26.pdf
+UDLI,2024-07-10,13,closing rate summary,bd19f57482a47e791b3be79f44f11159b74320b0c3d24e5ce0694e52d21ca2e9,https://dps.psx.com.pk/download/closing_rates/2024-07-10.pdf
+786R,2025-12-22,1,closing rate summary,d2639d0a07bf349799bf36ea4cbac433ec59121d4a1bb1046badf2ded3510668,https://dps.psx.com.pk/download/closing_rates/2025-12-22.pdf
+JSBLR1,2023-07-10,2,closing rate summary,bf776c4ac31d886a5835942f23d1aa2219d894c7c40e3e4e3005828f796e6aa0,https://dps.psx.com.pk/download/closing_rates/2023-07-10.pdf
+CJPL,2025-06-24,29,close and average,7109fc9283d9e6942449253155757889e7e3340925f5a41b9ff01be23b09b71c,https://dps.psx.com.pk/download/quote/2025-06-24.pdf
+BML,2021-10-29,20,close and average,09ec9ab4f9efed353e8bfb6a501bd166465eb2074b5ffff43c30cecc8a8850c4,https://dps.psx.com.pk/download/quote/2021-10-29.pdf
+SUHJ,2023-08-07,36,close and average,ebd87a77cf8effe85b39cbd6933f1b36e72027bd0bd0bb88097177f828028954,https://dps.psx.com.pk/download/quote/2023-08-07.pdf
+SUHJ,2023-08-08,36,printed rate without a daily average,b0bdee67a3b409ad5f50257fb7a8f3a2c11275f1297aa1d5e3adfa66b2b143a0,https://dps.psx.com.pk/download/quote/2023-08-08.pdf
+SUHJ,2023-08-09,36,printed rate without a daily average,4786fbf813e208660d196de3d7c970d5fddbbf77e3b34a5ffc6fb379a32ef9b1,https://dps.psx.com.pk/download/quote/2023-08-09.pdf
+SUHJ,2023-08-10,36,printed rate without a daily average,e89be5e38696daf271250471c9bef7119d9eaa132be1a8b6a493c4dec8b78521,https://dps.psx.com.pk/download/quote/2023-08-10.pdf
+SUHJ,2023-08-11,36,printed rate without a daily average,a203524e678307ea6bd01b40db4bf26daa5cbe20d846c964630e597376b1888f,https://dps.psx.com.pk/download/quote/2023-08-11.pdf
+SUHJ,2023-08-15,36,printed rate without a daily average,d527c5ecf307028f33a5a7517011127100c41d5d88f60e54a0a2b3b1927d0177,https://dps.psx.com.pk/download/quote/2023-08-15.pdf
+SUHJ,2023-08-16,36,printed rate without a daily average,cf7b437a8171f6873925d05d6046405725003ad5e6e1fde6aeec4ef097b898c1,https://dps.psx.com.pk/download/quote/2023-08-16.pdf
+SUHJ,2023-08-17,36,printed rate without a daily average,c906af63ecd745167d0f43410f951f092b5ba01e9df35e689f2d6c3ed8366693,https://dps.psx.com.pk/download/quote/2023-08-17.pdf
+SUHJ,2023-08-18,37,printed rate without a daily average,c2d9f43354fffad6948083ab2ee8389d7301735af363108a7286135c7f4eb389,https://dps.psx.com.pk/download/quote/2023-08-18.pdf
+SUHJ,2023-08-21,38,printed rate without a daily average,df921a8767f358c9bb273567690ad5c0fb5c1e645e29e3ab844cd639cd0115a7,https://dps.psx.com.pk/download/quote/2023-08-21.pdf
+SUHJ,2023-08-22,38,printed rate without a daily average,656f7bab156f209115617c96c80368988a34ecb0d9fb5e1b800c63d19c7814cb,https://dps.psx.com.pk/download/quote/2023-08-22.pdf
+SUHJ,2023-08-23,38,printed rate without a daily average,5fb35da9919f9668f63ee9598ea7ec18b5d6583db4656994756cbb3c3509b34a,https://dps.psx.com.pk/download/quote/2023-08-23.pdf
+SUHJ,2023-08-24,38,printed rate without a daily average,c8d44d2fab2cf30c2d74000b8abd5ea87645a15d1aabd99b26e13f1c192af65d,https://dps.psx.com.pk/download/quote/2023-08-24.pdf
+SUHJ,2023-08-25,37,printed rate without a daily average,82338aef08183e9d34116da731fd2a79a38749ee9158b3f4c993b55cfe1dc26c,https://dps.psx.com.pk/download/quote/2023-08-25.pdf
+SUHJ,2023-08-28,37,printed rate without a daily average,a2292c813f8cf4e04e72344e36186d047e85aa8848a5233bcee6d9a93834c6e9,https://dps.psx.com.pk/download/quote/2023-08-28.pdf
+SUHJ,2023-08-29,37,printed rate without a daily average,b23418df099d745b3b474b081a3a82530aae888c5212cdb2fa25d31af894fa5f,https://dps.psx.com.pk/download/quote/2023-08-29.pdf
+SUHJ,2023-08-30,37,printed rate without a daily average,f97cb8cb898354d8fd4b89468445cd8212272f9477009e27e601f74f34e9b664,https://dps.psx.com.pk/download/quote/2023-08-30.pdf
+SUHJ,2023-08-31,37,printed rate without a daily average,467dafe3499fd91149b653267f0cc56ff86d2948f316df6209b66a016599b10b,https://dps.psx.com.pk/download/quote/2023-08-31.pdf
+SUHJ,2023-09-01,37,printed rate without a daily average,6acdde07be8ea490377984d84aa67640554e25d1b99b66819abe3dcfa9604f91,https://dps.psx.com.pk/download/quote/2023-09-01.pdf
+SUHJ,2023-09-04,37,printed rate without a daily average,b6257309288f6f472047cf7a2b5dd6a97d8566a75bb641ed0449074be70654ac,https://dps.psx.com.pk/download/quote/2023-09-04.pdf
+SUHJ,2023-09-05,37,printed rate without a daily average,2b144a2f53ce0ab558391606eab748235e6e5a1b842aa56fca2b7e6d59e888fd,https://dps.psx.com.pk/download/quote/2023-09-05.pdf
+SUHJ,2023-07-25,36,repriced without trading,f5eef6fc385a9aa3c354215d346c0840f311370132ef60bd7355b020ab3a6c6b,https://dps.psx.com.pk/download/quote/2023-07-25.pdf
+786R,2025-12-19,5,right before resumption,6170b0dec90fb8f66d2bdb341945f987227a18594a118079c3eb139fb2db7d7a,https://dps.psx.com.pk/download/quote/2025-12-19.pdf
+IDEAL,2019-10-01,35,notice 149887,6283e3df194672d8e51903ddfeadd73648d1eb0da57a81f0fc73d66cecebf0d6,https://dps.psx.com.pk/download/quote/2019-10-01.pdf
+IDEAL,2019-10-17,21,"printed XD, par and rate",2f5459860805a5743e23158243ca7e02e90d13bb3483fb5ca85f2a37cfa862c9,https://dps.psx.com.pk/download/quote/2019-10-17.pdf
+UDLI,2024-07-10,15,new listing and issuer,8cc0e0d8f422edc7c35b0a723cdd54b64c987fb511c59a1c7055113b972dea87,https://dps.psx.com.pk/download/quote/2024-07-10.pdf
+PSMC,2024-02-23,5,minimum repurchase price,cf08acbcdbaa5edcd728b379956320733410352d15b39c48b353369e1a06f00a,https://dps.psx.com.pk/download/quote/2024-02-23.pdf
+AKZO,2020-04-16,26,repurchase price,f796340a736f607a5914755a1cb206965a578425c905b0b9f70e34a5bbeb1262,https://dps.psx.com.pk/download/quote/2020-04-16.pdf
+SCL,2026-05-15,5,minimum repurchase price,1dc998b25fe9f24570e71aab7cf7c4dd787ff15037de7a920878ce83830c6ccc,https://dps.psx.com.pk/download/quote/2026-05-15.pdf
+786R,,1,halt on 19 December and resumption on 22 December,fc64739e1140fa935d3312986b193b92ae6ef8eaab673e6a68e6446385f34aa7,https://dps.psx.com.pk/download/attachment/267553-1.pdf
+AYTM,,1,minimum buyback price,c04faf5f7ad8c3764572ed687cf461c3207e5b2c785dd284ab36cb31b7321bf4,https://dps.psx.com.pk/download/document/135868.pdf
+UDLI,,33,one share per First UDL Modaraba certificate,c9b41110759001897f607753c5f39a42f3215c3fd7a13566b88ad994acf2649a,https://www.psx.com.pk/psx/files-attachment/?file=239248.pdf
+ASLCPS,2017-05-12,14,XR rate and rights percentage,74d42b10a4463243f3c7e9d70449c442142ae53158ce6fff151332fa6b0e927d,https://dps.psx.com.pk/download/quote/2017-05-12.pdf
+ASLCPS,,11,"issuer resolution, PKR 16 per right including PKR 6 premium, ASLCPS included",fff0aa34ba6e08e853d655f85199d8172497b6eee65795b6ba3339a202065062,https://www.aishasteel.com/wp-content/uploads/pdf/ngm-bonus/Circular-86-English-Final-1.pdf
+EWIC,2023-03-01,10,unchanged rate after earlier reset,0ff0e89640634fc0672952ed650735ba06ae7c6b5e244a6b9351a81c92f5d36c,https://dps.psx.com.pk/download/quote/2023-03-01.pdf
+AMBL,2017-07-06,7,XR sheet and untraded mark,9d9487f27820efab9018bc3104d2607cae8cc8b07ac3fa0c874611b6da55befa,https://dps.psx.com.pk/download/quote/2017-07-06.pdf
+HGFA,2018-07-03,6,Class A quotation after conversion,0a4cfe0a2fac95fe5f57b965e6197251b701e228219277e88266298dcc4c7c49,https://dps.psx.com.pk/download/quote/2018-07-03.pdf
+HGFA,2018-04-26,24,rendered fund conversion schedule 17 May to 30 June 2018,cec5ec9f209af56fefd6ab1238cbb0beef155bac29c6c8aeb37db4858ca2da3e,https://dps.psx.com.pk/download/quote/2018-04-26.pdf
+HIFA,2018-07-03,6,Class A quotation after conversion,0a4cfe0a2fac95fe5f57b965e6197251b701e228219277e88266298dcc4c7c49,https://dps.psx.com.pk/download/quote/2018-07-03.pdf
+HIFA,2018-04-26,24,rendered fund conversion schedule 17 May to 30 June 2018,cec5ec9f209af56fefd6ab1238cbb0beef155bac29c6c8aeb37db4858ca2da3e,https://dps.psx.com.pk/download/quote/2018-04-26.pdf

@@ -164,7 +164,7 @@ footer .bar a{font-weight:600}
 <tr id="r17" data-rates="2024-07-22 2026-10-01 100 100 100 100"><th scope="row">17</th><td class="period"><a href="#lookup" aria-label="Try regime 17 from 22 Jul 2024">22 Jul 2024</a> – 30 Sep 2026</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:100%"></i></span><strong>10%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:100%"></i></span><strong>10%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
 </tbody></table></div>
 <figcaption>6,120 dates with quotations. V1 has 3,259,151 quote rows inside the schedule. Of those, 3,210,212 have both limits and 48,939 lack a usable reference. The 370,077 earlier rows have no assigned regime.</figcaption>
-<p class="paper imprints"><a href="https://zulfkicar.github.io/pakmarkets/price-limits/">PakMarkets · Interactive guide and CSV</a><span>V1 · 29 Dec 2026 &nbsp; / &nbsp; 1 of 2</span></p>
+<p class="paper imprints"><a href="https://zulfkicar.github.io/pakmarkets/price-limits/">PakMarkets · Interactive guide and CSV</a><span>V1 · 30 Dec 2026 &nbsp; / &nbsp; 1 of 2</span></p>
 </figure>
 </section>
 <section class="section" id="method">
@@ -182,9 +182,9 @@ footer .bar a{font-weight:600}
 <details><summary>How V1 chooses a reference price</summary>
 <p>The two price tables can have different reference prices. Use <code>reference_basis</code>, <code>reference_date</code> and <code>reference_gap_days</code> in <code>diagnostic.psx_price_limit_observation_v1</code>.</p>
 <ul><li>Before 6 May 2005 the calculation relies on an earlier usable close. This can miss a dividend, bonus or rights adjustment.</li>
-<li>From 6 May 2005 through 1 November 2013 some references are inferred from the open or an unchanged close on a day without trading. When permitted, V1 uses an earlier close if no better reference exists. That fallback also applies during 4–8 November 2013.</li>
+<li>From 6 May 2005 through 1 November 2013 some references are inferred from the open or an unchanged close on a day without trading. When permitted, V1 uses an earlier close if no better reference exists. On 4–8 November 2013, the PSX closing file supplies 1,517 verified references, including 178 under earlier ticker names. Other rows retain the fallback.</li>
 <li>From 11 November 2013 the calculation uses positive reported references. It leaves both estimates blank on the 217 rows with zero references.</li>
-<li>Across the full schedule there are 1,776,611 reported references, 605,641 inferred from the open, 446,198 inferred from an unchanged close and 381,762 previous-close references. Some gaps exceed four calendar days. The actual V1 row takes precedence over a general assumption about dates.</li></ul>
+<li>Across the full schedule there are 1,776,611 reported references, 605,641 inferred from the open, 446,198 inferred from an unchanged close, 1,517 from PSX closing files and 380,245 from previous closes. Some gaps exceed four calendar days. The actual V1 row takes precedence over a general assumption about dates.</li></ul>
 </details></section>
 <section id="sources" class="section">
 <h2>Where V1 and the historical record differ</h2>
@@ -223,9 +223,9 @@ LEFT JOIN read_csv_auto('psx-price-limit-schedule-v1.csv') s
   ON p.trading_date &gt;= s.from_inclusive
  AND p.trading_date &lt;  s.to_exclusive;</code></pre>
 <p class="sm">Validation covered all 3,629,228 rows and all five schedule parameters. For all 3,210,212 complete pairs, recalculation in integer paisa reproduced both V1 limits. This checks the published arithmetic and leaves the historical differences above open.</p>
-<details><summary>Version and file hashes</summary><p>This companion documents the PakMarkets V1 revision of 29 December 2026. It is published separately from the 75 tables. Use SHA-256 to identify the files.</p>
+<details><summary>Version and file hashes</summary><p>This companion documents the PakMarkets V1 revision of 30 December 2026. It is published separately from the 75 tables. Use SHA-256 to identify the files.</p>
 <p>Schedule CSV<br><code>8334ef942c91950492224d78d55dd9d4626323811b5c8f7d84802175b5f2c173</code></p>
-<p>Price-limit Parquet<br><code>9e45470422a5357c651dfc55c747d73b8b97975b875d0ab7cdb43b4e7abc1ef0</code></p></details>
+<p>Price-limit Parquet<br><code>b1ef04881fc488bdd7fb9289b26f4bb91c6266871cdc41bff265f5055be37112</code></p></details>
 </section>
 </main>
 <footer><div class="wrap"><div class="bar"><a href="../">PakMarkets catalogue</a><a href="https://github.com/zulfkicar/pakmarkets/releases/tag/V1">Get V1 on GitHub ↗</a><a href="#schedule">Back to schedule ↑</a></div>
