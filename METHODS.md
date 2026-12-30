@@ -80,6 +80,10 @@ From June 1998 to December 2001 and from 6 May 2005 to 1 November 2013, opening 
 
 `reference_basis` distinguishes the two estimates from reported prices. Reporting an estimate as observed can mask a missed payout. A separate price-limit calculation sometimes uses the prior close when a reference is unavailable. Consult the basis on that row.
 
+The [price-limit guide](https://zulfkicar.github.io/pakmarkets/price-limits/) gives the 17 regimes applied to `diagnostic.psx_price_limit_observation_v1`. For each direction, take the larger of the percentage move and the rupee minimum. Round the move down to a whole paisa before adding or subtracting it. Read `reference_basis` on the diagnostic row. The formula can produce a negative lower bound for low-priced shares.
+
+Use [the schedule](https://zulfkicar.github.io/pakmarkets/price-limits/psx-price-limit-schedule-v1.csv) to reproduce the estimates. The first 2002 period is uncertain. In regimes 2 and 4 the V1 downside rates differ from historical sources. Regime 6 represents the 2008 floor with zero daily downside. The guide links the underlying accounts and notices. A calculated exceedance alone cannot establish a breach.
+
 ### Placeholder prices and interruptions
 
 Of 41,833 identified placeholder quotations, 6,562 were replaced with a same-day PSX close. Another 35,271 retain their original value and a warning in `price_basis`. No factor or return should be inferred from a placeholder jump.

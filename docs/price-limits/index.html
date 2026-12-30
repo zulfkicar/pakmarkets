@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSX price limits from 2002 to 2026 · PakMarkets V1</title>
+<meta name="description" content="Look up the 17 historical price-limit regimes used by PakMarkets V1. Download the CSV, reproduce estimated bounds and check where the reconstruction differs from historical sources.">
+<link rel="canonical" href="https://zulfkicar.github.io/pakmarkets/price-limits/">
+<style>
+:root{--navy:#162e51;--blue:#0b4778;--sea:#006f68;--text:#1b2837;--muted:#435b72;--bg:#fff;--panel:#f3f7fa;--line:#cbd9e4;--faint:#e5eef5;--selected:#e4f3ff;--hint:#fff6e5;--deep:#804108;--border:#bc6414;--okbg:#e0f5ef;--accent:#0064af;color-scheme:light;font-family:"Source Sans Pro Web","Segoe UI",Arial,sans-serif;color:var(--text);font-size:16px;font-variant-numeric:tabular-nums;line-height:1.52;scroll-padding-top:12px}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--bg)}a,button{color:var(--blue);text-underline-offset:3px}a:hover,button:hover{text-decoration-thickness:2px}button,input{font:inherit;min-width:0;color:inherit}input{border-radius:4px;background:var(--bg);border:1px solid #768ca0;padding:7px 10px;min-height:42px;width:100%}summary,button{cursor:pointer}button:disabled{opacity:.5;cursor:auto}svg{display:block}button{background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;padding:0;color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid #2491ff;outline-offset:4px}
+.wrap{width:min(1160px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+header .wrap,.bar,.brand,.links,.section-top,.switcher,.topline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header .wrap,.bar,.section-top,.topline{justify-content:space-between}
+header .wrap{padding:19px 0}
+.brand{font-weight:730;letter-spacing:-1.25px;text-decoration:none;font-size:28px;color:var(--navy);gap:10px;line-height:1}
+.brand svg{width:32px;height:32px}
+.links{gap:23px;font-size:15px;font-weight:620}
+.cta{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;background:var(--blue);color:#fff;border-radius:4px;font-weight:640;text-decoration:none}
+.cta:hover{background:var(--navy)}
+.cta svg{width:17px;height:17px}
+.eyebrow{font-size:13px;letter-spacing:.105em;font-weight:700;text-transform:uppercase;color:var(--sea)}
+.intro{padding:38px 0 23px}
+h1{font-size:clamp(36px,4.4vw,57px);line-height:1.12;letter-spacing:-.045em;color:var(--navy);margin:6px 0 13px}
+.lead{font-size:19px;max-width:895px;color:var(--muted);line-height:1.48}
+nav{display:flex;gap:23px;flex-wrap:wrap;margin-top:15px;font-size:15px;font-weight:600}
+.caveat{margin-top:20px;border-left:4px solid var(--border);background:var(--hint);padding:12px 17px;font-size:15px;color:var(--deep)}
+.caveat a,.warnlink{color:var(--deep)}
+.caveat b,.normal b{font-weight:700}
+.calc{display:grid;grid-template-columns:1fr 1fr;border-radius:7px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.prompt,.result{padding:25px 28px;min-width:0}
+h2{font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.03em;color:var(--navy)}
+h3{font-size:20px;line-height:1.3;color:var(--navy);margin-bottom:6px}
+.sm,.muted,figcaption{font-size:14px;color:var(--muted)}
+label{font-weight:630;font-size:15px}label span{display:block;margin-bottom:6px}label input{font-weight:450;font-size:17px}
+.inputs{display:grid;grid-template-columns:1.1fr 1fr;gap:15px;margin:16px 0 10px}
+.switcher{gap:7px 16px;margin-top:14px;font-size:14px}
+#which{color:var(--sea);font-weight:700;letter-spacing:.02em}
+.result{background:var(--bg);border-left:1px solid var(--line)}
+#period{font-size:14px;color:var(--muted)}
+.topline{gap:7px}
+.band{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;gap:12px}
+.band small{font-size:14px;font-weight:600;color:var(--muted);display:block}
+.band b{font-weight:700;color:var(--navy);display:block;font-size:clamp(27px,3vw,40px);letter-spacing:-.04em;line-height:1.28;overflow-wrap:anywhere}
+.band span{font-size:14px;color:var(--muted)}
+.band>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.formula{border-top:1px solid var(--line);padding-top:10px;font-size:15px;line-height:1.5}
+#notice:empty{display:none}#notice{color:var(--deep);background:var(--hint);margin-top:10px;padding:8px 10px;font-weight:550;font-size:14px}
+#follow{font-size:14px;font-weight:600}
+#status{margin-top:9px;font-size:14px}
+.section{margin-top:40px}
+.section-top{align-items:baseline;gap:12px}
+.section-top a{font-size:15px;font-weight:625}
+.description{color:var(--muted);margin-top:8px;max-width:935px}
+.chart-key{margin:18px 0 10px;display:flex;flex-wrap:wrap;gap:6px 19px;color:var(--muted);font-size:14px}
+.key{display:flex;gap:7px;align-items:center}.key i{display:inline-block;width:18px;height:9px;border-radius:1px}
+.up{background:#167597}.down{background:#7568ab}
+.tablewrap{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.38}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel);font-weight:680;font-size:14px}
+tbody tr:last-child>*{border:0}
+td.frac{min-width:122px}td.money,th.money{text-align:right}
+td.period,th.period{width:23%;white-space:nowrap}
+td.frac>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+td.frac strong{font-weight:600;text-align:right;min-width:40px}
+.track{height:9px;flex:1;background:var(--faint);border-radius:1px}
+.track i{display:block;height:100%;border-radius:1px}
+tbody th{text-align:center;color:var(--muted);font-size:14px}
+#regimes tbody tr.picked>*{background:var(--selected)}
+tr.picked th{box-shadow:inset 4px 0 0 var(--accent);color:var(--navy)}
+td a{font-weight:560}
+.period a{font-size:15px}
+.evidence{font-size:14px;white-space:nowrap}
+.evidence.warnlink{font-weight:650}
+.evidence.ok{color:var(--sea)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:16px}
+.notes>article{border-top:2px solid var(--line);padding-top:15px}
+.notes>.concern{border-color:var(--border)}
+.notes article:target{background:var(--panel);box-shadow:0 0 0 8px var(--panel)}
+p+p{margin-top:10px}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:15px}
+.math{background:var(--panel);padding:20px;border-radius:6px}
+.math h3{font-size:19px}
+ol,ul{padding-left:21px;margin:8px 0 0}
+li+li{margin-top:8px}
+code{font: .91em/1.45 Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:17px;overflow:auto;font-size:15px;margin:15px 0}
+pre code{overflow-wrap:normal}
+details{font-size:15px;margin-top:14px}
+summary{font-weight:620;color:var(--blue)}
+caption,.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+figcaption{margin-top:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 30px;margin-top:40px;color:var(--muted);font-size:14px}
+footer p{max-width:955px}
+footer .bar{gap:11px}
+footer .bar a{font-weight:600}
+@media(min-width:921px) and (max-width:1110px){td.frac{min-width:101px}th,td{padding:11px 9px}.period a,td{font-size:14px}.evidence{font-size:13px}td.frac>div{gap:5px}}
+@media(max-width:920px){.prompt,.result{padding:19px}.links{gap:12px}.calc{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid var(--line)}.band b{font-size:33px}.tablewrap{border:0;overflow:visible}table,tbody{display:block}thead{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px;gap:12px 8px;border:1px solid var(--line);border-radius:6px}tr+tr{margin-top:12px}tr>*{border:none;padding:0}tbody th{grid-area:1/1/2/2;align-self:center;text-align:left}tbody th:before{content:"Regime "}.period{grid-area:1/2/2/5;text-align:right}td.period{width:auto}.refnote{grid-column:1/-1}td.frac{min-width:0}td.frac>div{gap:6px}td.money{text-align:left}.money:before,.frac:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.frac strong{text-align:left!important;min-width:auto!important}tr.picked{background:var(--selected);border-color:var(--blue)}tr.picked th{box-shadow:none}td.frac .track{order:2}.refnote{font-size:14px}.section{margin-top:32px}.notes,.formrow{gap:20px}}
+@media(max-width:680px){.wrap{width:92%}.brand{font-size:22px}.brand svg{width:26px;height:26px}.links{font-size:13px}.links a:first-child{display:none}.cta{font-size:14px;padding:9px 11px;gap:7px}header .wrap{padding:15px 0;gap:8px}.intro{padding:25px 0 17px}.lead{font-size:17px}nav{gap:8px 17px;font-size:14px}.eyebrow{font-size:12px}.notes,.formrow{grid-template-columns:1fr}.prompt,.result{padding:16px}h2{font-size:25px}.band b{font-size:29px}td.frac .track{display:none}.money:before,.frac:before{font-size:12px}.period a,td.period{font-size:14px}.inputs{grid-template-columns:1fr 1fr;gap:8px}.inputs label{font-size:14px}label input{font-size:16px;padding:7px}.switcher{gap:9px 15px}tr{padding:12px;gap:11px 5px}td.money{font-size:15px}.evidence{font-size:14px}.caveat{padding:11px 13px}p{overflow-wrap:anywhere}}
+@media(max-width:440px){.inputs{grid-template-columns:1fr}.band span{font-size:13px}td.period,.period a{font-size:13px}.period{grid-column:1/-1;grid-row:2;text-align:left}td.period{font-size:15px}.period a{font-size:15px}.refnote{grid-row:1;grid-column:2/5;text-align:right}.money:before{max-width:63px}.frac:before{max-width:63px}.refnote a{font-size:13px}.band>div+div{padding-left:12px}}
+@media(prefers-color-scheme:dark){:root{--navy:#e0edf9;--blue:#92cef9;--sea:#69ded0;--text:#e0e9ef;--muted:#b0c3d3;--bg:#101923;--panel:#172737;--line:#344f62;--faint:#2c4456;--selected:#17374d;--hint:#352916;--deep:#ffcb87;--border:#eda846;--accent:#7acbff;color-scheme:dark}.up{background:#50bddc}.down{background:#b7adee}.cta{color:#101923}.brand svg{filter:brightness(1.8)}}
+@media print{header,nav,.calc,.chart-key,.section-top a,.no-print,details,footer .bar{display:none}.wrap{width:100%}.intro{padding:0}.lead{font-size:11pt}h1{font-size:23pt}h2{font-size:16pt}h3{font-size:13pt}.section{margin-top:18px}body,td,th,.evidence,.period a,td.period,.description,.caveat,figcaption{font-size:9.5pt}table{display:table}tbody{display:table-row-group}thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}tr{display:table-row}th,td{display:table-cell;padding:6px 5px;border-bottom:1px solid #bbb;text-align:left!important}td.frac,td.money{min-width:auto}.period a,.evidence{color:#000;text-decoration:none;font-weight:normal}tbody th:before,.money:before,.frac:before{display:none}.track{display:none}article,.formrow,tr{break-inside:avoid}.notes,.formrow{grid-template-columns:1fr 1fr;display:grid}#method{break-before:page}pre{white-space:pre-wrap}body{background:white;color:#111}footer{font-size:9pt;padding:10px;margin-top:14px}}
+.paper{display:none}
+@media(max-width:680px){.chart-key{display:none}.tablewrap{margin-top:14px}}
+@media print{.paper{display:inline}.imprints{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6pt;margin-top:11pt;font-size:9pt;color:var(--muted)}.eyebrow{font-size:10pt}#regimes tbody tr.picked>*{background:transparent}#regimes .period a,#regimes .refnote a{color:var(--navy);text-decoration:none}#regimes .refnote .warnlink{color:var(--deep)}.tablewrap{margin-top:7pt}#usage pre,#usage .sm,#usage .no-print{display:none}#method{margin-top:0}footer{font-size:9pt}footer p{margin-top:4pt!important}footer p:after{content:"   /   2 of 2"}#sources .description{margin-top:6pt}#usage .description{font-size:9pt}#usage h2{font-size:14pt}.notes{gap:14pt}.notes>article{padding-top:9pt}#usage{margin-top:12pt}td.frac,td.money{text-align:right}.tablewrap table{line-height:1.34}.math{padding:12pt}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../" aria-label="PakMarkets catalogue"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#07648d" d="M0 0h18L0 18zm40 40H22l18-18z"/><path fill="#1a4480" d="M0 22 22 0h18L0 40z"/><path fill="#00a6d2" d="M4 40 40 4v14L18 40z"/></svg>PakMarkets</a>
+<div class="links"><a href="../#table/diagnostic.psx_price_limit_observation_v1">View the data table</a><a href="psx-price-limit-schedule-v1.csv" class="cta" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download CSV</a></div></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyebrow"><span class="paper">PakMarkets · </span>V1 &nbsp;·&nbsp; Historical guide &nbsp;·&nbsp; Equities</div>
+<h1>PSX price limits, 2002–2026</h1>
+<p class="lead">Look up the 17 regimes PakMarkets used to estimate upper and lower prices for individual shares. Use the date and reference price from the <a href="../#table/diagnostic.psx_price_limit_observation_v1">V1 price-limit table</a> to reproduce a row.</p>
+<nav aria-label="Guide"><a href="#schedule">All 17 regimes</a><a href="#method">Calculation</a><a href="#sources">Historical evidence</a><a href="#usage">Using the CSV</a><a href="psx-price-limit-guide-v1.pdf" download>Two-page PDF ↓</a></nav>
+<div class="caveat"><b>Historical estimates.</b> V1 uses different downside rates from documented rules in <a href="#early">regime 2</a> and <a href="#crisis">regime 4</a>. The first period is uncertain, and <a href="#floor">regime 6</a> simplifies the 2008 floor. Consult exchange notices for the rules applicable to a trade.</div>
+</section>
+<section class="calc" id="lookup" aria-label="Estimate V1 limits" hidden>
+<div class="prompt">
+<h2>Look up a date</h2>
+<div class="inputs"><label><span>Trading date</span><input type="date" id="date" min="2002-01-02" max="2026-09-30" value="2024-06-10"></label>
+<label><span>Reference price (PKR)</span><input type="text" inputmode="decimal" autocomplete="off" id="ref" maxlength="13" value="139.71" aria-describedby="basis"></label></div>
+<div id="basis" class="sm">Enter the diagnostic table’s <code>reference_price</code> for that day. Leave it blank to see the rates alone.</div>
+<div class="switcher"><span class="muted">Examples</span><button type="button" data-date="2024-06-10" data-price="139.71">FFC in 2024</button><button type="button" data-date="2008-06-24" data-price="100.00">2008 intervention</button><button type="button" data-date="2024-07-22" data-price="6.50">Minimum move</button></div>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div class="topline"><span id="which"></span><span id="period"></span></div>
+<div class="band"><div><small>Lower · PKR</small><b id="lower"></b><span id="down"></span></div><div><small>Upper · PKR</small><b id="upper"></b><span id="up"></span></div></div>
+<div class="formula" id="formula"></div>
+<div id="notice"></div>
+<div class="topline" id="status"><span id="day" class="sm"></span><a id="follow" href="#schedule">See row ↓</a></div>
+</div>
+</section>
+<noscript><p>The full schedule and examples are below. Enable JavaScript to use the date lookup.</p></noscript>
+<section id="schedule" class="section">
+<div class="section-top"><h2>Reconstructed schedule</h2><a href="psx-price-limit-schedule-v1.csv" download>Download all 17 rows (CSV) ↓</a></div>
+<p class="description">Both dates are inclusive. A tick is PKR 0.01. Subtract the downward move from the reference. Each minimum applies to the move in PKR, before rounding. <span class="no-print">Select a start date to try its rates.</span></p>
+<figure>
+<div class="chart-key"><span class="key"><i class="up"></i>Upward rate</span><span class="key"><i class="down"></i>Downward rate</span><span>Full bar = 10%</span><span>One tick = PKR 0.01</span></div>
+<div class="tablewrap"><table id="regimes">
+<caption>Seventeen PakMarkets V1 price-limit regimes, from 2 January 2002 through 30 September 2026. Minimum amounts and price steps are in Pakistani rupees.</caption>
+<thead><tr><th scope="col">No.</th><th scope="col" class="period">From – through</th><th scope="col">Up</th><th scope="col">Down</th><th scope="col" class="money">Min rise<br>PKR</th><th scope="col" class="money">Min fall<br>PKR</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr id="r1" data-rates="2002-01-02 2002-07-01 75 75 100 100"><th scope="row">1</th><td class="period"><a href="#lookup" aria-label="Try regime 1 from 2 Jan 2002">2 Jan 2002</a> – 30 Jun 2002</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#early">Uncertain</a></td></tr>
+<tr id="r2" data-rates="2002-07-01 2005-04-26 75 75 150 100"><th scope="row">2</th><td class="period"><a href="#lookup" aria-label="Try regime 2 from 1 Jul 2002">1 Jul 2002</a> – 25 Apr 2005</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="money" data-label="Min rise">1.50</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#early">Source differs</a></td></tr>
+<tr id="r3" data-rates="2005-04-26 2008-06-24 50 50 100 100"><th scope="row">3</th><td class="period"><a href="#lookup" aria-label="Try regime 3 from 26 Apr 2005">26 Apr 2005</a> – 23 Jun 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#other">Reconstructed</a></td></tr>
+<tr id="r4" data-rates="2008-06-24 2008-07-14 100 50 100 100"><th scope="row">4</th><td class="period"><a href="#lookup" aria-label="Try regime 4 from 24 Jun 2008">24 Jun 2008</a> – 13 Jul 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:100%"></i></span><strong>10%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#crisis">Source differs</a></td></tr>
+<tr id="r5" data-rates="2008-07-14 2008-08-28 50 50 100 100"><th scope="row">5</th><td class="period"><a href="#lookup" aria-label="Try regime 5 from 14 Jul 2008">14 Jul 2008</a> – 27 Aug 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#crisis">Reconstructed</a></td></tr>
+<tr id="r6" data-rates="2008-08-28 2008-12-15 50 0 100 0"><th scope="row">6</th><td class="period"><a href="#lookup" aria-label="Try regime 6 from 28 Aug 2008">28 Aug 2008</a> – 14 Dec 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:0%"></i></span><strong>0%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">0.00</td><td class="refnote"><a class="evidence warnlink" href="#floor">Floor proxy</a></td></tr>
+<tr id="r7" data-rates="2008-12-15 2020-01-20 50 50 100 100"><th scope="row">7</th><td class="period"><a href="#lookup" aria-label="Try regime 7 from 15 Dec 2008">15 Dec 2008</a> – 19 Jan 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#floor">Reconstructed</a></td></tr>
+<tr id="r8" data-rates="2020-01-20 2020-02-03 55 55 100 100"><th scope="row">8</th><td class="period"><a href="#lookup" aria-label="Try regime 8 from 20 Jan 2020">20 Jan 2020</a> – 2 Feb 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:55%"></i></span><strong>5.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:55%"></i></span><strong>5.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r9" data-rates="2020-02-03 2020-02-17 60 60 100 100"><th scope="row">9</th><td class="period"><a href="#lookup" aria-label="Try regime 9 from 3 Feb 2020">3 Feb 2020</a> – 16 Feb 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:60%"></i></span><strong>6%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:60%"></i></span><strong>6%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r10" data-rates="2020-02-17 2020-03-02 65 65 100 100"><th scope="row">10</th><td class="period"><a href="#lookup" aria-label="Try regime 10 from 17 Feb 2020">17 Feb 2020</a> – 1 Mar 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:65%"></i></span><strong>6.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:65%"></i></span><strong>6.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r11" data-rates="2020-03-02 2020-03-16 70 70 100 100"><th scope="row">11</th><td class="period"><a href="#lookup" aria-label="Try regime 11 from 2 Mar 2020">2 Mar 2020</a> – 15 Mar 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:70%"></i></span><strong>7%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:70%"></i></span><strong>7%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r12" data-rates="2020-03-16 2024-05-27 75 75 100 100"><th scope="row">12</th><td class="period"><a href="#lookup" aria-label="Try regime 12 from 16 Mar 2020">16 Mar 2020</a> – 26 May 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r13" data-rates="2024-05-27 2024-06-10 80 80 100 100"><th scope="row">13</th><td class="period"><a href="#lookup" aria-label="Try regime 13 from 27 May 2024">27 May 2024</a> – 9 Jun 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:80%"></i></span><strong>8%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:80%"></i></span><strong>8%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r14" data-rates="2024-06-10 2024-06-24 85 85 100 100"><th scope="row">14</th><td class="period"><a href="#lookup" aria-label="Try regime 14 from 10 Jun 2024">10 Jun 2024</a> – 23 Jun 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:85%"></i></span><strong>8.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:85%"></i></span><strong>8.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r15" data-rates="2024-06-24 2024-07-08 90 90 100 100"><th scope="row">15</th><td class="period"><a href="#lookup" aria-label="Try regime 15 from 24 Jun 2024">24 Jun 2024</a> – 7 Jul 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:90%"></i></span><strong>9%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:90%"></i></span><strong>9%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r16" data-rates="2024-07-08 2024-07-22 95 95 100 100"><th scope="row">16</th><td class="period"><a href="#lookup" aria-label="Try regime 16 from 8 Jul 2024">8 Jul 2024</a> – 21 Jul 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:95%"></i></span><strong>9.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:95%"></i></span><strong>9.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+<tr id="r17" data-rates="2024-07-22 2026-10-01 100 100 100 100"><th scope="row">17</th><td class="period"><a href="#lookup" aria-label="Try regime 17 from 22 Jul 2024">22 Jul 2024</a> – 30 Sep 2026</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:100%"></i></span><strong>10%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:100%"></i></span><strong>10%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
+</tbody></table></div>
+<figcaption>6,120 dates with quotations. V1 has 3,259,151 quote rows inside the schedule. Of those, 3,210,212 have both limits and 48,939 lack a usable reference. The 370,077 earlier rows have no assigned regime.</figcaption>
+<p class="paper imprints"><a href="https://zulfkicar.github.io/pakmarkets/price-limits/">PakMarkets · Interactive guide and CSV</a><span>V1 · 29 Dec 2026 &nbsp; / &nbsp; 1 of 2</span></p>
+</figure>
+</section>
+<section class="section" id="method">
+<h2>Reproduce a limit</h2>
+<div class="formrow">
+<div><h3>Round the move down to a whole paisa</h3>
+<ol><li>Use <code>reference_price</code> from the diagnostic table. When the reference is missing, keep both estimates empty.</li>
+<li>For each direction, take the larger of the reference times its rate and the minimum rupee move.</li>
+<li>Round each move down to the nearest PKR 0.01. Add the upward move to the reference and subtract the downward move from it.</li></ol></div>
+<div class="math"><h3>FFC on 10 June 2024</h3>
+<p>The reported reference was PKR 139.71. Regime 14 applied 8.5% in each direction.</p>
+<p>139.71 × 0.085 = 11.87535. That exceeds the PKR 1 minimum. Rounding the move down gives <b>PKR 11.87</b>.</p>
+<p>139.71 − 11.87 = <b>127.84</b> lower<br>139.71 + 11.87 = <b>151.58</b> upper</p></div></div>
+<div class="caveat"><b>Low prices need care.</b> For a PKR 6.50 reference in regime 17, the PKR 1 minimum overrides a 65-paisa move. For references below the minimum, V1 can give a negative lower bound. The published table contains 153,427 such results. They are arithmetic outputs and cannot serve as executable prices.</div>
+<details><summary>How V1 chooses a reference price</summary>
+<p>The two price tables can have different reference prices. Use <code>reference_basis</code>, <code>reference_date</code> and <code>reference_gap_days</code> in <code>diagnostic.psx_price_limit_observation_v1</code>.</p>
+<ul><li>Before 6 May 2005 the calculation relies on an earlier usable close. This can miss a dividend, bonus or rights adjustment.</li>
+<li>From 6 May 2005 through 1 November 2013 some references are inferred from the open or an unchanged close on a day without trading. When permitted, V1 uses an earlier close if no better reference exists. That fallback also applies during 4–8 November 2013.</li>
+<li>From 11 November 2013 the calculation uses positive reported references. It leaves both estimates blank on the 217 rows with zero references.</li>
+<li>Across the full schedule there are 1,776,611 reported references, 605,641 inferred from the open, 446,198 inferred from an unchanged close and 381,762 previous-close references. Some gaps exceed four calendar days. The actual V1 row takes precedence over a general assumption about dates.</li></ul>
+</details></section>
+<section id="sources" class="section">
+<h2>Where V1 and the historical record differ</h2>
+<p class="description">The reconstruction follows changes in the distribution of observed share-price moves. The checks below distinguish those estimates from published notices. A close outside a calculated band alone cannot establish a breach.</p>
+<div class="notes">
+<article id="early" class="concern"><h3>1–2 · Early downside rates</h3>
+<p>The January 2002 start is only identifiable to the month. The rupee minimum for the first half of 2002 is uncertain.</p>
+<p>Regime 2 uses 7.5% in both directions. The <a href="https://www.sbp.org.pk/publications/fsa-2001-2002/Chapter%206.pdf#page=13">State Bank’s review, chapter 6</a> describes 7.5% up with a PKR 1.50 minimum and 5% down with a PKR 1 minimum. The <a href="https://www.secp.gov.pk/document/stock-market-task-force-report-2005-2/">SECP task force report on March 2005, p. 18</a> also gives 5% down. These sources do not date every transition.</p></article>
+<article id="crisis" class="concern"><h3>4 · 24 June to 13 July 2008</h3>
+<p>V1 uses 10% up and <b>5% down</b> on 7,436 quote rows. Of these, 7,289 have limits. The <a href="https://www.secp.gov.pk/wp-content/uploads/2016/05/mrktst_measures.pdf">SECP announcement of 23 June 2008</a> specified 10% up and <b>1% down</b>.</p>
+<p>At PKR 100, V1 therefore gives a lower bound of PKR 95. The announced percentage gives PKR 99. V1 returns to symmetric 5% rates on 14 July.</p></article>
+<article id="floor" class="concern"><h3>6 · The floor in 2008</h3>
+<p>From 28 August through 14 December, V1 places the lower bound at each day’s reference. The historical floor instead used the closing price of each security on <b>27 August 2008</b>. A later reference could differ from that fixed level.</p>
+<p>The <a href="https://www.secp.gov.pk/document/stock-market-crisis-2008/">SECP committee’s study of the 2008 crisis</a> describes the intervention, its removal and the July reversal.</p></article>
+<article id="steps"><h3>8–17 · The 2020 and 2024 increases</h3>
+<p>The dates, percentages and PKR 1 minimum in the five 2020 steps agree with <a href="https://www.psx.com.pk/psx/files/?file=142213-1.pdf">PSX/N-153, 3 February 2020</a>. The five steps from May to July 2024 agree with <a href="https://www.psx.com.pk/psx/files/?file=231960-1.pdf">PSX/N-477, 20 May 2024</a>.</p>
+<p>These are individual security estimates. Index-wide halts, first-day rules and special markets require separate evidence. Coverage here ends on 30 September 2026.</p></article>
+</div>
+<details><summary>How strongly do the prices support the earlier downside rates?</summary>
+<p>For regime 2, take the 73,980 rows with positive volume, a positive close and a reference of at least PKR 20. Of these, 1,543 closes were within one paisa of a 5% decline. One was within a paisa of a 7.5% decline.</p>
+<p>For regime 4, take the corresponding 660 rows with a reference of at least PKR 100. There were 347 closes within a paisa of a 1% decline and none within a paisa of a 5% decline. The two reference thresholds keep the PKR 1 minimum from dominating either comparison.</p>
+<p>These counts compare the raw close with the reference times one minus the rate, before rounding. Earlier references can be inferred. A cluster of observed moves cannot determine which rule applied to every security.</p>
+</details>
+<details id="other"><summary>What do the other periods and evidence labels mean?</summary>
+<p>Regimes 3, 5 and 7 use symmetric 5% rates. The change on 26 April 2005 comes from observed prices. The dates in July and December 2008 also align with the committee’s chronology. The guide marks these periods as reconstructions. A notice match applies only to the specified schedule parameters. It does not verify every quote, exception or reference.</p>
+</details>
+</section>
+<section class="section" id="usage">
+<div class="section-top"><h2>Use the schedule with the data</h2><a href="../#table/diagnostic.psx_price_limit_observation_v1">Browse the 15 table fields ↗</a></div>
+<p class="description">The <a href="psx-price-limit-schedule-v1.csv" download>companion CSV</a> stores fractions, so 0.075 means 7.5%. The start date is inclusive and the end date is exclusive. The last end date, 1 October 2026, only caps V1 coverage. It does not mark a confirmed rule change.</p>
+<p class="no-print">Save the CSV beside a folder called <code>dataset</code> containing the V1 download. This DuckDB query keeps earlier observations with a blank regime.</p>
+<pre><code>SELECT p.trading_date, p.symbol, s.regime_id, s.evidence_status,
+       p.reference_price, p.reference_basis, p.lower_limit, p.upper_limit
+FROM read_parquet('dataset/tables/diagnostic.psx_price_limit_observation_v1.parquet') p
+LEFT JOIN read_csv_auto('psx-price-limit-schedule-v1.csv') s
+  ON p.trading_date &gt;= s.from_inclusive
+ AND p.trading_date &lt;  s.to_exclusive;</code></pre>
+<p class="sm">Validation covered all 3,629,228 rows and all five schedule parameters. For all 3,210,212 complete pairs, recalculation in integer paisa reproduced both V1 limits. This checks the published arithmetic and leaves the historical differences above open.</p>
+<details><summary>Version and file hashes</summary><p>This companion documents the PakMarkets V1 revision of 29 December 2026. It is published separately from the 75 tables. Use SHA-256 to identify the files.</p>
+<p>Schedule CSV<br><code>8334ef942c91950492224d78d55dd9d4626323811b5c8f7d84802175b5f2c173</code></p>
+<p>Price-limit Parquet<br><code>9e45470422a5357c651dfc55c747d73b8b97975b875d0ab7cdb43b4e7abc1ef0</code></p></details>
+</section>
+</main>
+<footer><div class="wrap"><div class="bar"><a href="../">PakMarkets catalogue</a><a href="https://github.com/zulfkicar/pakmarkets/releases/tag/V1">Get V1 on GitHub ↗</a><a href="#schedule">Back to schedule ↑</a></div>
+<p style="margin-top:14px">Muhammad Zulfiqar Ali · PakMarkets V1 · Historical PSX price-limit schedule · 30 December 2026. Quotations from KHistocks / Business Recorder with Pakistan Stock Exchange material. See <a href="https://github.com/zulfkicar/pakmarkets/blob/main/RIGHTS.md">source credits</a> and <a href="https://github.com/zulfkicar/pakmarkets/blob/main/LICENSE-DATA.md">licence terms</a>.</p></div></footer>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const records=[...document.querySelectorAll('#regimes tbody tr')].map(row=>{
+  const [from,end,up,down,rise,fall]=row.dataset.rates.split(' ');
+  return {from,end,up:+up,down:+down,rise:+rise,fall:+fall,row};
+});
+const sessions=atob('5/P5fDqfh+fz+Xg+n89n8/lcPp/P5/P5fD6fz+bz+Xw+n8/l8/l8Pp9P4fPZfD6fz2cT+Hw+h8/n8/l8Lp/L5/P5fD6fz+fz+Vw+n8/n8/l8Pp/P5/MZfD6fy+fz+Xwgn8+H8/l0Pp/P5+P5fD6fz+fz+Xw+n8/n8/l8PJ/P5/P5fCqYz+fz+Xw+n8Pn8/l8Pp/P5vP5PD6fz+fz+Xw+n8/n8/l8Lp/P5/P5fD6fR2Hz+Xw+n8/nE/h8PpPP5/P5XD6fzOfj+Xw+n8/n8/l8Pp/Px/P5fD6fz+fzAHwun8/n8/l4OJ/Ph+P5fD6fz+Pz+Xw+nc/n8/l8Pp/P5/P5fDqfz+fz+XwWnM/n8fl8Pp9D4/P5fD6dj+fz+Tw+n8/nc/l8Pp/P5/P5fD6fj+fy+Xw+H8bg8/l8Pp/P5wP5XD6Tz+dz+Xw+n87H8/l8Po/P5/P5fD6fz+fz+Xwen8/n88F8Pp/P5+P5PDyfz8Px+Xw+j8/n8/l8Op/P5/P5fD6fz+fz+Xw+n8/n8/l8Hp7P5/P5fD6dwefzOXw+n8/n8/lsPp/PZ/P5fD6fz+fz+Xw+n8/n8/l8Pp/H4PP5fD6fj+eD+Xw+nM/n8/l8Pp/P5/P5fB6fz+fz6Xw+n8/n8/l8Pp/P59PAfD6fx+fz+Tw8j8/n8/l8Op/P5/HpfD6fz+fz+Xw+n83n8/l8Pp/P5/P5PA6bz+fz+Xw+n8Dn8zl8Pp/PZ/P5dD6fzefz+Xw+n8/n87l8Pp/P5/P5fD6fR+Bz+Xw+n8/ng/l8PpzP5/P5fC6fz+fzuXw+n8/n4/l8Pp/H5/P5fD6fz+fz4Hw+j8/n8/kcPp/P4/P5fD6fz+fw+Xw+n8fn8/l8PpvP5/P5fD6fz+fz+TwCn8/n8/l8Ph/M5/PJfD6fz+fz+Xg+n8/n8/l8Pp/P53P5fD6fj+fz+Xw+nwfm8/l8Ph/P5+H5fD6fz+fz+Xw+j8/n4/l8Pp+P5/P5fD6Pz+fz+XQ+n8/n8fB8Pp/P5vPpRD6fz+Hz+Xw+n89n8/l8Pp3P5/P5dD6fz+fz+Xw+n8/m8/k8Ap/P5/P5fD4fyOfz4Xw+n8/n8/l8Pp/P57P5fD6fz+bz+Xw+H8/n8/k8Pp8H5vP5fD6fz+fxeXw+n8/n8/l8Po/P5/P5fD6Pz+fz+Tw+n8/n8+l8Pp/P5wH4fD6fz+fz+UQ+n8/k8/l8Pp/Pp/P5fD6fz+fz+Xw+n8/n8/l8Pp/N5/P5PCCfz+fz+Xw+D87n8+F8Pp/P5/P5fD6fz+bz+Xw+n8/n8/l8Pp/P5/O5fD6PB8fz+Xw+n89n8Pl8Hp+P5/P5fD6Pz+fz+Vw+n8/n8/F8Pp/Px/L5fD6fz+cx+Hw2n8+n8/lgPp9P5vP5bD6fz6fz+Xw+n8/n8/l8Pp/N5/P5fDafz+fz+Twwn8/n8vl8Ng/P5/P5fD6fz+Xz+Xw+n8/n8/l8Pp/P5/O5fD6fz+fy+Xw+n4fn8/l8Hp/PJ/L5fA6fz+fz+Tw+m8/n8zk=');
+const warnings={
+  1:'The January onset is known only to the month. The early PKR minimum is uncertain. See historical evidence.',
+  2:'V1 uses 7.5% down. The State Bank and SECP give evidence for 5% down during this period.',
+  4:'V1 uses 5% down. The June 2008 SECP announcement specified 1% down.',
+  6:'V1 approximates the floor with zero downside. The historical floor used each security’s 27 August 2008 close.'
+};
+const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function money(paisa){return (paisa<0?'−':'')+Math.floor(Math.abs(paisa)/100).toLocaleString('en-US')+'.'+String(Math.abs(paisa)%100).padStart(2,'0')}
+function show(){
+ const d=get('date').value,raw=get('ref').value.trim();
+ const index=records.findIndex(r=>r.from<=d&&d<r.end),r=records[index];
+ records.forEach(x=>{x.row.classList.toggle('picked',x===r);if(x===r)x.row.setAttribute('aria-current','true');else x.row.removeAttribute('aria-current')});
+ for(const id of ['period','day','formula','up','down','notice'])get(id).textContent='';
+ get('upper').textContent=get('lower').textContent='—';
+ get('follow').hidden=!r;
+ if(!r){
+   get('which').textContent=d?'Outside V1 coverage':'Choose a date';
+   get('formula').textContent='The reconstructed schedule runs from 2 January 2002 through 30 September 2026.';
+   return;
+ }
+ get('which').textContent='Regime '+(index+1);
+ get('period').textContent=r.row.querySelector('.period').innerText.trim();
+ get('follow').href='#r'+(index+1);
+ const offset=(Date.parse(d)-Date.parse('2002-01-02'))/86400000;
+ const hasDate=Boolean(sessions.charCodeAt(offset>>3)&(1<<(offset%8)));
+ const notes=warnings[index+1]?[warnings[index+1]]:[];
+ const label=dateFormat.format(new Date(d+'T00:00:00Z'));
+ get('day').textContent=label+(hasDate?' · Quotation date':' · No quotations in V1');
+ if(!hasDate)notes.push('This is a calendar interval only. V1 has no quotes for this date.');
+ get('down').textContent=(r.down/10)+'% · min '+money(r.fall);
+ get('up').textContent=(r.up/10)+'% · min '+money(r.rise);
+ const parts=/^(\d{1,9})(?:\.(\d{1,2}))?$/.exec(raw);
+ const price=parts?(Number(parts[1])*100+Number((parts[2]||'').padEnd(2,'0'))):0;
+ get('ref').setAttribute('aria-invalid',String(Boolean(raw)&&!price));
+ if(!price){
+   get('formula').textContent=!raw?'Enter a reference to calculate both bounds. Keep estimates blank for a missing reference.':'Use a positive PKR amount with at most two decimal places, for example 139.71.';
+ }else{
+   // Integer paisa times a rate in thousandths. Round the move down before adding or subtracting.
+   const above=Math.max(Math.floor(price*r.up/1000),r.rise);
+   const below=Math.max(Math.floor(price*r.down/1000),r.fall);
+   get('lower').textContent=money(price-below);
+   get('upper').textContent=money(price+above);
+   const label=d==='2024-06-10'&&price===13971?'FFC reference':'Example reference';
+   get('formula').textContent=label+' PKR '+money(price)+'. Subtract '+money(below)+' or add '+money(above)+'.';
+   if(price-below<=0)notes.push('The lower result is zero or negative. It cannot be used as a trade price.');
+ }
+ get('notice').textContent=notes.join(' ');
+}
+function select(d,p){
+ get('date').value=d;
+ if(p!==undefined)get('ref').value=p;
+ show();get('lookup').scrollIntoView({block:'start'});get('date').focus({preventScroll:true})
+}
+get('date').addEventListener('input',show);
+get('ref').addEventListener('input',show);
+for(const b of document.querySelectorAll('[data-date]'))b.addEventListener('click',()=>select(b.dataset.date,b.dataset.price));
+for(const r of records){
+ const first=r.row.querySelector('.period a');
+ first.addEventListener('click',e=>{e.preventDefault();select(r.from)});
+}
+get('lookup').hidden=false;
+show();
+</script>
+</body></html>

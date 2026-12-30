@@ -1,0 +1,18 @@
+regime_id,from_inclusive,to_exclusive,up_limit_ratio,down_limit_ratio,min_rise_pkr,min_fall_pkr,tick_size_pkr,observed_sessions,quote_rows,rows_with_limits,evidence_status,note
+1,2002-01-02,2002-07-01,0.075,0.075,1.00,1.00,0.01,122,53655,42099,partial,Start known only to the month. The rupee minimum is uncertain. Period accounts describe different downside rates.
+2,2002-07-01,2005-04-26,0.075,0.075,1.50,1.00,0.01,698,320887,299670,source_difference,V1 uses 7.5% down. SBP and the SECP task force report on March 2005 describe 5% down. Use this row to reproduce V1 only.
+3,2005-04-26,2008-06-24,0.050,0.050,1.00,1.00,0.01,779,396319,384896,reconstruction,Symmetric 5% step. The exact start is reconstructed from observed prices.
+4,2008-06-24,2008-07-14,0.100,0.050,1.00,1.00,0.01,14,7436,7289,source_difference,V1 uses 5% down. SECP announced 1% down and 10% up. Use this row to reproduce V1 only.
+5,2008-07-14,2008-08-28,0.050,0.050,1.00,1.00,0.01,31,15975,14697,reconstruction,Symmetric 5% step resumes on 14 July.
+6,2008-08-28,2008-12-15,0.050,0.000,1.00,0.00,0.01,67,34474,32437,approximation,V1 sets the daily downside to zero. The historical floor was based on the 27 August 2008 close for each security.
+7,2008-12-15,2020-01-20,0.050,0.050,1.00,1.00,0.01,2750,1514433,1513203,reconstruction,Symmetric 5% step resumes after the floor. Reference sources change within this period.
+8,2020-01-20,2020-02-03,0.055,0.055,1.00,1.00,0.01,10,5456,5456,notice_match,Rates and minimum moves match PSX/N-153 of 3 February 2020.
+9,2020-02-03,2020-02-17,0.060,0.060,1.00,1.00,0.01,9,4901,4901,notice_match,Rates and minimum moves match PSX/N-153 of 3 February 2020.
+10,2020-02-17,2020-03-02,0.065,0.065,1.00,1.00,0.01,10,5430,5430,notice_match,Rates and minimum moves match PSX/N-153 of 3 February 2020.
+11,2020-03-02,2020-03-16,0.070,0.070,1.00,1.00,0.01,10,5420,5420,notice_match,Rates and minimum moves match PSX/N-153 of 3 February 2020.
+12,2020-03-16,2024-05-27,0.075,0.075,1.00,1.00,0.01,1038,569680,569629,notice_match,Rates and minimum moves match PSX/N-153 of 3 February 2020.
+13,2024-05-27,2024-06-10,0.080,0.080,1.00,1.00,0.01,9,4962,4962,notice_match,Rates and minimum moves match PSX/N-477 of 20 May 2024.
+14,2024-06-10,2024-06-24,0.085,0.085,1.00,1.00,0.01,7,3875,3875,notice_match,Rates and minimum moves match PSX/N-477 of 20 May 2024.
+15,2024-06-24,2024-07-08,0.090,0.090,1.00,1.00,0.01,10,5525,5525,notice_match,Rates and minimum moves match PSX/N-477 of 20 May 2024.
+16,2024-07-08,2024-07-22,0.095,0.095,1.00,1.00,0.01,8,4422,4422,notice_match,Rates and minimum moves match PSX/N-477 of 20 May 2024.
+17,2024-07-22,2026-10-01,0.100,0.100,1.00,1.00,0.01,548,306301,306301,notice_match,"PSX/N-477 final step. The exclusive end is the V1 data boundary, with no claim of a subsequent change."
