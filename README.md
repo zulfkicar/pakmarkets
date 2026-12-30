@@ -22,6 +22,8 @@ For a historical price chart, use the appropriate adjusted close in `prices.adju
 
 For returns between trades, start with `gross_return` and inspect `return_status`. The table contains 1,601,519 returns, including 518,080 based on inferred reference prices. Filter on `gross_return_eligible` for the 1,083,439 returns based on reported references. Use `conservative_action_return` to leave out intervals with an unresolved notice. Check the time between trades. It can be weeks or months.
 
+**PSX price limits.** [Look up the 17 reconstructed regimes](https://zulfkicar.github.io/pakmarkets/price-limits/), [get the CSV](https://zulfkicar.github.io/pakmarkets/price-limits/psx-price-limit-schedule-v1.csv) or [save the two-page PDF](https://zulfkicar.github.io/pakmarkets/price-limits/psx-price-limit-guide-v1.pdf). The guide documents the V1 calculation, differences from historical downside rates and the 2008 floor approximation.
+
 ## Known limits of V1
 
 - **A day without a trade can have a price.** When the close carries forward, a zero high or low is filled from that close. The resulting flat range describes a convention. No one necessarily traded at that price. A blank trade-to-trade return should stay blank.
