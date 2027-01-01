@@ -8,6 +8,12 @@
   "psx_sessions": [
     "PSX"
   ],
+  "psx_price_limit_schedule": [
+    "PSX",
+    "SECP",
+    "SBP",
+    "PakMarkets"
+  ],
   "psx_announcements": [
     "PSX"
   ],

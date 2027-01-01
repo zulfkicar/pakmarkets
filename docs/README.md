@@ -71,6 +71,7 @@ The 1,555,165 zero-volume observations can contain a closing mark or reference p
 ## Files
 
 - [Trading calendar](calendar/psx_sessions.parquet) covers 6,984 exchange sessions.
+- [PSX price-limit schedule](calendar/psx_price_limit_schedule.parquet) covers 17 periods. Join the date on or after the start and before the end.
 - **companies** contains issuer links, financial announcements, book closures, meetings, shareholder entitlements, listings and payouts.
 - **supplementary** contains quotations from separate listing periods and dates with unresolved price or identity issues.
 - **markets** covers indices, KIBOR, PMEX, PSX futures, [debt quotations](markets/psx_debt.parquet), [index futures prices](markets/psx_index_futures.parquet), Treasury bill and bond auctions, and economic series.

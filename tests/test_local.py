@@ -36,8 +36,8 @@ def test_catalogue():
     manifest=json.loads((directory/'downloads.json').read_text())
     data=(directory/'docs/ask/data.js').read_text(encoding='utf8')
     db=json.loads(data.removeprefix('globalThis.PakData=').strip().removesuffix(';'))
-    assert len(db['tables'])==23
-    assert db['total']==7_135_644
+    assert len(db['tables'])==24
+    assert db['total']==7_135_661
     assert {a['id']:a['content_sha256'] for a in manifest}=={k:t['sha256']for k,t in db['tables'].items()}
     for t in db['tables'].values():
         assert len(t['fields'])==t['columns']

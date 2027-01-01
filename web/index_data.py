@@ -72,6 +72,12 @@ def make(root, out):
     first = get("""SELECT exchange_symbol,symbol,min(trading_date),max(trading_date) FROM psx
                 WHERE exchange_symbol IS NOT NULL GROUP BY 1,2 ORDER BY 1,2""")
     counts = {m["table"]: m["rows"] for m in records.values()}
+    # Keep the exact fixed-point values and end-exclusive dates in the local index.
+    schedule = [dict(zip((c["column"] for c in records["psx_price_limit_schedule"]["fields"]),
+                         map(str, row), strict=True))
+                for row in get("SELECT * FROM psx_price_limit_schedule ORDER BY regime_id")]
+    if schedule != read_csv(root / "reference/psx-price-limit-schedule-v1.csv"):
+        raise ValueError("The price-limit table and CSV disagree")
     data = dict(tables=records, guides=list(paragraphs(root / "guide.md")),
                 rights=list(paragraphs(root / "reference/RIGHTS.md")),
                 calendar=distinct("psx_sessions","trading_date"),
@@ -84,7 +90,7 @@ def make(root, out):
                 pmex=distinct("pmex","contract_code"), futures=distinct("psx_futures","contract_code"),
                 debt=distinct("psx_debt","symbol"), contracts=distinct("psx_index_futures","contract_code"),
                 other=distinct("psx_other_quotes","symbol"),
-                schedule=read_csv(root / "reference/psx-price-limit-schedule-v1.csv"))
+                schedule=schedule)
     db.close()
     result = "globalThis.PakData=" + json.dumps(data, ensure_ascii=False, separators=(",", ":"),default=str,
                                              allow_nan=False).replace("<", "\\u003c") + ";\n"

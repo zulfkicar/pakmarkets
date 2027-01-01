@@ -18,6 +18,15 @@
     "content_sha256": "723d03959acb30ab2e0ec1c8faa4002b6f8046ff19cc9fb208c80de13a354105"
   },
   {
+    "id": "psx_price_limit_schedule",
+    "name": "psx_price_limit_schedule.parquet",
+    "path": "calendar/psx_price_limit_schedule.parquet",
+    "sha256": "140b158064273e0e2595900c51fcd1db696be9e3699ab198a4e1a763397df8df",
+    "bytes": 7818,
+    "unpack": "copy",
+    "content_sha256": "140b158064273e0e2595900c51fcd1db696be9e3699ab198a4e1a763397df8df"
+  },
+  {
     "id": "psx_announcements",
     "name": "psx_announcements.parquet",
     "path": "companies/psx_announcements.parquet",

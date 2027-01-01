@@ -122,9 +122,23 @@ Some issuers have several securities. Match notices to issuers before mapping th
 
 ## Price limits
 
-The [historical schedule](docs/reference/psx-price-limit-schedule-v1.csv) covers 17 periods from January 2002 through September 2026. The start is inclusive and the end is exclusive. Rates are fractions. A rate of 0.10 means 10%.
+The [historical schedule](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_price_limit_schedule.parquet) ([CSV](docs/reference/psx-price-limit-schedule-v1.csv)) covers 17 periods from January 2002 through September 2026. The start is inclusive and the end is exclusive. Rates are fractions. A rate of 0.10 means 10%.
 
 The calculation first rounds the reference to the nearest paisa. For each direction it rounds the percentage move down to a whole paisa and applies the minimum rupee move. The schedule gives indicative bounds. The rules for rights, the first day of trading and special securities can differ. The [illustrated guide](docs/reference/psx-price-limit-guide-v1.pdf) gives a worked example, source links and the assumptions for periods with uncertain rules. Consult the applicable exchange notice when exact rules matter.
+
+Both downloads place the schedule in `calendar/psx_price_limit_schedule.parquet` beside the trading calendar. The 17 rows have a unique `regime_id`. Use the interval to join to a date. A left join retains all 6,984 sessions, including 860 before the first interval. The 6,124 covered sessions include four dates without any recorded share quotations.
+
+```sql
+SELECT c.trading_date, s.regime_id, s.up_limit_ratio, s.down_limit_ratio,
+       s.min_rise_pkr, s.min_fall_pkr, s.tick_size_pkr
+FROM read_parquet('calendar/psx_sessions.parquet') AS c
+LEFT JOIN read_parquet('calendar/psx_price_limit_schedule.parquet') AS s
+  ON c.trading_date >= s.from_inclusive
+ AND c.trading_date < s.to_exclusive
+ORDER BY c.trading_date;
+```
+
+To build the table from the packaged CSV, install PyArrow and run `python data/build_schedule.py psx_price_limit_schedule.parquet` from the repository root with a new output path. It uses typed dates, fixed-point rates and PKR amounts. The guide includes the two early downside-rate discrepancies and the 2008 market floor approximation.
 
 ## Opening-price estimation
 

@@ -6,6 +6,9 @@
   "psx_sessions": [
     "trading_date"
   ],
+  "psx_price_limit_schedule": [
+    "regime_id"
+  ],
   "psx_announcements": [
     "company_name",
     "announced_at"

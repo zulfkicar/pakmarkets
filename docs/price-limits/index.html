@@ -214,12 +214,12 @@ footer .bar a{font-weight:600}
 </section>
 <section class="section" id="usage">
 <div class="section-top"><h2>Use the schedule with the data</h2><a href="../ask/index.html#field/psx/estimated_upper_limit">Check the field definition ↗</a></div>
-<p class="description">The <a href="psx-price-limit-schedule-v1.csv" download>companion CSV</a> stores fractions, so 0.075 means 7.5%. The start date is inclusive and the end date is exclusive. The last end date, 1 October 2026, only caps V1 coverage. It does not mark a confirmed rule change.</p>
+<p class="description">The <a href="../calendar/psx_price_limit_schedule.parquet" download>schedule table</a> sits alongside the trading calendar. It also comes as a <a href="psx-price-limit-schedule-v1.csv" download>CSV</a>. Both store fractions, so 0.075 means 7.5%. The start date is inclusive and the end date is exclusive. The last end date, 1 October 2026, only caps V1 coverage. It does not mark a confirmed rule change.</p>
 <p class="no-print">Run this DuckDB query in the extracted PakMarkets folder. A left join retains dates before the first regime.</p>
 <pre><code>SELECT p.trading_date, p.symbol, s.regime_id, s.note,
        p.reference_price, p.estimated_lower_limit, p.estimated_upper_limit
 FROM read_parquet('psx.parquet') p
-LEFT JOIN read_csv_auto('reference/psx-price-limit-schedule-v1.csv') s
+LEFT JOIN read_parquet('calendar/psx_price_limit_schedule.parquet') s
   ON p.trading_date &gt;= s.from_inclusive
  AND p.trading_date &lt;  s.to_exclusive;</code></pre>
 <p class="sm">The integer-paisa calculation matches all 1,686,582 published pairs. Historical rule uncertainties remain as described above.</p>

@@ -2,19 +2,21 @@
 
 [Ask PakMarkets](https://zulfkicar.github.io/pakmarkets/ask/) · [Market explorer](https://zulfkicar.github.io/pakmarkets/) · [Data guide](https://zulfkicar.github.io/pakmarkets/guide.html) · [PSX price limits](https://zulfkicar.github.io/pakmarkets/price-limits/)
 
-PakMarkets covers Pakistan’s share market, indices, commodities, interbank rates, government auctions and economic indicators. The full collection has **23 Parquet tables, 358 fields and 7,135,644 rows**. The tables measure different things, from a security on a trading date to a single company announcement.
+PakMarkets covers Pakistan’s share market, indices, commodities, interbank rates, government auctions and economic indicators. The full collection has **24 Parquet tables, 370 fields and 7,135,661 rows**. The tables measure different things, from a security on a trading date to a single company announcement.
 
 ## Choose a download
 
 | Download | Contents | Size |
 |---|---|---:|
-| [Full collection](https://github.com/zulfkicar/pakmarkets/releases/download/V1/PakMarkets-V1.zip) | All 23 tables, field definitions, offline explorer and chat | 613.3 MB |
-| [PSX collection](https://github.com/zulfkicar/pakmarkets/releases/download/V1/PakMarkets-V1-PSX.zip) | Daily quotations, trading calendar and seven company tables | 531.7 MB |
+| [Full collection](https://github.com/zulfkicar/pakmarkets/releases/download/V1/PakMarkets-V1.zip) | All 24 tables, field definitions, offline explorer and chat | 613.3 MB |
+| [PSX collection](https://github.com/zulfkicar/pakmarkets/releases/download/V1/PakMarkets-V1-PSX.zip) | Daily quotations, sessions, price-limit schedule and seven company tables | 531.7 MB |
 | [psx.parquet](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx.parquet) | Daily prices, volume, corporate actions, returns, indicators and estimates | 519.0 MB |
+
+The **Calendar** folder contains [trading sessions](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_sessions.parquet) and [psx_price_limit_schedule.parquet](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_price_limit_schedule.parquet). The schedule has one row for each of 17 periods between 2 January 2002 and 30 September 2026. A date belongs to a period when `from_inclusive <= trading_date` and `trading_date < to_exclusive`. The schedule describes historical estimates. See the notes for exceptions.
 
 The two ZIPs contain the same daily file. Download either one, extract it and open `index.html`. Run `python verify.py` inside the extracted folder to check every packaged file.
 
-The [V1 release](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) also provides individual Parquet files. The [directory](data/README.md) lists keys, dates and links for all 23.
+The [V1 release](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) also provides individual Parquet files. The [directory](data/README.md) lists keys, dates and links for all 24.
 
 ## Ask about the data
 
@@ -71,11 +73,11 @@ From a copy of this repository, use Python 3.11 or later. The downloader checks 
 
 ```sh
 python download.py --list
-python download.py --table psx --table psx_sessions --output prices
+python download.py --table psx --table psx_sessions --table psx_price_limit_schedule --output prices
 python download.py --table kibor --output rates
 ```
 
-Omit `--table` for the full set, or use `--psx` for the nine PSX tables. For the explorer and chat, use one of the ZIPs above.
+Omit `--table` for the full set, or use `--psx` for the ten PSX tables. For the explorer and chat, use one of the ZIPs above.
 
 ## Evidence and downloads
 
@@ -87,7 +89,7 @@ Omit `--table` for the full set, or use `--psx` for the nine PSX tables. For the
 
 Coverage varies by source. The files do not establish when every value first became available. Account for missing issuers, zero-volume days, changes of instrument and the effective dates of actions. Read the [methods](https://github.com/zulfkicar/pakmarkets/blob/V1/METHODS.md) and [source terms](https://github.com/zulfkicar/pakmarkets/blob/V1/RIGHTS.md) before use.
 
-The SHA-256 digest of `SHA256SUMS.txt` is `5c319450088bb12ce0ce3adec18b6af2e5a29310b6470ab789b634d16236ffa0`.
+The SHA-256 digest of `SHA256SUMS.txt` is `8ba80d1e03eee2df43a5787a1aeb5b9f45c30d4c225aa944b5b91425a26ead2e`.
 
 ## Citation
 

@@ -1,6 +1,7 @@
 -- Run from the extracted full collection in DuckDB.
 CREATE OR REPLACE TEMP VIEW "psx" AS SELECT * FROM read_parquet('psx.parquet');
 CREATE OR REPLACE TEMP VIEW "psx_sessions" AS SELECT * FROM read_parquet('calendar/psx_sessions.parquet');
+CREATE OR REPLACE TEMP VIEW "psx_price_limit_schedule" AS SELECT * FROM read_parquet('calendar/psx_price_limit_schedule.parquet');
 CREATE OR REPLACE TEMP VIEW "psx_announcements" AS SELECT * FROM read_parquet('companies/psx_announcements.parquet');
 CREATE OR REPLACE TEMP VIEW "psx_issuer_securities" AS SELECT * FROM read_parquet('companies/psx_issuer_securities.parquet');
 CREATE OR REPLACE TEMP VIEW "psx_book_closures" AS SELECT * FROM read_parquet('companies/psx_book_closures.parquet');
@@ -22,6 +23,15 @@ CREATE OR REPLACE TEMP VIEW "sbp_bill_tenors" AS SELECT * FROM read_parquet('mar
 CREATE OR REPLACE TEMP VIEW "sbp_bonds" AS SELECT * FROM read_parquet('markets/sbp_bonds.parquet');
 CREATE OR REPLACE TEMP VIEW "sbp_macro" AS SELECT * FROM read_parquet('markets/sbp_macro.parquet');
 CREATE OR REPLACE TEMP VIEW "sbp_macro_releases" AS SELECT * FROM read_parquet('markets/sbp_macro_releases.parquet');
+
+-- Match one regime per covered session and keep every session before 2002.
+SELECT c.trading_date, s.regime_id, s.up_limit_ratio, s.down_limit_ratio,
+       s.min_rise_pkr, s.min_fall_pkr, s.tick_size_pkr
+FROM psx_sessions AS c
+LEFT JOIN psx_price_limit_schedule AS s
+  ON c.trading_date >= s.from_inclusive
+ AND c.trading_date < s.to_exclusive
+ORDER BY c.trading_date;
 
 -- Counts distinguish a security-date from an individual transaction.
 SELECT count(*) AS observations, count(DISTINCT symbol) AS symbols,

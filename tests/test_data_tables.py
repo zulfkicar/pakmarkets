@@ -23,12 +23,12 @@ def test_manifest_links_and_schema():
     keys = make_tables.read("keys.json")
     sources = make_tables.read("sources.json")
     manifest = make_tables.read("../downloads.json")
-    assert len(files) == len(manifest) == 23
+    assert len(files) == len(manifest) == 24
     assert download.data_entries(files) == manifest
     assert len({f["name"] for f in files}) == len(files)
     assert [f["id"] for f in files] == list(keys) == list(make_tables.queries()) == list(sources)
-    assert sum(f["rows"] for f in files) == 7_135_644
-    assert sum(len(f["columns"]) for f in files) == 358
+    assert sum(f["rows"] for f in files) == 7_135_661
+    assert sum(len(f["columns"]) for f in files) == 370
     html = (ROOT / "docs/index.html").read_text(encoding="utf8")
     assert 'href="ask/index.html"' in html
     with (ROOT / "data/fields.csv").open(encoding="utf8",newline="") as stream:
@@ -57,7 +57,7 @@ def test_equity_views():
             "gross_return","exchange_symbol","printed_name","sector_code","estimated_upper_limit"}<=set(cols)
     assert t["psx"]["keys"]==["symbol","trading_date"]
     assert t["psx_index_futures"]["rows"]==37 and t["psx_debt"]["rows"]==17_077
-    assert sum(t[k]["rows"] for k in t if t[k]["group"] in ("Daily market","Calendar","Companies"))==3_625_015
+    assert sum(t[k]["rows"] for k in t if t[k]["group"] in ("Daily market","Calendar","Companies"))==3_625_032
     assert sum(t[k]["rows"] for k in t if t[k]["group"]=="Companies")==3_174
 
 

@@ -59,7 +59,7 @@ def assemble(dest, local=None, weights=None):
     if dest.exists():
         raise FileExistsError('Choose a fresh site directory.')
     tasks = json.loads((ROOT/'downloads.json').read_text(encoding='utf8'))
-    if len(tasks) != 23 or len({entry['path'] for entry in tasks}) != 23:
+    if len(tasks) != 24 or len({entry['path'] for entry in tasks}) != 24:
         raise ValueError('Incomplete data manifest')
     shutil.copytree(ROOT/'docs',dest)
     with ThreadPoolExecutor(max_workers=4) as pool:

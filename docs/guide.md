@@ -114,6 +114,18 @@ Some issuers have several securities. Match notices to issuers before mapping th
 
 ## Price limits
 
-The [historical schedule](reference/psx-price-limit-schedule-v1.csv) covers 17 periods from January 2002 through September 2026. The start is inclusive and the end is exclusive. Rates are fractions. A rate of 0.10 means 10%.
+The [PSX price-limit schedule](calendar/psx_price_limit_schedule.parquet) ([CSV](reference/psx-price-limit-schedule-v1.csv)) covers 17 periods from January 2002 through September 2026. The start is inclusive and the end is exclusive. Rates are fractions. A rate of 0.10 means 10%.
 
 The calculation first rounds the reference to the nearest paisa. For each direction it rounds the percentage move down to a whole paisa and applies the minimum rupee move. The schedule gives indicative bounds. The rules for rights, the first day of trading and special securities can differ. The [illustrated guide](reference/psx-price-limit-guide-v1.pdf) gives a worked example, source links and the assumptions for periods with uncertain rules. Consult the applicable exchange notice when exact rules matter.
+
+Use a left join to keep all 6,984 trading sessions. Exactly 6,124 match a period. The 860 earlier sessions have no scheduled regime. The sample below runs in DuckDB from the extracted folder.
+
+~~~sql
+SELECT c.trading_date, s.regime_id, s.up_limit_ratio, s.down_limit_ratio,
+       s.min_rise_pkr, s.min_fall_pkr, s.tick_size_pkr
+FROM read_parquet('calendar/psx_sessions.parquet') AS c
+LEFT JOIN read_parquet('calendar/psx_price_limit_schedule.parquet') AS s
+  ON c.trading_date >= s.from_inclusive
+ AND c.trading_date < s.to_exclusive
+ORDER BY c.trading_date;
+~~~

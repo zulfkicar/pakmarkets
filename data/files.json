@@ -152,6 +152,39 @@
     ]
   },
   {
+    "id": "psx_price_limit_schedule",
+    "name": "psx_price_limit_schedule.parquet",
+    "path": "calendar/psx_price_limit_schedule.parquet",
+    "sha256": "140b158064273e0e2595900c51fcd1db696be9e3699ab198a4e1a763397df8df",
+    "bytes": 7818,
+    "title": "PSX price-limit schedule",
+    "group": "Calendar",
+    "rows": 17,
+    "keys": [
+      "regime_id"
+    ],
+    "columns": {
+      "regime_id": "INTEGER",
+      "from_inclusive": "DATE",
+      "to_exclusive": "DATE",
+      "up_limit_ratio": "DECIMAL(5,3)",
+      "down_limit_ratio": "DECIMAL(5,3)",
+      "min_rise_pkr": "DECIMAL(8,2)",
+      "min_fall_pkr": "DECIMAL(8,2)",
+      "tick_size_pkr": "DECIMAL(8,2)",
+      "sessions": "INTEGER",
+      "quote_rows": "INTEGER",
+      "rows_with_limits": "INTEGER",
+      "note": "VARCHAR"
+    },
+    "sources": [
+      "PSX",
+      "SECP",
+      "SBP",
+      "PakMarkets"
+    ]
+  },
+  {
     "id": "psx_announcements",
     "name": "psx_announcements.parquet",
     "path": "companies/psx_announcements.parquet",

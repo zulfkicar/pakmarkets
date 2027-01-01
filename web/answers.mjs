@@ -9,8 +9,17 @@ const pointers=ref('Source terms','../reference/RIGHTS.html')
 const definitions=ref('Column dictionary','../fields.csv')
 const toMoney=p=>(p/100).toFixed(2)
 function limits(d,dates,text){
-  const refs=[scheduleRef,limitPDF,guide(d.tables.kibor?10:8,'Price limits')]
+  const schedule=d.tables.psx_price_limit_schedule
+  const refs=[tableRef(schedule),fileRef(schedule),scheduleRef,limitPDF,guide(d.tables.kibor?10:8,'Price limits')]
   const next=['What limits apply on 2024-05-27 at PKR 50?','What happened to price limits in 2008?']
+  const specific=norm(text).match(/\b(?:regime|period)(?: id)? (\d{1,2})\b/)
+  if(specific){
+    const row=d.schedule.find(s=>+s.regime_id===+specific[1])
+    if(!row)return {title:'No matching period',text:'The PSX price-limit schedule has periods 1 through 17.',refs,next}
+    if(!dates)dates={from:row.from_inclusive,to:row.from_inclusive}
+    else if(dates.from && dates.from>=row.to_exclusive || dates.to && dates.to<row.from_inclusive)
+      return {title:'Check the period and date',text:'Period '+row.regime_id+' starts on '+row.from_inclusive+' and excludes '+row.to_exclusive+'.',refs,next}
+  }
   if(!dates)return {title:'17 price-limit periods',text:'The schedule covers 2 January 2002 through 30 September 2026. The start is inclusive and the end is exclusive. The lower rate is uncertain in some early periods. These are historical estimates. Check the instrument and any special rules.',refs,next,
     result:{fields:['Period','First day','End excluded','Up','Down'],rows:d.schedule.map(s=>[s.regime_id,s.from_inclusive,s.to_exclusive,num(s.up_limit_ratio*100)+'%',num(s.down_limit_ratio*100)+'%'])}}
   const a=d.schedule.filter(p=>(!dates.to||p.from_inclusive<=dates.to)&&(!dates.from||p.to_exclusive>dates.from))
@@ -117,9 +126,13 @@ export function createAgent(d) {
         refs:[catalog,definitions,intro],next:['List columns in psx','Where can I find company earnings?']}
     }
     if(!syms.length && has(/\b(?:economic (?:series|indicators)|macro (?:series|indicators))\b/) && has(/\b(?:list|which|available|what|cover)\b/) && d.tables.sbp_macro)return {title:'Economic series',text:'The economic observations cover '+d.metrics.length+' series. Check definition, frequency, unit and scale for each period.',result:{fields:['Series ID'],rows:d.metrics.map(id=>[id])},refs:[tableRef(d.tables.sbp_macro),guide(9,'Other markets')],table:'sbp_macro'}
-    if(has(/\b(?:price limits?|circuit breaker|upper limit|lower limit|limits?|limit schedule|regimes?|floor rule)\b/) && !syms.length && !q.includes('_') && !has(/\b(?:columns?|table|how many rows|estimate count)\b/))return limits(d,dates,q)
+    if(!syms.length && has(/\b(?:calendar|trading sessions?)\b/) && has(/\b(?:limit schedule|price limits?|regimes?)\b/) && has(/\b(?:join|link|match|connect|combine|merge)\b/)){
+      return {title:'Match each session to its price-limit period',text:'Use from_inclusive ≤ trading_date < to_exclusive. A left join keeps all 6,984 sessions. Exactly 6,124 match a period and 860 predate the schedule. A matching period alone does not establish a bound for a particular security.',refs:[tableRef(d.tables.psx_sessions),tableRef(d.tables.psx_price_limit_schedule),guide(d.tables.kibor?10:8,'Price limits and join example')]}
+    }
+    if(!syms.length && detected==='psx_price_limit_schedule' && !dates && has(/\b(?:where|download|path|how many (?:periods?|rows|regimes?))\b/))return tableAnswer(d.tables.psx_price_limit_schedule)
+    if(has(/\b(?:price limits?|circuit breaker|upper limit|lower limit|limits?|limit schedule|regimes?|floor rule)\b/) && !syms.length && !q.includes('_') && !has(/\b(?:columns?|table|how many rows|estimate count)\b/))return {...limits(d,dates,q),table:'psx_price_limit_schedule',details:{table:'psx_price_limit_schedule',dates}}
     if(has(/\b(?:how many|which|missing|show|unavailable)\b/) && has(/\b(?:missing sessions|missing dates|sessions? without|dates? without|no (?:quotation|quote)s? (?:for|at)|missing (?:trading )?days?)\b/) && !syms.length)return {title:'Four sessions without any quotations',text:'The calendar has 6,984 sessions. The daily file has quotations on 6,980 dates. The difference consists of '+list(d.gaps)+'.',refs:[tableRef(d.tables.psx_sessions),tableRef(d.tables.psx),guide(1,'Trading dates and prices')]}
-    if(!syms.length && has(/\b(?:trading days?|sessions?|market open|holidays?|market closed)\b/) && !has(/\b(?:return|columns?|how to|definition|why|file|difference)\b/) && (dates||has(/how many|count/))) {
+    if(detected!=='psx_price_limit_schedule' && !syms.length && has(/\b(?:trading days?|sessions?|market open|holidays?|market closed)\b/) && !has(/\b(?:return|columns?|how to|definition|why|file|difference)\b/) && (dates||has(/how many|count/))) {
       const datesIn=d.calendar.filter(dt=>(!dates?.from||dt>=dates.from)&&(!dates?.to||dt<=dates.to))
       const noData=datesIn.filter(dt=>d.gaps.includes(dt))
       const outside=dates?.from>d.calendar.at(-1)||dates?.to<d.calendar[0]
@@ -143,7 +156,7 @@ export function createAgent(d) {
     const docs=index(q,name)
     const exactWords=norm(q).split(' ')
     if(!name)name=docs.find(r=>r.kind==='field'&&exactWords.includes(r.field))?.table
-    if(name && !Object.hasOwn(d.tables,name))return {title:'This topic is in the full collection',text:'The PSX package covers daily records, the trading calendar and company tables. Use the full collection for '+name+'.',refs:[ref('Full collection','https://zulfkicar.github.io/pakmarkets/ask/')]}
+    if(name && !Object.hasOwn(d.tables,name))return {title:'This topic is in the full collection',text:'The PSX package covers daily records, the trading calendar, price-limit schedule and company tables. Use the full collection for '+name+'.',refs:[ref('Full collection','https://zulfkicar.github.io/pakmarkets/ask/')]}
     const t=d.tables[name]
     const details={table:name,dates,syms}
     if(t && t.table==='psx' && has(/\b(?:no opening|no open|missing open|lack an opening|opening price|opening prices|missing price)\b/) && has(/\b(?:why|missing|no opening|how many|lack|empty)\b/) && (!dates || (!dates.from||dates.from.endsWith('-01-01')) && (!dates.to||dates.to.endsWith('-12-31')))) {

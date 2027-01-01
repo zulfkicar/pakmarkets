@@ -15,6 +15,8 @@ Ask PakMarkets answers questions from the local V1 index and the Parquet files i
 | Total HBL volume in 2025 | 594,781,249 units across 250 recorded dates |
 | What was 3-month KIBOR on 15 January 2025? | Bid 11.66, offer 11.91 and midpoint 11.785 |
 | What are the price limits on 10 June 2024 for PKR 139.71? | The 8.5% period and the rounded moves |
+| Which price limits applied on 22 July 2024? | Period 17, with a 10% move in either direction and a PKR 1 minimum |
+| Show 5 rows from psx_price_limit_schedule | Regime dates, both rates, minimum moves, the tick, coverage and evidence |
 | List columns in index_members | Field names, types and coverage |
 | Show 5 rows from sbp_bill_tenors with cutoff_yield | A sample, query and link to the table |
 
@@ -22,7 +24,7 @@ Use the directory to find fields by name or definition. Choose **Show examples**
 
 ## How retrieval and calculation work
 
-1. The search index contains the table and field dictionaries, guide sections, price-limit schedule, issuer names, security codes, annual activity and coverage. [index_data.py](index_data.py) reads the published files and validates their hashes.
+1. The search index contains the table and field dictionaries, guide sections, price-limit schedule from the Calendar tables, issuer names, security codes, annual activity and coverage. [index_data.py](index_data.py) reads the published files and validates their hashes.
 2. [search.mjs](search.mjs) ranks passages using BM25, vocabulary normalization, exact field names and table context. [answers.mjs](answers.mjs) uses the retrieved passages, structured metadata and fixed source links to assemble an answer.
 3. [parse.mjs](parse.mjs) interprets supported dates, instruments, table IDs and follow-ups. [planner.mjs](planner.mjs) builds bounded read-only queries from known names, validated dates and fixed calculations. The model cannot write or execute SQL. [query.mjs](query.mjs) runs DuckDB-Wasm in a worker, using static file ranges or locally selected files. The displayed SQL uses the package paths.
 4. Enabling **Local AI** downloads the 271 MB [SmolLM2-360M-Instruct Q4_K_M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/tree/7be6f65f1db715fe5dc5a4634c0d459b4eed42ec) model from this site. [language.mjs](language.mjs) runs the model with Wllama in the browser. For supported questions it summarizes retrieved text in a short sentence. The interface suppresses some weakly grounded text. It cannot detect every error. Check the cited definition, source row or calculation.
