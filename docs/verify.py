@@ -35,5 +35,15 @@ def verify():
             need(0<=int(d['group_missing'])<=int(d['group_rows'])<=int(t['rows']),d['column'])
     schedule=rows('reference/psx-price-limit-schedule-v1.csv')
     need(len(schedule)==17 and all(a['to_exclusive']==b['from_inclusive']for a,b in zip(schedule,schedule[1:])),'Schedule')
+    key='psx_price_limit_schedule'
+    records={t['table']:t for t in tables}
+    entry=records[key]
+    need(entry['collection']=='Calendar' and entry['path']=='calendar/psx_price_limit_schedule.parquet','Schedule location')
+    need(entry['key']=='regime_id' and int(entry['rows'])==len(schedule),'Schedule key')
+    need([f['column']for f in columns if f['table']==key]==list(schedule[0]),'Schedule fields')
+    need([int(r['regime_id'])for r in schedule]==list(range(1,18)),'Schedule sequence')
+    need(schedule[0]['from_inclusive']=='2002-01-02'and schedule[-1]['to_exclusive']=='2026-10-01','Schedule coverage')
+    need(all(r['from_inclusive']<r['to_exclusive']for r in schedule),'Schedule endpoints')
+    need([sum(int(r[k])for r in schedule)for k in ('sessions','quote_rows','rows_with_limits')]==[6124,3247360,1686582],'Schedule counts')
     print('PakMarkets V1 verified.',len(seen),'file hashes,',len(tables),'data files,',len(columns),'columns.')
 if __name__=='__main__':verify()

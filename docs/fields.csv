@@ -111,6 +111,18 @@ psx,109,average_page,INTEGER,Exchange report details,Page of the daily quotation
 psx,110,printed_name,VARCHAR,Exchange report details,Security name or abbreviation as printed in the exchange market summary. The spelling can vary by date.,1167572,2447285,All rows,3614857,2447285
 psx,111,sector_code,VARCHAR,Exchange report details,Sector code as printed in the exchange market summary. Keep leading zeros.,1167568,2447289,All rows,3614857,2447289
 psx_sessions,1,trading_date,DATE,Trading calendar,Exchange session in Pakistan.,6984,0,All rows,6984,0
+psx_price_limit_schedule,1,regime_id,INTEGER,Period,Sequential period number in the PSX price-limit schedule.,17,0,All rows,17,0
+psx_price_limit_schedule,2,from_inclusive,DATE,Period,"First calendar date covered by this period, inclusive.",17,0,All rows,17,0
+psx_price_limit_schedule,3,to_exclusive,DATE,Period,First calendar date outside this period. The final end date marks the coverage cutoff.,17,0,All rows,17,0
+psx_price_limit_schedule,4,up_limit_ratio,"DECIMAL(5,3)",Daily moves,Maximum upward move as a fraction of the reference price before applying the minimum. 0.075 means 7.5%.,17,0,All rows,17,0
+psx_price_limit_schedule,5,down_limit_ratio,"DECIMAL(5,3)",Daily moves,Maximum downward move as a nonnegative fraction before applying the minimum. Zero during the floor approximation.,17,0,All rows,17,0
+psx_price_limit_schedule,6,min_rise_pkr,"DECIMAL(8,2)",Daily moves,Minimum upward move in PKR per unit.,17,0,All rows,17,0
+psx_price_limit_schedule,7,min_fall_pkr,"DECIMAL(8,2)",Daily moves,Minimum downward move in PKR per unit. Zero during the floor approximation.,17,0,All rows,17,0
+psx_price_limit_schedule,8,tick_size_pkr,"DECIMAL(8,2)",Daily moves,Price step in PKR used for rounding the calculated move down.,17,0,All rows,17,0
+psx_price_limit_schedule,9,sessions,INTEGER,Coverage,"Exchange sessions within the period, including dates without recorded quotations.",17,0,All rows,17,0
+psx_price_limit_schedule,10,quote_rows,INTEGER,Coverage,Daily security-date observations in psx.parquet within the period.,17,0,All rows,17,0
+psx_price_limit_schedule,11,rows_with_limits,INTEGER,Coverage,Daily observations with both estimated price bounds in the period.,17,0,All rows,17,0
+psx_price_limit_schedule,12,note,VARCHAR,Evidence,"Source notice, historical uncertainty or calculation assumption for the period.",17,0,All rows,17,0
 psx_announcements,1,company_name,VARCHAR,Notice,Issuer name printed in the financial notice.,1252,0,All rows,1252,0
 psx_announcements,2,symbol,VARCHAR,Notice,Trading symbol. A symbol can change or refer to different securities over time.,1244,8,All rows,1252,8
 psx_announcements,3,announced_at,TIMESTAMP,Notice,Date and time of the announcement in Pakistan Standard Time. Annual reports may appear later.,1252,0,All rows,1252,0

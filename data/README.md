@@ -2,7 +2,7 @@
 
 [Open the explorer](https://zulfkicar.github.io/pakmarkets/) · [Ask a question](https://zulfkicar.github.io/pakmarkets/ask/) · [Column definitions](fields.csv) · [Keys](keys.json) · [Sources](../RIGHTS.md)
 
-The full collection contains all 23 tables. The PSX download includes the daily file, calendar and company records. Coverage describes the date field shown in the table directory. Dates for meetings can extend beyond the last quotation.
+The full collection contains all 24 tables. The PSX download includes daily quotations, the trading calendar, the price-limit schedule and seven company tables. Coverage describes the date field shown in the table directory. Dates for meetings can extend beyond the last quotation.
 
 ## Daily market
 
@@ -15,6 +15,9 @@ The full collection contains all 23 tables. The PSX download includes the daily 
 | Download | Rows | Fields | Coverage | Key |
 |---|---:|---:|---|---|
 | [Trading calendar](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_sessions.parquet)<br>`psx_sessions` | 6,984 | [1](https://zulfkicar.github.io/pakmarkets/ask/#table/psx_sessions) | 1998-06-30 – 2026-09-30 | `trading_date` |
+| [PSX price-limit schedule](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_price_limit_schedule.parquet)<br>`psx_price_limit_schedule` | 17 | [12](https://zulfkicar.github.io/pakmarkets/ask/#table/psx_price_limit_schedule) | 2002-01-02 – 2026-09-30 | `regime_id` |
+
+The schedule shows the full period of coverage here. In [tables.csv](tables.csv), `first` and `last` describe the period start dates. The period that starts on 22 July 2024 runs through 30 September 2026. See the [date join](../METHODS.md#price-limits).
 
 ## Companies
 
@@ -54,7 +57,7 @@ The full collection contains all 23 tables. The PSX download includes the daily 
 
 ## Working with DuckDB
 
-Run [queries.sql](queries.sql) from an extracted full collection to create 23 temporary views and try the sample queries.
+Run [queries.sql](queries.sql) from an extracted full collection to create 24 temporary views and try the sample queries.
 
 For persistent views, install DuckDB for Python, then run the command below from the repository. The database keeps absolute paths to the verified Parquet files. Keep them in place.
 

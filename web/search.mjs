@@ -36,6 +36,7 @@ function tokens(s) {
 }
 export const aliases = {
   psx:'psx share quotation stock price ohlcv open close adjusted dividends return historical technical indicator daily activity volume limit security ticker average',
+  psx_price_limit_schedule:'historical price limit schedule calendar regime floor circuit breakers tick minimum move rates effective dates daily bounds',
   psx_sessions:'calendar exchange sessions dates holidays market open day trading days',
   psx_issuer_securities:'issuer company name listing trading symbol lookup multiple securities mapping security identity',
   psx_announcements:'earnings company results notices profit EPS income company accounts financial statements',
@@ -77,7 +78,7 @@ export function buildIndex(data) {
   }
   for(const [n,title,p] of data.guides) add(guide(n,title,p),'guide')
   for(const [n,title,p] of data.rights) add(ref(title,'../reference/RIGHTS.html#s-'+n,p),'rights')
-  for(const s of data.schedule) add(ref('Price limits · period '+s.regime_id,'../reference/psx-price-limit-schedule-v1.csv',
+  for(const s of data.schedule) add(ref('Price limits · period '+s.regime_id,'#table/psx_price_limit_schedule',
     s.from_inclusive+' to '+s.to_exclusive+' (end excluded). '+s.note),'schedule')
   const avg=passages.reduce((n,p)=>n+p.length,0)/passages.length
   return function retrieve(query, preferred='', limit=8) {

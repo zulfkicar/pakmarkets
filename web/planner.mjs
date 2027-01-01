@@ -17,6 +17,7 @@ const series = [
   [/usd|pkr|dollar|exchange rate/,'USD_PKR']
 ]
 const defaults = {
+  psx_price_limit_schedule:'regime_id from_inclusive to_exclusive up_limit_ratio down_limit_ratio min_rise_pkr min_fall_pkr tick_size_pkr sessions quote_rows rows_with_limits note',
   psx:'symbol trading_date open high low close volume', psx_sessions:'trading_date',
   psx_book_closures:'symbol company_name book_closure_start book_closure_end',
   psx_announcements:'symbol company_name announced_at period_end statement_basis profit_after_tax earnings_per_share',
@@ -36,6 +37,7 @@ const defaults = {
   sbp_macro:'period_start series_id value scale_exponent unit frequency',sbp_macro_releases:'period_start issue_date series_id value previous_value unit scale_exponent'
 }
 const essential={
+  psx_price_limit_schedule:'regime_id from_inclusive to_exclusive',
   psx:'symbol trading_date',index_levels:'provider index_code observation_date',
   index_members:'index_name snapshot_date symbol',index_summary:'index_name snapshot_date',
   kibor:'observation_date tenor_quantity tenor_unit',pmex:'contract_code posted_date quote_id',
@@ -59,7 +61,17 @@ export function sqlPlan({d,t,q,syms,dates,fields,prev,follow,example=false}) {
   if(table==='psx_entitlements' && has(/\bex dates?\b/))date='ex_price_date'
   if(table==='sbp_macro_releases' && has(/\b(?:released|issued|issue date)\b/))date='issue_date'
   if(!date && dates)return fail('This table has no date field. Look up the issuer or symbol directly.')
-  if(date && dates) {
+  const periods=table==='psx_price_limit_schedule'
+  if(periods){
+    const requested=x.match(/\b(?:regime|period)(?: id)? (\d{1,2})\b/)
+    if(requested) filters.push('regime_id = '+Number(requested[1]))
+    note.push('Start dates are included and end dates excluded. Rates are fractions. Check the notes for historical assumptions.')
+  }
+  if(periods && dates) {
+    if(dates.to)filters.push('from_inclusive <= DATE '+str(dates.to))
+    if(dates.from)filters.push('to_exclusive > DATE '+str(dates.from))
+    tags.push(dateText(dates))
+  } else if(date && dates) {
     const expr=/^TIMESTAMP/.test(cols.get(date).type)?'CAST('+id(date)+' AS DATE)':id(date)
     if(dates.from && dates.from===dates.to) filters.push(expr+' = DATE '+str(dates.from))
     else {
@@ -245,6 +257,9 @@ export function sqlPlan({d,t,q,syms,dates,fields,prev,follow,example=false}) {
     cap=Math.max(cap,syms.length)
   }
   if(!select.length)return fail('Select a field or choose a sample from the directory.')
+  if(periods && !aggregate && !explicitTop && !example && !has(/\b(?:first|last|latest|top|recent|limit \d+|show \d+|list \d+)\b/)){
+    order=['regime_id']; cap=17
+  }
   const sql='SELECT '+select.join(', ')+' FROM read_parquet('+str(table+'.parquet')+')'+where+grouping+orderBy+' LIMIT '+cap
   const pubsql=sql.replace(str(table+'.parquet'),str(t.path))
   const refs=[tableRef(t),fileRef(t)]

@@ -9,4 +9,4 @@ version: "V1"
 date-released: 2027-01-02
 url: "https://github.com/zulfkicar/pakmarkets/releases/tag/V1"
 repository-code: "https://github.com/zulfkicar/pakmarkets"
-abstract: "Pakistan financial data with 23 Parquet tables. The PSX observations span June 1998 to September 2026. SHA-256 of SHA256SUMS.txt is 5c319450088bb12ce0ce3adec18b6af2e5a29310b6470ab789b634d16236ffa0."
+abstract: "Pakistan financial data with 24 Parquet tables. The PSX observations span June 1998 to September 2026. SHA-256 of SHA256SUMS.txt is 8ba80d1e03eee2df43a5787a1aeb5b9f45c30d4c225aa944b5b91425a26ead2e."

@@ -24,7 +24,7 @@ test('Every field supports a definition and an executable projection',()=>{
       tested++
     }
   }
-  assert.equal(tested,358)
+  assert.equal(tested,370)
 })
 test('Direct queries and context use separate symbols and validated dates',()=>{
   const a=answer('Compare IMAGE and IMAGER2 on 16 April 2024')
@@ -75,4 +75,26 @@ test('No external SQL, unknown ticker, current quote or advice',()=>{
   for(const q of ["close HBL on 2024-04-16; COPY t TO 'X'",'HBL volume 2024 union select 1234','HBL 2024 <img onerror=alert(1)>']){
     assert.doesNotMatch(answer(q).plan?.sql||'', /COPY|UNION|onerror|alert|;|--|https:|INSERT/i)
   }
+})
+
+test('Price-limit table, historical dates and issuer queries stay distinct',()=>{
+  const t=d.tables.psx_price_limit_schedule
+  assert.equal(t.collection,'Calendar')
+  assert.equal(t.rows,17)
+  assert.equal(t.columns,12)
+  assert.equal(d.schedule[16].to_exclusive,'2026-10-01')
+  assert.equal(d.schedule[5].down_limit_ratio,'0.000')
+  assert.match(answer('What were the PSX price limits on 2024-07-21?').title,/Period 16/)
+  const final=answer('What were the PSX price limits on 2024-07-22?')
+  assert.match(final.title,/Period 17/)
+  assert.ok(final.refs.some(r=>r.href==='../calendar/psx_price_limit_schedule.parquet'))
+  assert.match(answer('Explain regime 6').text,/floor/)
+  assert.match(answer('How do I join the price limit schedule to the trading calendar?').text,/6,124/)
+  const sql=answer('Show psx_price_limit_schedule on 2024-07-23').plan.sql
+  assert.match(sql,/from_inclusive <= DATE '2024-07-23'/)
+  assert.match(sql,/to_exclusive > DATE '2024-07-23'/)
+  assert.equal(answer('Show HBL price limits on 2024-07-23').table,'psx')
+  assert.equal(answer('List columns in psx_price_limit_schedule').result.rows.length,12)
+  assert.match(answer('Price limits on 2002-01-01').title,/No matching/)
+  assert.match(answer('Price limits on 2026-10-01').title,/No matching/)
 })

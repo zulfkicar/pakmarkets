@@ -45,6 +45,7 @@ export function dateText(d) {
 }
 
 const tableRules=[
+  ['psx_price_limit_schedule',/\b(?:limit schedule|limits schedule|limit regimes?|price bands?|regime table|schedule of price limits)\b/],
   ['psx_index_futures',/\b(?:index|kse\s?30)\s+(?:futures?|contracts?)\b|\bkse30 (?:jan|dec|mar|nov)\b/],
   ['psx_debt',/\b(?:debt|debt securities|term finance|secondary market|trad(?:ed|ing) bonds?|psx bonds?)\b/],
   ['psx_other_quotes',/\b(?:other quote|other quotation|separate listing|uncertain unit|supplementary)/],
