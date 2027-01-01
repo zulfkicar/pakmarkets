@@ -36,7 +36,7 @@ async function connect() {
   db = new duck.AsyncDuckDB(new duck.VoidLogger(), worker)
   await db.instantiate('https://pakmarkets.invalid/runtime.wasm')
   await db.open({maximumThreads:1, allowUnsignedExtensions:false,
-    filesystem:{forceFullHTTPReads:false, allowFullHTTPReads:false}})
+    filesystem:{forceFullHTTPReads:false, allowFullHTTPReads:true}})
   conn = await db.connect()
   await conn.query("SET threads=1; SET memory_limit='384MB'; SET preserve_insertion_order=false; LOAD parquet; SET autoinstall_known_extensions=false; SET autoload_known_extensions=false")
 }
@@ -56,6 +56,15 @@ async function query(table, sql, file) {
     else {
       const url = new URL('../'+table.path, location.href)
       if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin) throw Error("Select a Parquet file first")
+      // Some hosts return 200 to HEAD with Range, but honor ranges on GET.
+      // Validate an actual byte range before enabling DuckDB's GET probe.
+      const probe = await fetch(url, {headers:{Range:'bytes=0-0'},credentials:'omit'})
+      if (probe.status!==206 || probe.headers.get('Content-Range')!=='bytes 0-0/'+table.bytes ||
+          probe.headers.get('Content-Length')!=='1') {
+        await probe.body?.cancel()
+        throw Error('This host does not support partial reads. Choose the matching local file.')
+      }
+      if((await probe.arrayBuffer()).byteLength!==1)throw Error('Missing probe byte')
       await db.registerFileURL(name,url.href,duck.DuckDBDataProtocol.HTTP,false)
     }
     handles.set(name,file)
