@@ -2,9 +2,10 @@
 from datetime import date, datetime
 from .price_eligibility import PLACEHOLDER, REPLACED, positive_price, recorded_trade, reference_changed
 
-# The archive has no reference price before the first date and from 4 to 8 November 2013.
+# V1 screens the inferred period separately from the later reported history.
 FIRST_REFERENCE, FIRST_REPORTED_REFERENCE = date(2005, 5, 6), date(2013, 11, 11)
-MISSING_REFERENCES = [(date.min, FIRST_REFERENCE), (date(2013, 11, 4), FIRST_REPORTED_REFERENCE)]
+SUMMARY_START = date(2013, 11, 4)
+MISSING_REFERENCES = [(date.min, FIRST_REFERENCE), (SUMMARY_START, FIRST_REPORTED_REFERENCE)]
 # Too many opening prices are wrong on these dates to show the previous price.
 UNRELIABLE_DATES = frozenset(map(date.fromisoformat, (
     "2007-05-04", "2007-08-24", "2007-08-27", "2008-04-16", "2008-04-17",
@@ -28,6 +29,18 @@ def repeated_cum_quote(row):
     return (row["symbol"] == "EWIC" and trading_day(row) == date(2024, 9, 26)
             and tuple(row.get(k) for k in ("open", "high", "low", "close", "volume", "reference_price"))
             == (42, 42, 41.95, 41.48, 65, 37.71))
+
+
+def return_reference(row, day):
+    """An isolated PSX closing-file reference establishes price limits only.
+
+    The transition week still lacks a full entitlement and continuity screen.
+    Enforce the boundary even when a caller selects just the numeric columns.
+    """
+    if (SUMMARY_START <= day < FIRST_REPORTED_REFERENCE
+            or row.get("reference_basis") == "derived untraded reference"):
+        return None
+    return row.get("reference_price")
 
 
 def assess_history(rows, events, *, reviewed_breaks=(), accepted_changes=()):
@@ -54,7 +67,8 @@ def assess_history(rows, events, *, reviewed_breaks=(), accepted_changes=()):
         raise ValueError("A date cannot be both an event and a break")
     links, breaks, previous, waiting = [], {}, None, None
     for row, day in zip(rows, days):
-        reference, false = row.get("reference_price"), row.get("price_basis") in REPLACED | {PLACEHOLDER}
+        reference = return_reference(row, day)
+        false = row.get("price_basis") in REPLACED | {PLACEHOLDER}
         if previous is None:
             link = "first"
         elif day in expected:

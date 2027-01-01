@@ -99,9 +99,9 @@ def test_non_session_notice_can_exclude_a_return():
 def test_reviewed_exceptions_and_terms():
     p = Path(__file__).resolve().parents[1] / "src/pakmarkets/calculation_inputs.json"
     data = json.loads(p.read_text(encoding="utf8"))
-    assert len(data["terms"]) == 4569
+    assert len(data["terms"]) == 4570
     assert all(len(v) == len(data["columns"]) for v in data["terms"].values())
-    assert "2019-08-15" in data["open_dates"]["DCR"]
+    assert "2019-08-15" not in data["open_dates"].get("DCR", [])
     assert not set(data["accepted"].get("FHAM", [])) & {"2020-03-24", "2020-03-25"}
 
 

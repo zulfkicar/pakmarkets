@@ -9,7 +9,8 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, localcontext
-from .adjusted_history import FIRST_REPORTED_REFERENCE, assess_history, repeated_cum_quote, trading_day
+from .adjusted_history import (FIRST_REPORTED_REFERENCE, assess_history, repeated_cum_quote,
+                               return_reference, trading_day)
 from .price_eligibility import positive_price, recorded_trade, reference_changed
 
 
@@ -119,6 +120,10 @@ def adjusted_price_rows(rows: list[dict], events: list[ActionEvent], *, anchor=N
     rows = sorted((r for r in rows if anchor is None or trading_day(r) <= anchor), key=trading_day)
     if not rows:
         return []
+    if any(r.get("price_basis") in {"PSX corrected quote", "PSX corrected inactive rate"}
+           or r.get("reference_basis") == "derived untraded reference" for r in rows):
+        raise ValueError("Use original V1 quotations for adjusted returns. "
+                         "Corrected copies are for indicators and price comparisons.")
     symbol, days = rows[0]["symbol"], [trading_day(r) for r in rows]
     anchor = anchor or days[-1]
     # Future records, including unreviewed revisions, must not affect earlier inputs.
@@ -133,7 +138,8 @@ def adjusted_price_rows(rows: list[dict], events: list[ActionEvent], *, anchor=N
     if any(e.symbol != symbol for e in events) or not set(event_dates) <= set(days):
         raise ValueError("Each event needs a quotation of the same code on its date")
     history = assess_history(rows, events, reviewed_breaks=reviewed_breaks, accepted_changes=accepted_changes)
-    break_dates, notices = list(history["breaks"]), sorted(notice_dates)
+    break_dates, notices = list(history["breaks"]), sorted(set(notice_dates))
+    notice_days = set(notices)
     curves = dict(capital_factor=[Decimal(1)], distribution_factor=[Decimal(1)], volume_factor=[Decimal(1)])
     with localcontext() as ctx:
         ctx.prec = 40
@@ -164,7 +170,7 @@ def adjusted_price_rows(rows: list[dict], events: list[ActionEvent], *, anchor=N
                                                       if positive_price(row[name]) else None)
             out["adjusted_volume"] = (float(Decimal(str(row["volume"])) * factors["volume_factor"])
                                       if row["volume"] is not None and row["volume"] >= 0 else None)
-        reference, close = row.get("reference_price"), row["close"]
+        reference, close = return_reference(row, day), row["close"]
         known = positive_price(reference)
         reported = known and day >= FIRST_REPORTED_REFERENCE
         if link == "event":
@@ -176,7 +182,8 @@ def adjusted_price_rows(rows: list[dict], events: list[ActionEvent], *, anchor=N
         if repeated:
             status = "UNRESOLVED_ACTION_BOUNDARY"
         elif not known:
-            status = "SOURCE_REFERENCE_UNAVAILABLE"
+            status = ("EXCHANGE_REFERENCE_OUTSIDE_RETURN_SCREEN" if positive_price(row.get("reference_price"))
+                      else "SOURCE_REFERENCE_UNAVAILABLE")
         elif not trade:
             status = "NO_TRADE_PRICE_CARRIED" if positive_price(close) else "NO_VALID_RECORDED_TRADE"
         elif previous is None:
@@ -199,6 +206,16 @@ def adjusted_price_rows(rows: list[dict], events: list[ActionEvent], *, anchor=N
                    gross_return_eligible=eligible, conservative_action_return=None,
                    retrospective_price_eligible=positive_price(close) and reported,
                    recorded_trade_eligible=trade)
+        if row.get("price_basis") == "stale no-trade quote":
+            if row["volume"] != 0:
+                raise ValueError("A stale no-trade quote cannot have volume")
+            out["retrospective_price_eligible"] = False
+        if row.get("price_basis") == "exchange trade differs":
+            out["retrospective_price_eligible"] = False
+        benchmark = out["retrospective_price_eligible"] and trade and not repeated
+        out.update(benchmark_price_eligible=benchmark, open_notice_lead=day in notice_days,
+                   benchmark_gross_return_eligible=bool(eligible and benchmark and previous is not None
+                                                       and result[last_trade]["benchmark_price_eligible"]))
         # A repeated quote does not use up the pending entitlement or advance the index.
         if trade and not repeated:
             if wealth is not None:
