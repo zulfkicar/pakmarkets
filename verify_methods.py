@@ -1,4 +1,4 @@
-"""Check the counts and examples in the methods guide against the downloaded tables.
+"""Check the counts and examples in the methods guide against the calculation inputs.
 
 The script also runs the published calculation code on a few stock codes and
 compares the results with the tables. It needs pandas, NumPy and PyArrow.
@@ -18,7 +18,7 @@ import pyarrow.parquet as pq
 
 pa.set_cpu_count(1)
 pa.set_io_thread_count(1)
-root = Path(sys.argv[1] if len(sys.argv) > 1 else 'dataset')
+root = Path(sys.argv[1] if len(sys.argv) > 1 else 'PakMarkets-V1-inputs')
 catalog = json.loads((root / 'catalog.json').read_text(encoding='utf8'))['tables']
 tables = {t['id']: root / t['path'] for t in catalog}
 
@@ -47,13 +47,13 @@ def count(mask):
 
 def check_files():
     import hashlib
-    manifest = json.loads(Path(__file__).with_name('downloads.json').read_text(encoding='utf8'))
-    guide, = [item['members'] for item in manifest if item['name'] == 'field-guide.zip']
+    manifest = json.loads((Path(__file__).parent / 'evidence/input-hashes.json').read_text(encoding='utf8'))
+    guide = manifest['files']
     for name, expected in guide.items():
         with (root / name).open('rb') as stream:
             check('Matching guide file ' + name, hashlib.file_digest(stream, 'sha256').hexdigest() == expected, True)
-    expected_files = {item['id']: (item['path'], item['content_sha256']) for item in manifest if 'id' in item}
-    check('Catalogue matches the download manifest',
+    expected_files = {key: tuple(value) for key, value in manifest['series'].items()}
+    check('Catalogue matches the input hashes',
           {t['id']: (t['path'], t['sha256']) for t in catalog} == expected_files, True)
     totals = Counter()
     for t in catalog:

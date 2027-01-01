@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>PakMarkets V1 · Sources and attribution</title><style>
+:root{font:16px/1.64 'Segoe UI',Arial,sans-serif;color:#12363a;background:#f5f7f3}
+*{box-sizing:border-box}body{margin:0}a{color:#006a5b;text-decoration-thickness:1px;text-underline-offset:.18em}a:focus-visible{outline:3px solid #ffb444}
+header{background:#092f31;border-top:4px solid #edc768}
+nav{display:flex;gap:23px;flex-wrap:wrap;align-items:center;padding:16px 4%;max-width:1400px;margin:auto;font-size:.92em}
+nav b{font-size:1.35em;letter-spacing:-.035em;margin-right:auto}nav a,nav b{color:#effaf6;text-decoration:none}
+nav a:hover{text-decoration:underline}main{max-width:1340px;padding:36px 4%;margin:auto;display:grid;grid-template-columns:minmax(180px,235px) minmax(0,1fr);gap:36px}
+article{background:white;border:1px solid #d6e3de;border-radius:14px;padding:clamp(18px,3.5vw,48px);overflow-wrap:anywhere}
+h1,h2{font:500 2.65em/1.17 Georgia,serif;letter-spacing:-.034em}h1{margin:0 0 .45em}h2{font-size:1.85em;margin:1.45em 0 .7em;padding-top:1em;border-top:1px solid #d8e4de}
+h3{font-size:1.12em;margin-top:2em}aside{position:sticky;top:22px;align-self:start;font-size:.9rem}aside b{display:block;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#53706b}
+aside a{display:block;padding:10px 0;text-decoration:none;line-height:1.45;border-bottom:1px solid #d6e3de}
+aside a:hover{text-decoration:underline}table{border-collapse:collapse;width:100%;min-width:580px;font-variant-numeric:tabular-nums;font-size:.9em}
+.overflow{max-width:100%;overflow-x:auto;margin:1.5em 0;border-radius:7px;border:1px solid #d5e2da}td,th{padding:10px 13px;border-bottom:1px solid #d5e2da;text-align:left;vertical-align:top;overflow-wrap:normal}
+th{background:#e7f1eb}tr:last-child td{border:0}li{margin:10px 0}pre{white-space:pre-wrap;background:#103b3c;padding:20px;color:#effaf6;border-radius:7px}
+code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.89em}footer{font-size:14px;color:#526a66;padding:0 4% 28px;text-align:center}
+@media(max-width:850px){main{display:block;padding:14px 3%}aside{position:static;margin-bottom:14px}aside a{display:inline;padding:5px 0;margin-right:12px;border:0;text-decoration:underline;line-height:2}
+h1{font-size:2em}h2{font-size:1.55em}nav{gap:12px;font-size:.84em}nav b{width:100%}article{padding:16px}ul,ol{padding-left:23px}}
+@media print{nav,aside{display:none}main{display:block;padding:0}article{padding:0;border:none}.overflow{overflow:visible}table{min-width:0}tr{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><header><nav><b>PakMarkets · V1</b><a href="../index.html">PSX explorer</a><a href="../ask/index.html">Ask PakMarkets</a><a href="../README.html">Quick start</a><a href="../guide.html">Data guide</a><a href="../reference/RIGHTS.html">Sources</a></nav></header>
+<main><aside><b>On this page</b><a href="#s-1">Historical share prices</a><a href="#s-2">Terms</a></aside><article><h1>PakMarkets V1 · Sources and attribution</h1>
+<p>Cite Muhammad Zulfiqar Ali, <em>PakMarkets V1</em>, the file you used and the relevant data provider. For example, a citation for the trading calendar is “Muhammad Zulfiqar Ali. PakMarkets V1. Trading calendar (psx_sessions). Pakistan Stock Exchange.”</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pakistan Stock Exchange</td>
+<td>Daily market summaries, trading calendar, company announcements, index constituents and futures reports</td>
+</tr>
+<tr>
+<td>KHistocks and Business Recorder</td>
+<td>Historical share quotations and index levels</td>
+</tr>
+<tr>
+<td>Company reports and notices</td>
+<td>Issuer results, distributions and corporate actions</td>
+</tr>
+<tr>
+<td>Historical price archives</td>
+<td>Historical quotation comparisons and supplementary prices</td>
+</tr>
+<tr>
+<td>SCS Trade</td>
+<td>Index levels</td>
+</tr>
+<tr>
+<td>Pakistan Mercantile Exchange</td>
+<td>Commodity prices and contract reports</td>
+</tr>
+<tr>
+<td>State Bank of Pakistan</td>
+<td>KIBOR, government auctions and economic data</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s-1">Historical share prices</h2>
+<p>The historical sources include the <a href="https://www.kaggle.com/datasets/ghazanfarali/ksedataset">KSE share price archive</a>, the <a href="https://www.kaggle.com/datasets/ranafarazahmed/psx-kse100-daily-prices">Ahmed market archive</a> and the <a href="https://sites.google.com/site/imspeshawar/home/research-and-data/historical-share-prices-of-pakistan-stock-exchange-in-excel">IMSciences historical share-price collection</a>. The <a href="https://dps.psx.com.pk/">PSX data portal</a> provides market reports and issuer notices.</p>
+<h2 id="s-2">Terms</h2>
+<p>The <a href="LICENSE-DATA.md">dataset licence</a> covers the author's compilation, documentation, original calculations and other material to the extent of the author's rights. Source records remain subject to each provider's terms. The compilation licence does not grant additional permissions for third-party data. Some historical archives have research-specific terms.</p>
+<p>Keep source attribution with the data. The <a href="LICENSE">MIT licence</a> applies to PakMarkets software. The chart library has its own <a href="ChartJS-LICENSE.md">Chart.js licence</a>.</p>
+<p>See the <a href="../ask/notices.txt">browser software and model notices</a> and the <a href="https://www.psx.com.pk/psx/product-and-services/data-services-vending">PSX market data terms</a>.</p></article></main><footer>PakMarkets V1 · Pakistan market data</footer></body></html>

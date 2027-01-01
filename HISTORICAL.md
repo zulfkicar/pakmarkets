@@ -1,8 +1,8 @@
 # PakMarkets V1 historical research files
 
-30 December 2026 revision · A separate, retrospective research sample
+These retrospective samples have their own selection rules. They are intended for sensitivity analysis.
 
-The regular V1 installer does not load this archive. Keep each file independent. A price reference inferred from a historical opening or an unchanged inactive price may conceal a distribution. No early result here qualifies as a reported-reference total return. No sample certifies that its inputs were public at the time.
+Keep the sample files independent. A reference inferred from an opening or an unchanged inactive price may conceal a distribution. Each target uses observations after its input date. No sample establishes what was public at the time.
 
 | File | Rows | Interpretation |
 |---|---:|---|
@@ -15,11 +15,11 @@ The regular V1 installer does not load this archive. Keep each file independent.
 | psx-daily-weighted-averages.parquet | 1,009,221 | Exchange daily weighted averages under the printed ticker, matched to positive-volume provider observations by date and ticker. Keep this measure separate from the provider average. |
 | psx-average-sources.csv | 3,023 | Report dates, PDF URLs, SHA-256 digests, cover pages and row counts for the weighted averages. |
 | corrected-trade-comparisons.csv | 49 | Intervals adjoining 25 corrections to a close or volume. Forty-eight price ratios pass the reference and notice checks. POML is withheld because a dividend intervenes. |
-| additional-index-prices.csv | 2,221 | Prices and positive volumes as printed in constituent workbooks for seven instruments outside the quoted panel. No OHLC reconstruction or return. |
+| additional-index-prices.csv | 2,221 | Prices and positive volumes as printed in constituent workbooks for seven instruments in the sensitivity sample. No OHLC reconstruction or return. |
 | index-price-comparisons.csv | 97 | Targeted cross-checks of marks, quotation sheets and closing files for those instruments. Includes all direct disagreements. |
 | historical-identifier-candidates.csv | 5 | Secondary leads for one ordinary share and four rights. They supply no permanent ID or verified ISIN. |
-| issue-quotation-evidence.csv | 544 | Dated corroborating prices and instrument details for those five codes. No identifier is imputed on these dates. |
-| printed-futures-history.csv | 2,852 | Prior V1 counts by the earlier contract strings. The full archive groups by restored labels. Do not combine the two histories. |
+| issue-quotation-evidence.csv | 544 | Dated corroborating prices and instrument details for those five codes. The records do not establish an identifier. |
+| printed-futures-history.csv | 2,852 | Observations counted under the contract strings printed in the reports. Compare display codes across dates with care. |
 
 The five historical features are the one-session simple return, 20-session log return, sample standard deviation of 20 daily log returns, closing price relative to its 20-session average minus one and 20-session mean of close times volume. They follow V1 price breaks. Of the earlier rows, 405,140 have at least ten active days and 260,866 have all 21 active. The five measures have been independently recalculated from the quotations.
 
@@ -34,18 +34,18 @@ After extracting the files, run this query from the extracted folder using DuckD
     WHERE x.active21 >= 10 AND y.target_date > x.trading_date
     ORDER BY x.trading_date, x.symbol
 
-## Reproduce from V1
+## Reproduce the sample definitions
 
-Use the matching 30 December 2026 V1 installation. In DuckDB set the dataset_dir variable to the directory containing catalog.json and tables. Use forward slashes on Windows. Then load historical_research.sql in the same connection.
+Extract PakMarkets-V1-inputs.zip. In DuckDB set the dataset_dir variable to the extracted folder containing catalog.json and tables. Use forward slashes on Windows. Then load historical_research.sql in the same connection.
 
-    SET VARIABLE dataset_dir = 'path/to/dataset';
+    SET VARIABLE dataset_dir = 'PakMarkets-V1-inputs';
     .read historical_research.sql
     SELECT count(*) FROM pm_earlier_20;
     SELECT count(*) FROM pm_earlier_next_session;
     SELECT count(*) FROM pm_inferred_returns;
     SELECT count(*) FROM pm_index_prices_outside_quotes;
 
-The SQL also exposes the retrospective August membership review. None of these views updates stored data. For source provenance and limitations consult the matching V1 methods guide and the included data terms. Always retain your edition and checksums.
+The SQL also exposes a retrospective August index membership review. It reads the research inputs without modifying them. Keep the accompanying checksums and source attribution.
 
 ## Exchange daily weighted averages
 
@@ -59,9 +59,9 @@ The exchange measure is transcribed from a printed column. A strict sensitivity 
     FROM 'psx-daily-weighted-averages.parquet'
     WHERE comparison = 'provider unavailable' AND NOT outside_conditional_bounds
 
-## Prices outside the quoted panel
+## Index report prices
 
-The view `pm_index_prices_outside_quotes` selects 2,221 index records after grouping 3,184 underlying observations in 1,443 workbooks. It requires a trading session, positive reported volume and price, consistent observations for the code on its date, one unambiguous ISIN that agrees with the identifier register, and a supported security ID with no quotation history. It excludes codes in the primary panel. The downloadable file adds workbook locations, checksums and comparison flags.
+The view `pm_index_prices_outside_quotes` selects 2,221 index records after grouping 3,184 underlying observations in 1,443 workbooks. It requires a trading session, positive reported volume and price, consistent observations for the code on its date, one unambiguous ISIN that agrees with the identifier register, and a supported security ID with no quotation history. The exclusion test uses the input identifier register. Check for overlap with daily exchange quotations before using the sample. The downloadable file adds workbook locations, checksums and comparison flags.
 
 | Instrument type | Symbols | Observations |
 |---|---|---:|
@@ -85,4 +85,4 @@ The linked observations cover 446 ASRL trades and all 98 traded dates for the fo
 
 ## Corrected trade comparisons
 
-These figures use the public corrections in the matching V1 edition. They compare real trade prices after applying the journal. A ratio requires consecutive recorded trades, a complete session path, consistent references and no intervening booked action or open notice. This file does not create eligible returns or modify the primary index. Every row is retrospective. The corrected indicators for all 78 affected codes are in the standard download.
+The comparisons use dated price and volume corrections. A ratio requires consecutive recorded trades, a complete session path, consistent references and no intervening booked action or open notice. Use these comparisons for research on price records. Holding returns have additional eligibility conditions.

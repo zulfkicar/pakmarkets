@@ -1,27 +1,77 @@
 {
-  "quotations": "core.psx_daily_quotations",
-  "journal": "corrections.psx_source_corrections",
-  "adjusted": "prices.adjusted_history",
-  "indicators": "strict.psx_raw_feature_v1",
-  "corrected": "corrections.psx_corrected_features",
-  "factors": "prices.event_factors",
-  "examples": "prices.action_examples",
-  "bands": "diagnostic.psx_price_limit_observation_v1",
-  "sessions": "core.psx_session_calendar",
-  "listings": "core.psx_listing_record",
-  "payouts": "core.psx_payout_event",
-  "khistocks": "indices.khistocks_daily_levels",
-  "scs": "indices.scs_daily_levels",
-  "members": "core.psx_index_constituent_observation",
-  "index_stats": "strict.psx_index_snapshot_aggregate_feature_v1",
-  "futures": "core.psx_futures_oi_observation",
-  "futures_features": "strict.psx_futures_oi_feature_v1",
-  "commodities": "core.pmex_source_post_date_eod",
-  "commodity_features": "strict.pmex_reported_string_feature_v1",
-  "rates": "core.sbp_kibor_fixing",
-  "rate_features": "strict.sbp_kibor_row_feature_v1",
-  "auctions": "core.sbp_government_auction_observation",
-  "macro": "core.sbp_macro_observation_snapshot",
-  "macro_features": "strict.sbp_macro_feature_v1",
-  "bulletins": "core.sbp_macro_release_labelled_snapshot"
+  "psx": [
+    "PSX",
+    "KHistocks / Business Recorder",
+    "Issuer records",
+    "Historical price archives"
+  ],
+  "psx_sessions": [
+    "PSX"
+  ],
+  "psx_announcements": [
+    "PSX"
+  ],
+  "psx_issuer_securities": [
+    "PSX"
+  ],
+  "psx_book_closures": [
+    "PSX"
+  ],
+  "psx_meetings": [
+    "PSX"
+  ],
+  "psx_entitlements": [
+    "PSX"
+  ],
+  "psx_listings": [
+    "PSX"
+  ],
+  "psx_payouts": [
+    "PSX"
+  ],
+  "psx_other_quotes": [
+    "PSX",
+    "KHistocks / Business Recorder"
+  ],
+  "index_levels": [
+    "KHistocks",
+    "SCS Trade"
+  ],
+  "index_members": [
+    "PSX"
+  ],
+  "index_summary": [
+    "PSX"
+  ],
+  "kibor": [
+    "SBP"
+  ],
+  "pmex": [
+    "PMEX"
+  ],
+  "psx_futures": [
+    "PSX"
+  ],
+  "psx_index_futures": [
+    "PSX"
+  ],
+  "psx_debt": [
+    "PSX",
+    "KHistocks / Business Recorder"
+  ],
+  "sbp_bill_auctions": [
+    "SBP"
+  ],
+  "sbp_bill_tenors": [
+    "SBP"
+  ],
+  "sbp_bonds": [
+    "SBP"
+  ],
+  "sbp_macro": [
+    "SBP"
+  ],
+  "sbp_macro_releases": [
+    "SBP"
+  ]
 }

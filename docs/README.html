@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>PakMarkets V1</title><style>
+:root{font:16px/1.64 'Segoe UI',Arial,sans-serif;color:#12363a;background:#f5f7f3}
+*{box-sizing:border-box}body{margin:0}a{color:#006a5b;text-decoration-thickness:1px;text-underline-offset:.18em}a:focus-visible{outline:3px solid #ffb444}
+header{background:#092f31;border-top:4px solid #edc768}
+nav{display:flex;gap:23px;flex-wrap:wrap;align-items:center;padding:16px 4%;max-width:1400px;margin:auto;font-size:.92em}
+nav b{font-size:1.35em;letter-spacing:-.035em;margin-right:auto}nav a,nav b{color:#effaf6;text-decoration:none}
+nav a:hover{text-decoration:underline}main{max-width:1340px;padding:36px 4%;margin:auto;display:grid;grid-template-columns:minmax(180px,235px) minmax(0,1fr);gap:36px}
+article{background:white;border:1px solid #d6e3de;border-radius:14px;padding:clamp(18px,3.5vw,48px);overflow-wrap:anywhere}
+h1,h2{font:500 2.65em/1.17 Georgia,serif;letter-spacing:-.034em}h1{margin:0 0 .45em}h2{font-size:1.85em;margin:1.45em 0 .7em;padding-top:1em;border-top:1px solid #d8e4de}
+h3{font-size:1.12em;margin-top:2em}aside{position:sticky;top:22px;align-self:start;font-size:.9rem}aside b{display:block;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#53706b}
+aside a{display:block;padding:10px 0;text-decoration:none;line-height:1.45;border-bottom:1px solid #d6e3de}
+aside a:hover{text-decoration:underline}table{border-collapse:collapse;width:100%;min-width:580px;font-variant-numeric:tabular-nums;font-size:.9em}
+.overflow{max-width:100%;overflow-x:auto;margin:1.5em 0;border-radius:7px;border:1px solid #d5e2da}td,th{padding:10px 13px;border-bottom:1px solid #d5e2da;text-align:left;vertical-align:top;overflow-wrap:normal}
+th{background:#e7f1eb}tr:last-child td{border:0}li{margin:10px 0}pre{white-space:pre-wrap;background:#103b3c;padding:20px;color:#effaf6;border-radius:7px}
+code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.89em}footer{font-size:14px;color:#526a66;padding:0 4% 28px;text-align:center}
+@media(max-width:850px){main{display:block;padding:14px 3%}aside{position:static;margin-bottom:14px}aside a{display:inline;padding:5px 0;margin-right:12px;border:0;text-decoration:underline;line-height:2}
+h1{font-size:2em}h2{font-size:1.55em}nav{gap:12px;font-size:.84em}nav b{width:100%}article{padding:16px}ul,ol{padding-left:23px}}
+@media print{nav,aside{display:none}main{display:block;padding:0}article{padding:0;border:none}.overflow{overflow:visible}table{min-width:0}tr{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><header><nav><b>PakMarkets · V1</b><a href="index.html">PSX explorer</a><a href="ask/index.html">Ask PakMarkets</a><a href="README.html">Quick start</a><a href="guide.html">Data guide</a><a href="reference/RIGHTS.html">Sources</a></nav></header>
+<main><aside><b>On this page</b><a href="#s-1">PSX daily market data</a><a href="#s-2">Read trading prices</a><a href="#s-3">Select observations</a><a href="#s-4">Files</a></aside><article><h1>PakMarkets V1</h1><p><strong><a href="ask/index.html">Ask PakMarkets</a></strong> searches the documentation and can query records in this browser. For an extracted download, choose the Parquet files when prompted. Questions and file contents stay on your device.</p>
+<p><a href="index.html">Explore the data</a> · <a href="tables.csv">Tables</a> · <a href="fields.csv">Columns</a> · <a href="guide.html">Data guide</a> · <a href="reference/RIGHTS.html">Sources and terms</a></p>
+<h2 id="s-1">PSX daily market data</h2>
+<p><a href="psx.parquet"><strong>psx.parquet</strong></a> contains daily quotations for 891 Pakistan Stock Exchange symbols from 30 June 1998 through 30 September 2026. Each row represents one series symbol on one date. The symbol count includes rights and preference shares. The file has 3,614,857 rows and 111 columns.</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Columns</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–7</td>
+<td>Symbol, trading date, open, high, low, close and volume</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>Reference price, exchange weighted average and provider average</td>
+</tr>
+<tr>
+<td>11–13</td>
+<td>Previous trade date, holding period in sessions and gross return</td>
+</tr>
+<tr>
+<td>14–28</td>
+<td>Adjustment dates, share, capital and distribution prices, and adjusted volume</td>
+</tr>
+<tr>
+<td>29–42</td>
+<td>Corporate action terms and factors on the effective date</td>
+</tr>
+<tr>
+<td>43–69</td>
+<td>Technical indicators</td>
+</tr>
+<tr>
+<td>70–71</td>
+<td>Weekday and month</td>
+</tr>
+<tr>
+<td>72–85</td>
+<td>Opening estimates, ranges, estimated price limits and turnover</td>
+</tr>
+<tr>
+<td>86–101</td>
+<td>Conditional holding returns and corporate action terms</td>
+</tr>
+<tr>
+<td>102–111</td>
+<td>Provider fields, archive prices, printed exchange symbol, name and sector</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prices are in Pakistani rupees. Volume is the reported quantity traded. The series covers shares and other listed securities, including ETFs, rights and preference shares. The file includes the row key, date range and descriptions of all 111 fields in its Parquet metadata.</p>
+<p><strong>For daily prices, start with <code>open</code>, <code>high</code>, <code>low</code>, <code>close</code> and <code>volume</code>.</strong> For opening-price research, read <code>archive_open</code> and <code>estimated_open</code> alongside <code>open</code>. The <code>reported_open</code> field can contain a reference price. See <a href="guide.html">price definitions</a> before using alternative readings.</p>
+<p><strong>Find a security.</strong> Use <code>symbol</code> for a price series and <code>exchange_symbol</code> for a code as printed on an exchange report. In the <a href="index.html">explorer</a>, choose <strong>Exchange code</strong> to look up a dated code such as TPLPL. The ordinary share IMAGE and the right IMAGER2 have distinct rows.</p>
+<h2 id="s-2">Read trading prices</h2>
+<p>Run this query in DuckDB from the extracted directory. It selects the 2,059,692 observations with positive trading volume.</p>
+<pre><code class="language-sql">SELECT symbol, trading_date, open, high, low, close, volume
+FROM read_parquet('psx.parquet')
+WHERE volume &gt; 0
+ORDER BY symbol, trading_date;
+</code></pre>
+<p>In Python, select just the columns and dates you need.</p>
+<pre><code class="language-python">import pandas as pd
+
+hbl = pd.read_parquet(
+    "psx.parquet",
+    engine="pyarrow",
+    columns=["symbol", "trading_date", "open", "high", "low", "close", "volume"],
+    filters=[("symbol", "=", "HBL"), ("volume", "&gt;", 0)],
+)
+print(hbl.tail())
+</code></pre>
+<h2 id="s-3">Select observations</h2>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Filter</th>
+<th style="text-align:right">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily quotations</td>
+<td>All rows</td>
+<td style="text-align:right">3,614,857</td>
+</tr>
+<tr>
+<td>Trading days by security</td>
+<td><code>volume &gt; 0</code></td>
+<td style="text-align:right">2,059,692</td>
+</tr>
+<tr>
+<td>Trades with a closing price</td>
+<td><code>volume &gt; 0 AND close &gt; 0</code></td>
+<td style="text-align:right">2,059,665</td>
+</tr>
+<tr>
+<td>Trades with an opening price</td>
+<td><code>volume &gt; 0 AND open IS NOT NULL</code></td>
+<td style="text-align:right">1,580,789</td>
+</tr>
+<tr>
+<td>Open and close inside the daily range</td>
+<td><code>volume &gt; 0 AND low &gt; 0 AND open BETWEEN low AND high AND close BETWEEN low AND high</code></td>
+<td style="text-align:right">1,556,333</td>
+</tr>
+<tr>
+<td>Adjusted prices</td>
+<td><code>basis_date IS NOT NULL</code></td>
+<td style="text-align:right">1,083,889</td>
+</tr>
+<tr>
+<td>Holding returns</td>
+<td><code>gross_return IS NOT NULL</code></td>
+<td style="text-align:right">1,083,058</td>
+</tr>
+<tr>
+<td>Consecutive-session holding returns</td>
+<td><code>return_sessions = 1</code></td>
+<td style="text-align:right">997,562</td>
+</tr>
+<tr>
+<td>Corporate actions</td>
+<td><code>event_id IS NOT NULL</code></td>
+<td style="text-align:right">4,292</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 1,555,165 zero-volume observations can contain a closing mark or reference price. Keep these dates when studying corporate actions. Of the 4,292 actions, 160 take effect on a zero-volume date.</p>
+<h2 id="s-4">Files</h2>
+<ul>
+<li><a href="calendar/psx_sessions.parquet">Trading calendar</a> covers 6,984 exchange sessions.</li>
+<li><strong>companies</strong> contains issuer links, financial announcements, book closures, meetings, shareholder entitlements, listings and payouts.</li>
+<li><strong>supplementary</strong> contains quotations from separate listing periods and dates with unresolved price or identity issues.</li>
+<li><strong>markets</strong> covers indices, KIBOR, PMEX, PSX futures, <a href="markets/psx_debt.parquet">debt quotations</a>, <a href="markets/psx_index_futures.parquet">index futures prices</a>, Treasury bill and bond auctions, and economic series.</li>
+</ul>
+<p>The <a href="fields.csv">field guide</a> gives the type, units, definition and coverage of each column. Open <a href="index.html">index.html</a> to search the files or explore a symbol and year. The <a href="reference/psx-price-limit-guide-v1.pdf">price-limit guide</a> accompanies the <a href="reference/psx-price-limit-schedule-v1.csv">17-period schedule</a>.</p>
+<p>Run <code>python verify.py</code> to check the files against <a href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/SHA256SUMS.txt">SHA256SUMS.txt</a>. The check uses the Python standard library.</p>
+</article></main><footer>PakMarkets V1 · Pakistan market data</footer></body></html>

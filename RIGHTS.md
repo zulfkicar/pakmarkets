@@ -1,19 +1,30 @@
-# Data sources and attribution
+# PakMarkets V1 · Sources and attribution
 
-Cite PakMarkets, the table title and ID, and the original provider. Describe any changes to the data.
-
-> Muhammad Zulfiqar Ali. *PakMarkets V1*. KIBOR rates by term (`core.sbp_kibor_fixing`). State Bank of Pakistan.
+Cite Muhammad Zulfiqar Ali, *PakMarkets V1*, the file you used and the relevant data provider. For example, a citation for the trading calendar is “Muhammad Zulfiqar Ali. PakMarkets V1. Trading calendar (psx_sessions). Pakistan Stock Exchange.”
 
 | Source | Coverage |
 |---|---|
-| KHistocks / Business Recorder | Share prices and index levels |
-| Pakistan Stock Exchange | Market reports, calendars, notices, index membership and futures open interest |
+| Pakistan Stock Exchange | Daily market summaries, trading calendar, company announcements, index constituents and futures reports |
+| KHistocks and Business Recorder | Historical share quotations and index levels |
+| Company reports and notices | Issuer results, distributions and corporate actions |
+| Historical price archives | Historical quotation comparisons and supplementary prices |
 | SCS Trade | Index levels |
-| Pakistan Mercantile Exchange | Commodity market reports |
-| State Bank of Pakistan | Interbank rates, government auctions and economic statistics |
+| Pakistan Mercantile Exchange | Commodity prices and contract reports |
+| State Bank of Pakistan | KIBOR, government auctions and economic data |
 
-The 96 PDF files are copies of reports and notices from the Pakistan Stock Exchange and company websites. The publishers and issuers retain their rights. The PakMarkets data licence does not cover these PDFs. The field guide includes `documents.csv` with original addresses, GitHub download links and checksums.
+## Historical share prices
 
-The [data licence](LICENSE-DATA.md) applies to the author’s original compilation, documentation and calculations. The source records remain subject to each provider’s terms. Retain the source credit when sharing data.
+The historical sources include the [KSE share price archive](https://www.kaggle.com/datasets/ghazanfarali/ksedataset), the [Ahmed market archive](https://www.kaggle.com/datasets/ranafarazahmed/psx-kse100-daily-prices) and the [IMSciences historical share-price collection](https://sites.google.com/site/imspeshawar/home/research-and-data/historical-share-prices-of-pakistan-stock-exchange-in-excel). The [PSX data portal](https://dps.psx.com.pk/) provides market reports and issuer notices.
 
-The [MIT licence](LICENSE) covers the original software. The included Source Sans Pro font files retain their [own licence](docs/FONT-LICENSE.md).
+## Terms
+
+The [dataset licence](LICENSE-DATA.md) covers the author's compilation, documentation, original calculations and other material to the extent of the author's rights. Source records remain subject to each provider's terms. The compilation licence does not grant additional permissions for third-party data. Some historical archives have research-specific terms.
+
+Keep source attribution with the data. The [MIT licence](LICENSE) applies to PakMarkets software. The chart library has its own [Chart.js licence](docs/reference/ChartJS-LICENSE.md).
+
+
+## Source documents and software
+
+The [document register](evidence/documents.csv) lists 96 company and exchange reports with original URLs, page counts and file checksums. Their publishers retain their rights. Consult the [PSX data services notice](https://www.psx.com.pk/psx/product-and-services/data-services-vending) and any provider-specific conditions before redistributing records or using them commercially.
+
+The [browser software and model notices](docs/ask/notices.txt) identify the third-party runtimes and optional SmolLM2 model. Model weights are served separately for in-browser use under Apache License 2.0. Output can be inaccurate.
