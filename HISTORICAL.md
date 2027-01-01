@@ -19,7 +19,7 @@ The regular V1 installer does not load this archive. Keep each file independent.
 | index-price-comparisons.csv | 97 | Targeted cross-checks of marks, quotation sheets and closing files for those instruments. Includes all direct disagreements. |
 | historical-identifier-candidates.csv | 5 | Secondary leads for one ordinary share and four rights. They supply no permanent ID or verified ISIN. |
 | issue-quotation-evidence.csv | 544 | Dated corroborating prices and instrument details for those five codes. No identifier is imputed on these dates. |
-| printed-futures-history.csv | 2,852 | Prior V1 counts by the earlier contract strings. The main download groups by restored labels. Do not combine the two histories. |
+| printed-futures-history.csv | 2,852 | Prior V1 counts by the earlier contract strings. The full archive groups by restored labels. Do not combine the two histories. |
 
 The five historical features are the one-session simple return, 20-session log return, sample standard deviation of 20 daily log returns, closing price relative to its 20-session average minus one and 20-session mean of close times volume. They follow V1 price breaks. Of the earlier rows, 405,140 have at least ten active days and 260,866 have all 21 active. The five measures have been independently recalculated from the quotations.
 

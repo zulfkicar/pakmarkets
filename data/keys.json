@@ -1,0 +1,103 @@
+{
+  "psx_daily": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_trades": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_references": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_adjusted": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_returns": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_indicators": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_actions": [
+    "event_id"
+  ],
+  "psx_estimated_limits": [
+    "symbol",
+    "trading_date"
+  ],
+  "psx_sessions": [
+    "trading_date"
+  ],
+  "psx_listings": [
+    "symbol",
+    "listing_date"
+  ],
+  "psx_payouts": [
+    "symbol",
+    "announcement_time",
+    "company_name"
+  ],
+  "index_levels_khistocks": [
+    "index_code",
+    "observation_date"
+  ],
+  "index_levels_scs": [
+    "index_code",
+    "observation_date"
+  ],
+  "index_members": [
+    "record_id"
+  ],
+  "index_summary": [
+    "index_name",
+    "snapshot_date"
+  ],
+  "psx_futures": [
+    "record_id"
+  ],
+  "psx_futures_indicators": [
+    "record_id"
+  ],
+  "pmex_daily": [
+    "quote_id"
+  ],
+  "pmex_indicators": [
+    "quote_id"
+  ],
+  "kibor": [
+    "observation_date",
+    "tenor_unit",
+    "tenor_quantity"
+  ],
+  "kibor_spreads": [
+    "observation_date"
+  ],
+  "sbp_bill_auctions": [
+    "observation_id"
+  ],
+  "sbp_bill_tenors": [
+    "observation_id"
+  ],
+  "sbp_bond_securities": [
+    "observation_id"
+  ],
+  "sbp_bond_tenors": [
+    "observation_id"
+  ],
+  "sbp_macro": [
+    "series_row_id"
+  ],
+  "sbp_macro_indicators": [
+    "series_row_id"
+  ],
+  "sbp_macro_releases": [
+    "series_id",
+    "period_start",
+    "issue_date"
+  ]
+}

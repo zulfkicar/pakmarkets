@@ -257,13 +257,622 @@ nav a:not(.brand){margin-left:24px}nav a.push{margin-left:auto}
  :focus-visible{outline-color:#f2c765}
 }
 
+/* Parquet downloads */
+#marketData{line-height:1.45;padding-bottom:64px;--tint:#f1f7fb;--accent:#006575;--panel:#fbfdff}
+#marketData h1,#marketData h2,#marketData p{margin:0}
+#marketData a{font-weight:600}
+#marketData .primary{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;gap:11px;line-height:1.2;font-weight:700;border-radius:4px;color:white;min-height:46px}
+.marketHeading{padding:36px 0 30px;display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:center}
+.marketHeading h1{font-size:clamp(32px,3.5vw,47px);line-height:1.12;letter-spacing:-1.1px;color:var(--primary)}
+#marketData .marketHeading p{max-width:61ch;color:var(--muted);font-size:18px;margin:10px 0 19px}
+.marketActions{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+.sampleQuote{background:var(--tint);border-left:4px solid var(--accent);padding:18px 24px 17px}
+.sampleQuote .row{justify-content:space-between;gap:4px 16px}
+.sampleQuote h2{font-size:18px;line-height:1.15}
+.sampleQuote .row span,.sampleQuote small,.tableMeta,.dataGet small,.dlGuide{color:var(--muted);font-size:15px}
+.sampleQuote dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 14px}
+.sampleQuote dt{color:var(--muted);font-size:15px}
+.sampleQuote dd{margin:0;font-size:clamp(18px,2vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.searchData{display:grid;grid-template-columns:minmax(240px,1fr) minmax(144px,228px) auto auto;align-items:end;gap:16px;padding:17px 0 21px;border-top:1px solid var(--line)}
+.searchData label{font-size:15px;font-weight:600}
+.searchData input,.searchData select{display:block;width:100%;height:42px;margin-top:5px;border:1px solid var(--muted);border-radius:3px;font-size:16px;font-weight:400;padding:8px 12px}
+.searchData output{height:42px;line-height:42px;min-width:120px;text-align:right;font-weight:600;white-space:nowrap}
+#marketData .searchData button{height:42px;padding-block:8px}
+#marketData .dataGroup h2{font-size:21px;font-weight:700;letter-spacing:-.15px;background:var(--tint);padding:9px 16px;border-left:4px solid var(--accent)}
+.dataGroup{margin-bottom:24px}
+.dataRow{position:relative;padding:0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.dataRow summary{list-style:none;min-height:79px;padding:15px 160px 15px 46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 142px;gap:12px;align-items:center;position:relative}
+.dataRow summary::-webkit-details-marker{display:none}
+.dataRow summary:before{position:absolute;content:"+";top:21px;left:16px;font:500 22px/1.4 Arial;color:var(--primary)}
+.dataRow details[open] summary:before{content:"−"}
+.dataRow summary:hover,.dataRow details[open]{background:var(--panel)}
+.dataRow summary:hover b{text-decoration:underline;text-underline-offset:3px}
+.dataRow b{font-size:18px;font-weight:600;color:var(--primary)}
+.dataRow small{display:block}
+.dataRow .dataID,.dataRow .stat{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dataRow .dataID{overflow-wrap:anywhere}
+.dataRow .stat{text-align:right;padding-right:12px}
+.dataRow .stat span{font-size:16px;color:var(--ink);font-weight:600;display:block}
+.dataGet{position:absolute;top:10px;right:12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center;min-width:130px;height:59px;flex-direction:column;line-height:1.05}
+.dataGet span{text-decoration:underline;text-underline-offset:3px}
+.dataGet small{font-weight:400;font-size:14px}
+.dataGet:hover{background:var(--tint)}
+.dataFields{padding:0 24px 24px 46px;overflow-wrap:anywhere}
+#marketData .dataFields p{max-width:94ch;margin:0 0 12px}
+.dataFields a{overflow-wrap:anywhere}
+.fieldList{display:grid;grid-template-columns:minmax(150px,1fr) minmax(100px,.85fr) 2.3fr;margin:16px 0;border-top:1px solid var(--line)}
+.fieldList>*{padding:9px 12px;border-bottom:1px solid var(--line)}
+.fieldList strong{background:var(--tint)}
+.fieldList code,.dataFields code{font:14px/1.5 Consolas,monospace}
+.fieldList span{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+.fieldList div,.dlGuide{line-height:1.5}
+.dlGuide{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+#marketData .dlGuide p{margin-top:8px}
+.fullIntro{padding:14px 0 18px;line-height:1.4}
+#marketData .blankData{padding:24px 0 48px}
+@media(max-width:1040px){
+ .marketHeading{gap:20px}.sampleQuote{padding:16px}.marketActions{gap:12px 16px}
+ .dataRow summary{grid-template-columns:minmax(0,1fr) 138px}.dataRow .tableMeta{display:none}
+}
+@media(max-width:840px){
+ .marketHeading{display:block;padding:24px 0}.sampleQuote{display:none}
+ .searchData{grid-template-columns:1fr auto auto;gap:11px}.searchData label:first-child{grid-column:1/-1}
+ .searchData output{min-width:auto}
+ .dataFields{padding:0 12px 20px 16px}
+}
+@media(max-width:600px){
+ #marketData .marketHeading p{font-size:16px}
+ .marketHeading h1{letter-spacing:-.5px}.marketActions{gap:14px 18px}
+ #marketData .marketActions .primary{width:100%}
+ .dataRow summary{display:block;padding:13px 99px 13px 26px}
+ .dataRow summary:before{top:11px;left:3px;font-size:19px}
+ .dataRow b{font-size:16px;line-height:1.25;display:block}
+ .dataRow .dataID{margin:3px 0;line-height:1.2}
+ .dataRow .stat{text-align:left;font-size:13px;padding:0}
+ .dataRow .stat span{display:inline;font-size:13px;font-weight:500}
+ .dataRow .stat span:after{content:" · "}
+ .dataGet{min-width:86px;right:0;top:12px;font-size:15px}
+ .dataGet small{font-size:13px}
+ .searchData{gap:8px;grid-template-columns:1fr auto}.searchData output{grid-column:1/-1;text-align:left;height:22px;line-height:22px}
+ .searchData select{width:100%}.searchData label{min-width:0}
+ .fieldList{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .fieldList strong:nth-child(3){display:none}
+ .fieldList div{grid-column:1/-1;padding-top:0}
+ .fieldList span{text-align:right}.fieldList code,.fieldList span{border:0}
+ .fieldList>*{padding:9px 4px}
+}
+@media(prefers-color-scheme:dark){
+ #marketData{--tint:#193044;--panel:#142330;--accent:#70d8da}
+}
+
 </style></head><body>
 <div id="edition"><div class="wrap">PakMarkets · Pakistani financial data · V1 · 2026-12-30 <span>Observation cutoff 30 Sep 2026 · <a href="#files">Downloads</a> · <a href="#methods/limits">Known limits</a></span></div></div>
-<header><nav class="wrap" aria-label="Primary"><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#07648d" d="M0 0h18L0 18zm40 40H22l18-18z"/><path fill="#1a4480" d="M0 22 22 0h18L0 40z"/><path fill="#00a6d2" d="M4 40 40 4v14L18 40z"/></svg>PakMarkets</a>
-<button id="menu" class="primary" aria-expanded="false">Menu</button><a class="push" href="#home">Catalogue</a><a href="#methods">Methods</a><a href="https://github.com/zulfkicar/pakmarkets">GitHub ↗</a><a href="#files">Downloads</a><form id="quick" hidden><input type="search" aria-label="Search all tables" placeholder="Find a table or field"><button class="primary" aria-label="Search"></button></form></nav></header>
+<header><nav class="wrap" aria-label="Primary"><a class="brand" href="#data"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#07648d" d="M0 0h18L0 18zm40 40H22l18-18z"/><path fill="#1a4480" d="M0 22 22 0h18L0 40z"/><path fill="#00a6d2" d="M4 40 40 4v14L18 40z"/></svg>PakMarkets</a>
+<button id="menu" class="primary" aria-expanded="false">Menu</button><a class="push" href="#data">Data tables</a><a href="#home">Full archive</a><a href="#methods">Methods</a><a href="https://github.com/zulfkicar/pakmarkets">GitHub ↗</a><a href="#files">Downloads</a><form id="quick" hidden><input type="search" aria-label="Search all tables" placeholder="Find a table or field"><button class="primary" aria-label="Search"></button></form></nav></header>
 <main>
+<section id="marketData" class="wrap" aria-label="Market data downloads">
+ <div class="marketHeading">
+  <div><h1>Pakistan market data</h1>
+   <p>28 Parquet tables of prices, returns, rates and economic data through 30 September 2026. Each file contains values, dates and the identifiers and units you need to use them.</p>
+   <div class="marketActions"><a class="primary" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-data.zip">↓ Download all 28 <span>612 MB</span></a><a href="https://github.com/zulfkicar/pakmarkets/blob/V1/data/README.md">Data guide</a><a href="#home">Full archive · 75 tables</a></div>
+  </div>
+  <aside class="sampleQuote" aria-label="Example from daily share prices">
+   <div class="row"><h2>HBL · 3 April 2025</h2><span>Daily prices in PKR</span></div>
+   <dl><div><dt>Open</dt><dd>153.48</dd></div><div><dt>High</dt><dd>154.90</dd></div><div><dt>Low</dt><dd>152.08</dd></div><div><dt>Close</dt><dd>153.70</dd></div></dl>
+   <div class="row"><small>Volume 1,200,284</small><a href="#data/psx_daily">View this table →</a></div>
+  </aside>
+ </div>
+ <div class="searchData" role="search" aria-label="Data tables">
+  <label>Find a table or column<input type="search" id="dataQuery" placeholder="Search prices, KIBOR, volume…" autocomplete="off"></label>
+  <label>Market<select id="dataTopic"><option value="">All markets</option><option>Stocks</option><option>Indices</option><option>Futures</option><option>Commodities</option><option>Interest rates</option><option>Government debt</option><option>Economy</option></select></label>
+  <button type="button" id="resetData">Reset</button>
+  <output id="dataCount" aria-live="polite">28 tables</output>
+ </div>
+ <div class="dlGuide">Open a table to see its columns, one example and the rules used to select rows.
+  <a href="price-limits/">17 price-limit regimes</a> · <a href="#methods/limits">Known limitations</a> · <a href="#files">Checksums and other downloads</a></div>
+ <p class="blankData" id="blankData" hidden>No matching tables. Try another search or <a href="#home">search the full archive</a>.</p>
+<section class="dataGroup"><h2>Stocks</h2>
+
+ <div class="dataRow" id="view-psx_daily" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Daily share prices</b><small class="dataID">psx_daily.parquet</small></span>
+    <span class="tableMeta">1998-06-30 – 2026-09-30</span>
+    <span class="stat"><span>3,629,228 rows</span>8 columns</span></summary>
+   <div class="dataFields">
+    <p>Daily prices and volume for 723 codes, including dates without trades. The 681 reviewed edits apply across this file and the separate reference prices. Missing prices and known placeholders are blank. A flat range may reflect a carried close. Averages require a positive price and volume.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;1998-06-30 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_daily_quotations">core.psx_daily_quotations</a>, <a href="#table/corrections.psx_source_corrections">corrections.psx_source_corrections</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>trading_date</code><span>2025-04-03</span><div>Date printed on the share quotation.</div><code>open</code><span>153.48</span><div>Opening price in PKR before adjustment. In early observations this often repeats the preceding close.</div><code>high</code><span>154.9</span><div>High in PKR before adjustment. A zero on a day without a trade can be filled from the closing quote. Inverted ranges are blank.</div><code>low</code><span>152.08</span><div>Low in PKR before adjustment. A zero on a day without a trade can be filled from the closing quote. Inverted ranges are blank.</div><code>close</code><span>153.7</span><div>Closing price in PKR before adjustment. A carried close can appear on a day without a trade.</div><code>volume</code><span>1200284</span><div>Shares traded in the units reported for the code. Zero means there was no recorded trade.</div><code>average_price</code><span>153.8</span><div>Reported average price in PKR on a day with a trade. Unavailable averages are blank.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>472a380358e196b357f14bba045971ca260876272f3e6d9b71a97cd6c86d35d7</code></p>
+    <a href="#data/psx_daily">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Daily share prices in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_daily.parquet"><span>↓ Parquet</span><small>42.7 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_trades" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Traded shares with complete prices</b><small class="dataID">psx_trades.parquet</small></span>
+    <span class="tableMeta">1998-06-30 – 2026-09-30</span>
+    <span class="stat"><span>1,703,557 rows</span>7 columns</span></summary>
+   <div class="dataFields">
+    <p>Daily open, high, low, close and positive volume for 696 codes. Both the open and the close must lie inside a positive range. This excludes real trades with incomplete or inconsistent prices, especially in early reports.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;1998-06-30 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_daily_quotations">core.psx_daily_quotations</a>, <a href="#table/corrections.psx_source_corrections">corrections.psx_source_corrections</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>trading_date</code><span>2025-04-03</span><div>Date printed on the share quotation.</div><code>open</code><span>153.48</span><div>Opening price in PKR before adjustment. In early observations this often repeats the preceding close.</div><code>high</code><span>154.9</span><div>High in PKR before adjustment.</div><code>low</code><span>152.08</span><div>Low in PKR before adjustment.</div><code>close</code><span>153.7</span><div>Closing price in PKR before adjustment.</div><code>volume</code><span>1200284</span><div>Positive volume reported for this code and date.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>8bcfffa3dd682fb05e7a803d6565f2b8b2d3001cfebb51e2b6bc8e51702a0552</code></p>
+    <a href="#data/psx_trades">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Traded shares with complete prices in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_trades.parquet"><span>↓ Parquet</span><small>23.5 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_references" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Reported reference prices</b><small class="dataID">psx_references.parquet</small></span>
+    <span class="tableMeta">2013-11-04 – 2026-09-30</span>
+    <span class="stat"><span>1,778,040 rows</span>3 columns</span></summary>
+   <div class="dataFields">
+    <p>Positive references from the provider and PSX closing summaries, including 1,517 recovered for 4–8 November 2013. Excludes inferences from openings, previous closes and inactive rates.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;2013-11-04 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_daily_quotations">core.psx_daily_quotations</a>, <a href="#table/corrections.psx_source_corrections">corrections.psx_source_corrections</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>trading_date</code><span>2025-04-03</span><div>Date printed on the share quotation.</div><code>reference_price</code><span>152.79</span><div>Positive reference price in PKR from the provider or a PSX closing summary, after reviewed edits. Inferred references are excluded.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>d7af91b91a7d1d9ece6fa8155962cd083325e70a6e135a8b54c7a7dd4601de16</code></p>
+    <a href="#data/psx_references">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Reported reference prices in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_references.parquet"><span>↓ Parquet</span><small>3.9 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_adjusted" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Adjusted share prices</b><small class="dataID">psx_adjusted.parquet</small></span>
+    <span class="tableMeta">2013-11-11 – 2026-09-30</span>
+    <span class="stat"><span>1,362,831 rows</span>16 columns</span></summary>
+   <div class="dataFields">
+    <p>Screened prices for 454 codes from 11 November 2013. Choose share, capital or distribution adjustment and compare levels within one adjustment segment. These prices follow the original V1 return calculation. Use the returns table to measure holding gains.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;2013-11-11 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/prices.adjusted_history">prices.adjusted_history</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>trading_date</code><span>2025-04-03</span><div>Date printed on the share quotation.</div><code>adjustment_segment</code><span>HBL:history:2007-08-06:2026-09-30:HBL:26</span><div>ID of a period in which each quotation connects to the one before it. A new period starts where the reference price changed without reviewed terms, at a price known to be false, and where reference prices start or stop. Reviewed factors extend across these boundaries.</div><code>open_share_adjusted</code><span>153.48</span><div>Share-adjusted open in PKR, using the V1 factor for changes in share units.</div><code>high_share_adjusted</code><span>154.9</span><div>Share-adjusted high in PKR, using the V1 factor for changes in share units.</div><code>low_share_adjusted</code><span>152.08</span><div>Share-adjusted low in PKR, using the V1 factor for changes in share units.</div><code>close_share_adjusted</code><span>153.7</span><div>Share-adjusted close in PKR, using the V1 factor for changes in share units.</div><code>open_capital_adjusted</code><span>153.48</span><div>Reported open in Pakistani rupees after adjusting for capital changes only.</div><code>high_capital_adjusted</code><span>154.9</span><div>Reported high in Pakistani rupees after adjusting for capital changes only. On days without a trade, a missing value is filled with the adjusted close.</div><code>low_capital_adjusted</code><span>152.08</span><div>Reported low in Pakistani rupees after adjusting for capital changes only. On days without a trade, a missing value is filled with the adjusted close.</div><code>close_capital_adjusted</code><span>153.7</span><div>Reported close in Pakistani rupees after adjusting for capital changes only.</div><code>open_distribution_adjusted</code><span>135.4733541</span><div>Reported open in Pakistani rupees after adjusting for capital changes and cash payouts.</div><code>high_distribution_adjusted</code><span>136.7267563</span><div>Reported high in Pakistani rupees after adjusting for capital changes and cash payouts. On days without a trade, a missing value is filled with the adjusted close.</div><code>low_distribution_adjusted</code><span>134.2376055</span><div>Reported low in Pakistani rupees after adjusting for capital changes and cash payouts. On days without a trade, a missing value is filled with the adjusted close.</div><code>close_distribution_adjusted</code><span>135.6675432</span><div>Reported close in Pakistani rupees after adjusting for capital changes and cash payouts.</div><code>adjusted_volume</code><span>1200284</span><div>Volume expressed in later share units including consolidations and reductions. Original units can vary.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>0d0022c024d751a5d101fe45e72dcb4acb71c25a86358efde93f967530249bd9</code></p>
+    <a href="#data/psx_adjusted">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Adjusted share prices in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_adjusted.parquet"><span>↓ Parquet</span><small>50.7 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_returns" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Returns between trades</b><small class="dataID">psx_returns.parquet</small></span>
+    <span class="tableMeta">2013-11-11 – 2026-09-30</span>
+    <span class="stat"><span>1,083,238 rows</span>4 columns</span></summary>
+   <div class="dataFields">
+    <p>Gross holding returns as fractions, including reviewed entitlements. Each interval uses the full V1 conservative return. It passes the reported-reference screen and crosses no unresolved notice. Both dates matter. A gap can span several months.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;2013-11-11 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/prices.adjusted_history">prices.adjusted_history</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>UBLPETF</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>previous_traded_date</code><span>2020-06-23</span><div>Starting trade date of the holding interval. It can fall before the first eligible return date.</div><code>trading_date</code><span>2020-06-25</span><div>Ending trade date of the holding interval.</div><code>gross_return</code><span>-0.01263111888</span><div>Change in holding value from the preceding trade through this trade, including reviewed entitlements and excluding unresolved notice intervals. Multiply by 100 for percent.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>255020cf1ece187faa56438814f551a02c081490d02c209bae973a2b78911af4</code></p>
+    <a href="#data/psx_returns">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Returns between trades in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_returns.parquet"><span>↓ Parquet</span><small>7.2 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_indicators" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Share indicators</b><small class="dataID">psx_indicators.parquet</small></span>
+    <span class="tableMeta">1998-06-30 – 2026-09-30</span>
+    <span class="stat"><span>3,629,228 rows</span>34 columns</span></summary>
+   <div class="dataFields">
+    <p>Thirty indicators plus weekday and month. The 78 corrected codes use their full recalculated histories. Calculations use the V1 inputs before display blanks are applied. Short histories, invalid ranges and undefined ratios leave gaps.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;1998-06-30 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/strict.psx_raw_feature_v1">strict.psx_raw_feature_v1</a>, <a href="#table/corrections.psx_corrected_features">corrections.psx_corrected_features</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Stock code printed in the report. A company can change its code, and another company may use it later.</div><code>trading_date</code><span>2025-04-29</span><div>Date printed on the share quotation.</div><code>return_1</code><span>0.01168658699</span><div>Change since the previous close as a fraction of that close. A value of 0.02 means a 2% rise. Blank at the start of a series.</div><code>log_return_1</code><span>0.01161882624</span><div>Natural log of the closing price divided by the previous close. Blank at the start of a series.</div><code>log_return_5</code><span>0.05511426729</span><div>Natural log of the closing price divided by the close 5 observations earlier. Blank until the series has enough observations.</div><code>log_return_20</code><span>-0.003472566962</span><div>Natural log of the closing price divided by the close 20 observations earlier. Blank until the series has enough observations.</div><code>log_return_60</code><span>—</span><div>Natural log of the closing price divided by the close 60 observations earlier. Blank until the series has enough observations.</div><code>sma_gap_5</code><span>0.04401929613</span><div>Closing price divided by the average of the last 5 closes, minus one. Blank until the series has enough observations.</div><code>sma_gap_20</code><span>0.01841175625</span><div>Closing price divided by the average of the last 20 closes, minus one. Blank until the series has enough observations.</div><code>sma_gap_60</code><span>—</span><div>Closing price divided by the average of the last 60 closes, minus one. Blank until the series has enough observations.</div><code>ema_gap_ratio</code><span>-0.01713835135</span><div>The 12-period exponential moving average divided by the 26-period average, minus one. Blank until the series has enough observations.</div><code>macd</code><span>-2.580873897</span><div>Difference between the 12-period and 26-period exponential moving averages of the close. Blank until the series has enough observations.</div><code>macd_signal_9</code><span>—</span><div>Exponential moving average of the last nine periods of the MACD trend indicator. Blank until the series has enough observations.</div><code>rsi_14</code><span>54.91093908</span><div>Relative strength index from 0 to 100, comparing recent gains and losses over 14 periods. Blank until the series has enough observations.</div><code>stochastic_k_14</code><span>84.74477958</span><div>Closing price as a percentage of the way from the lowest low to the highest high over 14 periods. On a day without a trade, the high and low count as equal to the close. Blank when the highest high equals the lowest low.</div><code>stochastic_d_3</code><span>72.95510406</span><div>Average of the last three stochastic K readings. Blank when one of the three is blank.</div><code>adx_14</code><span>21.92405002</span><div>Average directional index over 14 periods. Higher values indicate stronger trends in either direction. On a day without a trade, the high and low count as equal to the close.</div><code>volatility_20</code><span>0.0235327132</span><div>Sample standard deviation of the last 20 log returns. Blank until the series has enough observations.</div><code>downside_volatility_20</code><span>0.01479020733</span><div>Root mean square of the last 20 log returns after replacing gains with zero. Blank until the series has enough observations.</div><code>return_skew_60</code><span>—</span><div>Asymmetry of the last 60 returns. Positive values indicate a longer tail of gains. Blank until the series has enough observations. Also blank when all 60 returns are equal.</div><code>excess_kurtosis_60</code><span>—</span><div>How extreme the last 60 returns were compared with a normal distribution, which has a value of zero. Blank until the series has enough observations. Also blank when all 60 returns are equal.</div><code>drawdown_60</code><span>—</span><div>Closing price divided by the highest close in the last 60 observations, minus one. Blank until the series has enough observations.</div><code>true_range</code><span>4.4</span><div>Largest of the high minus low and the distances from the previous close to today’s high and low. On a day without a trade, the high and low count as equal to the close. Blank when a traded day has no high or low.</div><code>average_true_range_14</code><span>4.646280001</span><div>Average trading range using Wilder’s smoothing over 14 observations. On a day without a trade, the high and low count as equal to the close.</div><code>parkinson_volatility_20</code><span>0.02383208182</span><div>Volatility estimated from highs and lows over 20 periods using Parkinson’s method. Blank when one of the 20 days had no trade.</div><code>garman_klass_volatility_20</code><span>0.02494684466</span><div>Volatility estimated from opening, high, low and closing prices over 20 periods using the Garman–Klass method. Blank when one of the 20 days had no trade or when the open lies outside the day’s range.</div><code>close_position</code><span>0.6181818182</span><div>Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high.</div><code>estimated_turnover</code><span>530834276.4</span><div>Closing price times reported volume. This estimates the value traded. It is 0 on a day without a trade, even when the close is missing.</div><code>average_turnover_20</code><span>439198653.4</span><div>Average of closing price times volume over 20 observations. Days without a trade count as 0. Blank when a close is missing on one of the 20 days.</div><code>amihud_illiquidity_20</code><span>3.877943479e-11</span><div>Average absolute return per unit of estimated turnover over the traded days among the last 20 observations. Higher values suggest less liquidity. Blank with fewer than 10 traded days.</div><code>zero_volume_share_20</code><span>0</span><div>Fraction of the last 20 observations with zero reported volume. Blank until the series has enough observations.</div><code>unchanged_share_20</code><span>0</span><div>Fraction of the last 20 closes equal to the preceding close. Blank until the series has enough observations.</div><code>weekday</code><span>2</span><div>Day of the week from 1 for Monday to 7 for Sunday.</div><code>month</code><span>4</span><div>Calendar month from 1 for January to 12 for December.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>d940faa40678d7162b751ee80e1f4f8384e5808d2a260271e4e31e53c4d97a61</code></p>
+    <a href="#data/psx_indicators">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Share indicators in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_indicators.parquet"><span>↓ Parquet</span><small>387.9 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_actions" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Corporate action factors</b><small class="dataID">psx_actions.parquet</small></span>
+    <span class="tableMeta">2013-11-11 – 2026-09-30</span>
+    <span class="stat"><span>4,570 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>One row per reviewed event with its effective date, type and price and volume multipliers. Decimal factors are stored as double-precision numbers. Use the full archive for the original decimal strings and supporting documents.</p>
+    <p><strong>Key</strong> &nbsp;<code>event_id</code></p><p><strong>Dates</strong> &nbsp;2013-11-11 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/prices.event_factors">prices.event_factors</a>, <a href="#table/prices.action_examples">prices.action_examples</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>786</span><div>Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.</div><code>effective_date</code><span>2025-12-15</span><div>Date the adjustment takes effect. This is the day the exchange changed the reference price, or for SARC, SCL and UPFL the day the quotation fell. For JKSM on 29 September 2026 the exchange lowered the reference price one session later. The printed ex-date can be earlier.</div><code>event_id</code><span>786-20251215-rights</span><div>ID linking a reviewed corporate action to its adjustment factors, examples and supporting reports.</div><code>action_class</code><span>rights</span><div>Type of reviewed corporate action. A combined event can involve more than one entitlement.</div><code>capital_reference</code><span>12.23505588</span><div>Expected share price on the effective date after capital changes, before cash payouts. It starts from the last quotation before that date. For shares of another company paid out, only the distribution price changes.</div><code>distribution_reference</code><span>12.23505588</span><div>Expected share price after capital changes and cash payouts. It normally equals the reference price of the effective date. For UPFL on 2 April 2021, SCL on 11 October 2017 and SARC on 21 October 2016 it equals the quotation of that day instead, because the exchange did not lower the reference price.</div><code>capital_factor</code><span>0.942608311</span><div>Multiplier for this event covering capital changes only.</div><code>distribution_factor</code><span>0.942608311</span><div>Multiplier for this event covering capital changes and cash payouts.</div><code>volume_factor</code><span>1</span><div>Volume multiplier for splits, bonus shares, consolidations and capital reductions. Rights subscriptions are excluded, also when a bonus falls on the same date.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>a0b6a745da7048d15a6999c8753019b328f9ef340a0dd2dc1a4487939eeead6f</code></p>
+    <a href="#data/psx_actions">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Corporate action factors in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_actions.parquet"><span>↓ Parquet</span><small>107.8 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_estimated_limits" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Estimated price limits</b><small class="dataID">psx_estimated_limits.parquet</small></span>
+    <span class="tableMeta">2013-11-04 – 2026-09-30</span>
+    <span class="stat"><span>1,682,913 rows</span>7 columns</span></summary>
+   <div class="dataFields">
+    <p>Modelled bands with a matching reported reference and a positive lower bound. The reference must lie inside the band. Minimum moves in this subset are PKR 1 each way and the tick is PKR 0.01. See the separate guide for all 17 regimes and the earlier estimates.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>trading_date</code></p><p><strong>Dates</strong> &nbsp;2013-11-04 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/diagnostic.psx_price_limit_observation_v1">diagnostic.psx_price_limit_observation_v1</a>, <a href="#table/core.psx_daily_quotations">core.psx_daily_quotations</a>, <a href="#table/corrections.psx_source_corrections">corrections.psx_source_corrections</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>HBL</span><div>Stock code printed in the report. A company can change its code, and another company may use it later.</div><code>trading_date</code><span>2025-04-03</span><div>Date printed on the share quotation.</div><code>reference_price</code><span>152.79</span><div>Positive reported reference price in PKR used for the modelled limits.</div><code>upper_limit</code><span>168.06</span><div>Estimated highest permitted price in Pakistani rupees.</div><code>lower_limit</code><span>137.52</span><div>Estimated lowest permitted price in Pakistani rupees.</div><code>up_limit_ratio</code><span>0.1</span><div>Upper limit as a fraction of the reference price before minimum moves and rounding.</div><code>down_limit_ratio</code><span>0.1</span><div>Lower limit as a fraction of the reference price before minimum moves and rounding.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>252f725b640a03db5e8fdab57728b6dda2c17ccd45ef25cc4e84695412741ace</code></p>
+    <a href="#data/psx_estimated_limits">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Estimated price limits in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_estimated_limits.parquet"><span>↓ Parquet</span><small>10.4 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_sessions" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Trading dates</b><small class="dataID">psx_sessions.parquet</small></span>
+    <span class="tableMeta">1998-06-30 – 2026-09-30</span>
+    <span class="stat"><span>6,984 rows</span>1 column</span></summary>
+   <div class="dataFields">
+    <p>Session dates from the V1 calendar, including seven dates traded despite a listed holiday and four sessions missing from the quotation archive. A session need not contain a quotation for any particular stock.</p>
+    <p><strong>Key</strong> &nbsp;<code>trading_date</code></p><p><strong>Dates</strong> &nbsp;1998-06-30 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_session_calendar">core.psx_session_calendar</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>trading_date</code><span>2026-09-30</span><div>Session date in Pakistan, including confirmed sessions missing from the quotation archive.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>723d03959acb30ab2e0ec1c8faa4002b6f8046ff19cc9fb208c80de13a354105</code></p>
+    <a href="#data/psx_sessions">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Trading dates in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_sessions.parquet"><span>↓ Parquet</span><small>16.6 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_listings" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Dated listings with stock codes</b><small class="dataID">psx_listings.parquet</small></span>
+    <span class="tableMeta">2018-02-13 – 2026-07-13</span>
+    <span class="stat"><span>83 rows</span>4 columns</span></summary>
+   <div class="dataFields">
+    <p>Listings with both a code and an exact day. Many older entries have no symbol. The full register includes all 501 records, including debt issues.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>listing_date</code></p><p><strong>Dates</strong> &nbsp;2018-02-13 – 2026-07-13</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_listing_record">core.psx_listing_record</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>AGP</span><div>Stock code printed in the report. A company can change its code, and another company may use it later.</div><code>listing_date</code><span>2018-03-05</span><div>Listing date where available.</div><code>company_name</code><span>AGP Limited</span><div>Company name as printed in the report.</div><code>category</code><span>Equity</span><div>Listing category in the archive.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>5491d141705a1335af8f2d5b6edf9ecf75e7fac7f984d41395457823da44ee43</code></p>
+    <a href="#data/psx_listings">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Dated listings with stock codes in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_listings.parquet"><span>↓ Parquet</span><small>2.7 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_payouts" data-category="Stocks" data-tags="PSX stocks shares equities equity">
+  <details>
+   <summary><span><b>Payout announcements</b><small class="dataID">psx_payouts.parquet</small></span>
+    <span class="tableMeta">2024-11-04 – 2026-08-13</span>
+    <span class="stat"><span>587 rows</span>7 columns</span></summary>
+   <div class="dataFields">
+    <p>Payout terms as printed, with company, sector and closure dates. Announcement times are instants stored in UTC. Convert to Asia/Karachi to read the local time. Several notices can concern one payment.</p>
+    <p><strong>Key</strong> &nbsp;<code>symbol</code>, <code>announcement_time</code>, <code>company_name</code></p><p><strong>Dates</strong> &nbsp;2024-11-04 – 2026-08-13</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_payout_event">core.psx_payout_event</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>symbol</code><span>786</span><div>Stock code printed in the report. A company can change its code, and another company may use it later.</div><code>announcement_time</code><span>2025-09-29T15:23:00+05:00</span><div>Timestamp of the announcement, stored as a UTC instant. Convert to Asia/Karachi for local time.</div><code>company_name</code><span>786 Investments Limited</span><div>Company or fund in the announcement. Spacing in the name of UBL Pakistan Enterprise ETF follows its other notices.</div><code>book_closure_start</code><span>2025-10-14</span><div>First day the company closes its shareholder register.</div><code>book_closure_end</code><span>2025-10-21</span><div>Last day of the book closure.</div><code>payout</code><span>33.33% (R)</span><div>Payout terms as printed, including any percentage and payment stage.</div><code>sector</code><span>INV. BANKS / INV. COS. / SECURITIES COS.</span><div>Industry sector named in the payout announcement.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>500ea6545b8321a9b044a57cb737f83b77cbc94ad4ae8548dce689dcd92a58ea</code></p>
+    <a href="#data/psx_payouts">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Payout announcements in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_payouts.parquet"><span>↓ Parquet</span><small>13.4 KB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Indices</h2>
+
+ <div class="dataRow" id="view-index_levels_khistocks" data-category="Indices" data-tags="PSX indexes KSE KMI 100">
+  <details>
+   <summary><span><b>KHistocks index levels</b><small class="dataID">index_levels_khistocks.parquet</small></span>
+    <span class="tableMeta">1998-06-30 – 2026-09-30</span>
+    <span class="stat"><span>40,819 rows</span>10 columns</span></summary>
+   <div class="dataFields">
+    <p>One positive close per index and date after excluding four off-session rows. Identical repeats collapse. Conflicting dates are omitted. High and low are blank if the close falls outside the range. Turnover is in the source units.</p>
+    <p><strong>Key</strong> &nbsp;<code>index_code</code>, <code>observation_date</code></p><p><strong>Dates</strong> &nbsp;1998-06-30 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/indices.khistocks_daily_levels">indices.khistocks_daily_levels</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>index_code</code><span>KSE100</span><div>Short code for the index.</div><code>observation_date</code><span>2026-09-01</span><div>Date shown for the index reading.</div><code>index_name</code><span>KSE100</span><div>Name of the index as published.</div><code>open</code><span>176975.68</span><div>Reported positive opening level in points. It can fall outside the reported range.</div><code>high</code><span>177800.28</span><div>Reported high in points when the range contains the close.</div><code>low</code><span>176375.01</span><div>Reported low in points when the range contains the close.</div><code>close</code><span>176466.99</span><div>Positive closing index level in points.</div><code>turnover</code><span>391912595</span><div>Turnover in the publisher’s units.</div><code>market_cap</code><span>4.98076e+12</span><div>Combined market value in the publisher’s units.</div><code>traded_value</code><span>2.108835856e+10</span><div>Value traded in the publisher’s units.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>d3e215372777b2b18c2c77ba089a4da8240d2eb6f82569b9e46b6740a0c32759</code></p>
+    <a href="#data/index_levels_khistocks">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download KHistocks index levels in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/index_levels_khistocks.parquet"><span>↓ Parquet</span><small>1.2 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-index_levels_scs" data-category="Indices" data-tags="PSX indexes KSE KMI 100">
+  <details>
+   <summary><span><b>SCS Trade index levels</b><small class="dataID">index_levels_scs.parquet</small></span>
+    <span class="tableMeta">2001-01-01 – 2026-09-30</span>
+    <span class="stat"><span>19,506 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>A second provider for four indices. Identical repeats collapse and conflicting dates are omitted. Positive closes are retained. Ranges that exclude the close are blank. Use the levels to compute changes over your chosen interval.</p>
+    <p><strong>Key</strong> &nbsp;<code>index_code</code>, <code>observation_date</code></p><p><strong>Dates</strong> &nbsp;2001-01-01 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/indices.scs_daily_levels">indices.scs_daily_levels</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>index_code</code><span>KSE100</span><div>Short code for the index.</div><code>observation_date</code><span>2026-09-01</span><div>Date shown for the index reading.</div><code>index_name</code><span>KSE 100</span><div>Name of the index as published.</div><code>open</code><span>177353.62</span><div>Reported positive opening level in points. It can fall outside the reported range.</div><code>high</code><span>177800.28</span><div>Reported high in points when the range contains the close.</div><code>low</code><span>176375</span><div>Reported low in points when the range contains the close.</div><code>close</code><span>176466.99</span><div>Positive closing index level in points.</div><code>activity</code><span>391912595</span><div>Activity figure printed with the index. Its unit may vary.</div><code>change_points</code><span>-508.68</span><div>Published change in index points.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>b22992cdf6c56ebc39e18037728aed8bc25014d14f787df518ab91f8b0a10012</code></p>
+    <a href="#data/index_levels_scs">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download SCS Trade index levels in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/index_levels_scs.parquet"><span>↓ Parquet</span><small>456.0 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-index_members" data-category="Indices" data-tags="PSX indexes KSE KMI 100">
+  <details>
+   <summary><span><b>Index constituents</b><small class="dataID">index_members.parquet</small></span>
+    <span class="tableMeta">2017-10-18 – 2026-09-30</span>
+    <span class="stat"><span>2,346,885 rows</span>13 columns</span></summary>
+   <div class="dataFields">
+    <p>Reported membership, shares, weights and market values. Link by record ID. One ISIN can appear under multiple codes. Four malformed identifiers, zero prices and weights outside 0–100% are blank. A report date need not be a trading session.</p>
+    <p><strong>Key</strong> &nbsp;<code>record_id</code></p><p><strong>Dates</strong> &nbsp;2017-10-18 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_index_constituent_observation">core.psx_index_constituent_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>record_id</code><span>2319007</span><div>Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.</div><code>snapshot_date</code><span>2026-09-01</span><div>Date of the index membership report. Membership may change between reports.</div><code>index_name</code><span>KSE-ALL-Shares</span><div>Name of the index as published.</div><code>isin</code><span>PK0085101019</span><div>Printed identifier in uppercase where the 12-character format is plausible. It can be shared by different instruments.</div><code>symbol</code><span>HBL</span><div>Stock code printed in the report. A company can change its code, and another company may use it later.</div><code>company_name</code><span>Habib Bank Limited</span><div>Company name as printed in the report.</div><code>price</code><span>315.72</span><div>Reported positive price in PKR. A missing or zero quote is blank.</div><code>index_weight_percent</code><span>2.34148272</span><div>Percentage weight as reported. Values outside 0–100 are blank. Zero weights can occur in an entire report.</div><code>free_float_shares</code><span>586741003</span><div>Shares available for public trading.</div><code>free_float_market_cap</code><span>1.852458695e+11</span><div>Market value of those publicly traded shares.</div><code>ordinary_shares</code><span>1466852508</span><div>Total ordinary shares shown in the report.</div><code>ordinary_shares_market_cap</code><span>4.631146738e+11</span><div>Market value of the ordinary shares.</div><code>volume</code><span>667279</span><div>Trading volume on the index sheet.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>76a552d2dd5881bcb8032de2ddb90c79e9c8cbce104a5bc71d4d636431c3943d</code></p>
+    <a href="#data/index_members">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Index constituents in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/index_members.parquet"><span>↓ Parquet</span><small>43.8 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-index_summary" data-category="Indices" data-tags="PSX indexes KSE KMI 100">
+  <details>
+   <summary><span><b>Index concentration</b><small class="dataID">index_summary.parquet</small></span>
+    <span class="tableMeta">2017-10-18 – 2026-09-30</span>
+    <span class="stat"><span>26,674 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>Observed snapshots whose reported weights sum to 95–105%. Includes breadth, concentration, the largest weights and total free float value. Empty and conflicting reports are omitted.</p>
+    <p><strong>Key</strong> &nbsp;<code>index_name</code>, <code>snapshot_date</code></p><p><strong>Dates</strong> &nbsp;2017-10-18 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/strict.psx_index_snapshot_aggregate_feature_v1">strict.psx_index_snapshot_aggregate_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>index_name</code><span>ACI</span><div>Name of the index as published.</div><code>snapshot_date</code><span>2022-09-02</span><div>Date of the index membership report. Membership may change between reports.</div><code>constituent_count</code><span>20</span><div>Number of member rows counted in this report.</div><code>total_weight_percent</code><span>99.99</span><div>Sum of all reported weights in percent.</div><code>weight_concentration</code><span>0.06709278789</span><div>Sum of squared weights after dividing each by the total. Higher values mean fewer companies dominate the index.</div><code>effective_members</code><span>14.90473166</span><div>One divided by weight concentration. This gives the size of an equally weighted index with the same concentration.</div><code>largest_weight_percent</code><span>11.08</span><div>Weight of the largest member in percent.</div><code>top_five_weight_percent</code><span>45.02</span><div>Combined weight of the five largest members in percent. For an index with fewer than five members this is the total weight.</div><code>total_free_float_value</code><span>2.318201308e+11</span><div>Combined market value of freely traded shares for members with a published value.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>6d90e6ed1194e40a432e9dfadc73f7a808ad20a8855dc394d56bec437f9947fb</code></p>
+    <a href="#data/index_summary">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Index concentration in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/index_summary.parquet"><span>↓ Parquet</span><small>876.1 KB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Futures</h2>
+
+ <div class="dataRow" id="view-psx_futures" data-category="Futures" data-tags="PSX OI derivatives">
+  <details>
+   <summary><span><b>Futures open interest</b><small class="dataID">psx_futures.parquet</small></span>
+    <span class="tableMeta">2005-08-10 – 2026-09-30</span>
+    <span class="stat"><span>347,306 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>Restored contract codes, open interest and free float by report date. Different rows can share a code and date. Use record ID to join the indicators. The 2,812 codes can recur over time.</p>
+    <p><strong>Key</strong> &nbsp;<code>record_id</code></p><p><strong>Dates</strong> &nbsp;2005-08-10 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.psx_futures_oi_observation">core.psx_futures_oi_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>record_id</code><span>1</span><div>Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.</div><code>request_date</code><span>2005-08-10</span><div>Date the futures report was requested. It may differ from the trading date.</div><code>contract_code</code><span>ACBL-AUG</span><div>Restored contract string, including recovered suffixes. The full archive also keeps each original printed label.</div><code>category</code><span>—</span><div>Category printed beside the futures code.</div><code>open_interest_contracts</code><span>1557</span><div>Number of contracts still open. For weekly reports up to April 2008 this is the count for the day of the report. Before 26 September 2005 the reports print shares, which are divided by 500.</div><code>open_interest_volume</code><span>778500</span><div>Number of shares represented by the open positions. For weekly reports from 26 September 2005 to April 2008 this is the contract count multiplied by 500.</div><code>open_interest_value</code><span>64275450</span><div>Value of the open positions in the report’s units. For weekly reports this is the amount for the day of the report.</div><code>free_float_volume</code><span>—</span><div>Number of shares available for public trading as reported.</div><code>free_float_percent</code><span>—</span><div>Percentage of the free float shown in the report.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>347d131ee0721f4affa37105b663c9cfb21f063ad47a806dab26df7573668915</code></p>
+    <a href="#data/psx_futures">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Futures open interest in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_futures.parquet"><span>↓ Parquet</span><small>5.5 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-psx_futures_indicators" data-category="Futures" data-tags="PSX OI derivatives">
+  <details>
+   <summary><span><b>Futures indicators</b><small class="dataID">psx_futures_indicators.parquet</small></span>
+    <span class="tableMeta">2005-08-10 – 2026-09-30</span>
+    <span class="stat"><span>347,306 rows</span>10 columns</span></summary>
+   <div class="dataFields">
+    <p>Changes, logarithms, volume per contract and contract rank by record ID. Changes use the previous available report. Two reports dated on closed days repeat a previous session.</p>
+    <p><strong>Key</strong> &nbsp;<code>record_id</code></p><p><strong>Dates</strong> &nbsp;2005-08-10 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/strict.psx_futures_oi_feature_v1">strict.psx_futures_oi_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>record_id</code><span>27</span><div>Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.</div><code>request_date</code><span>2005-08-11</span><div>Date the futures report was requested. It may differ from the trading date.</div><code>contract_code</code><span>ACBL-AUG</span><div>Contract code as printed, with the missing letters restored where the report cut it off. The exchange can reuse the same code for different expiry dates.</div><code>log_contracts</code><span>7.096721378</span><div>Natural log of one plus the number of open contracts.</div><code>contract_change</code><span>-350</span><div>Open contracts minus the count for this code on the previous available report. It is blank when the code is not on that report, or when more than one trading day between the two has no report. It is also blank for WTL-SEP on 5 September 2018, because it is not settled whether the repeated rows of 27 August to 4 September are one position or two.</div><code>contract_change_ratio</code><span>-0.2247912653</span><div>Change in open contracts divided by the count on the previous available report. It is blank when that count is zero or when contract_change is blank.</div><code>log_volume</code><span>13.31050298</span><div>Natural log of one plus open interest volume.</div><code>log_value</code><span>17.75441112</span><div>Natural log of one plus the value of open positions.</div><code>volume_per_contract</code><span>500</span><div>Open interest volume divided by the number of open contracts.</div><code>contract_rank</code><span>0.24</span><div>Rank by open contracts within the report, from 0 for lowest to 1 for highest. Ties share a rank. Rows without a count are left out. A repeated row counts once, except in the seven WTL-SEP pairs of 27 August to 4 September 2018, where both rows count.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>d5ab864a5e327930f495dbbbc403d6311227cb6571dc1ac187f07a4dfa808ef3</code></p>
+    <a href="#data/psx_futures_indicators">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Futures indicators in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_futures_indicators.parquet"><span>↓ Parquet</span><small>9.6 MB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Commodities</h2>
+
+ <div class="dataRow" id="view-pmex_daily" data-category="Commodities" data-tags="PMEX commodity gold">
+  <details>
+   <summary><span><b>PMEX quotations</b><small class="dataID">pmex_daily.parquet</small></span>
+    <span class="tableMeta">2007-12-24 – 2026-09-30</span>
+    <span class="stat"><span>646,412 rows</span>10 columns</span></summary>
+   <div class="dataFields">
+    <p>Use quote ID because contracts for different delivery months can share a code and posting date. All-zero inactive price blocks are blank. Other reported values, including unusual lows, remain. Reporting conventions change in late 2020.</p>
+    <p><strong>Key</strong> &nbsp;<code>quote_id</code></p><p><strong>Dates</strong> &nbsp;2007-12-24 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.pmex_source_post_date_eod">core.pmex_source_post_date_eod</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>quote_id</code><span>1</span><div>Number linking a PMEX price record to its indicators.</div><code>posted_date</code><span>2007-12-24</span><div>Date PMEX posted the report. Trading may have taken place on another date.</div><code>contract_code</code><span>GOLD</span><div>Contract code as printed. The exchange can reuse the same code for different expiry dates.</div><code>open</code><span>15945</span><div>Reported open in the contract’s price units. An all-zero inactive price block is blank.</div><code>high</code><span>16247</span><div>Reported high in the contract’s price units. An all-zero inactive price block is blank.</div><code>low</code><span>15945</span><div>Reported low in the contract’s price units. An all-zero inactive price block is blank.</div><code>close</code><span>16247</span><div>Reported close in the contract’s price units. An all-zero inactive price block is blank.</div><code>traded_volume</code><span>5</span><div>Number of units traded as reported. A blank means volume is unknown.</div><code>settlement_price</code><span>16247</span><div>Reported settlement price in the contract’s quoted units.</div><code>conversion_rate</code><span>—</span><div>Conversion figure reported for this contract. Check the contract terms for units.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>84b2e32938e438092b15f8b6e13eae4b0bd0b3b14f7593a324913e0f0f199459</code></p>
+    <a href="#data/pmex_daily">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download PMEX quotations in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/pmex_daily.parquet"><span>↓ Parquet</span><small>12.9 MB</small></a>
+ </div>
+ <div class="dataRow" id="view-pmex_indicators" data-category="Commodities" data-tags="PMEX commodity gold">
+  <details>
+   <summary><span><b>PMEX indicators</b><small class="dataID">pmex_indicators.parquet</small></span>
+    <span class="tableMeta">2007-12-24 – 2026-09-30</span>
+    <span class="stat"><span>646,412 rows</span>13 columns</span></summary>
+   <div class="dataFields">
+    <p>Returns, volatility, range, volume and settlement measures by quote ID. A repeated code can refer to distinct expiries. On some early inactive rows the one-period return uses the opening price as the prior settlement.</p>
+    <p><strong>Key</strong> &nbsp;<code>quote_id</code></p><p><strong>Dates</strong> &nbsp;2007-12-24 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/strict.pmex_reported_string_feature_v1">strict.pmex_reported_string_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>quote_id</code><span>4</span><div>Number linking a PMEX price record to its indicators.</div><code>posted_date</code><span>2007-12-26</span><div>Date PMEX posted the report. Trading may have taken place on another date.</div><code>contract_code</code><span>GOLD</span><div>Contract code as printed. The exchange can reuse the same code for different expiry dates.</div><code>log_return_1</code><span>0.01720813759</span><div>Natural log of the closing price divided by the previous close. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open, which is the previous settlement of that contract. It covers one settlement step. Traded rows of such codes are blank. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction.</div><code>log_return_5</code><span>—</span><div>Natural log of the closing price divided by the close 5 observations earlier.</div><code>log_return_20</code><span>—</span><div>Natural log of the closing price divided by the close 20 observations earlier.</div><code>volatility_20</code><span>—</span><div>Sample standard deviation of the last 20 log returns.</div><code>true_range</code><span>282</span><div>Largest of the high minus low and the distances from the previous close to today’s high and low. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open as the previous close. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction.</div><code>average_true_range_14</code><span>—</span><div>Average trading range using Wilder’s smoothing over 14 observations.</div><code>close_position</code><span>1</span><div>Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high.</div><code>log_volume</code><span>0</span><div>Natural log of one plus reported trading volume.</div><code>no_trade_share_20</code><span>—</span><div>Fraction of the last 20 observations without a trade. It is blank when the trading status of any of them is unknown.</div><code>settlement_gap_ratio</code><span>0</span><div>Settlement price divided by the closing price, minus one.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>b530890a491b976a8599c267fe11b559bdcf2a722e5107097c2622e968de109c</code></p>
+    <a href="#data/pmex_indicators">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download PMEX indicators in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/pmex_indicators.parquet"><span>↓ Parquet</span><small>10.1 MB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Interest rates</h2>
+
+ <div class="dataRow" id="view-kibor" data-category="Interest rates" data-tags="SBP KIBOR bank">
+  <details>
+   <summary><span><b>KIBOR by term</b><small class="dataID">kibor.parquet</small></span>
+    <span class="tableMeta">2005-07-02 – 2026-09-30</span>
+    <span class="stat"><span>45,052 rows</span>7 columns</span></summary>
+   <div class="dataFields">
+    <p>Bid, offer, midpoint and spread in the scale printed by the provider. One copy per term and date. Eight crossed quotations are excluded and 66 repeated rows are omitted. The full archive retains those source values.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_date</code>, <code>tenor_unit</code>, <code>tenor_quantity</code></p><p><strong>Dates</strong> &nbsp;2005-07-02 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_kibor_fixing">core.sbp_kibor_fixing</a>, <a href="#table/strict.sbp_kibor_row_feature_v1">strict.sbp_kibor_row_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_date</code><span>2026-09-30</span><div>Date printed on the KIBOR report.</div><code>tenor_quantity</code><span>3</span><div>Length of the borrowing period in the units shown in tenor_unit.</div><code>tenor_unit</code><span>month</span><div>Unit of the borrowing period, such as a week, month or year.</div><code>bid</code><span>11.6</span><div>Rate at which banks bid to borrow for this term, as published.</div><code>offer</code><span>11.85</span><div>Rate at which banks offer to lend for this term, as published.</div><code>midpoint</code><span>11.725</span><div>Arithmetic mean of the bid and offer in the printed units.</div><code>bid_offer_spread</code><span>0.25</span><div>Offer less bid in the printed units.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>259463741b992abb533e78b15f2fcd1368df13a2f3d834672ca60427fa499984</code></p>
+    <a href="#data/kibor">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download KIBOR by term in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/kibor.parquet"><span>↓ Parquet</span><small>249.3 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-kibor_spreads" data-category="Interest rates" data-tags="SBP KIBOR bank">
+  <details>
+   <summary><span><b>KIBOR term spreads</b><small class="dataID">kibor_spreads.parquet</small></span>
+    <span class="tableMeta">2005-07-02 – 2026-09-30</span>
+    <span class="stat"><span>5,364 rows</span>3 columns</span></summary>
+   <div class="dataFields">
+    <p>Differences between midpoints on the same report date. One year counts as 12 months. A spread is blank if a required quote was excluded. The 12-month minus one-month spread is missing on two dates.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_date</code></p><p><strong>Dates</strong> &nbsp;2005-07-02 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_kibor_fixing">core.sbp_kibor_fixing</a>, <a href="#table/strict.sbp_kibor_row_feature_v1">strict.sbp_kibor_row_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_date</code><span>2026-09-30</span><div>Date printed on the KIBOR report.</div><code>spread_12m_1m</code><span>0.45</span><div>Twelve-month midpoint minus one-month midpoint, on the printed scale. A one-year rate counts as twelve months.</div><code>spread_3m_1w</code><span>0.045</span><div>Three-month midpoint minus one-week midpoint, on the printed scale.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>52e532ff97524e89231858f7dfa993bc23bfec44efd34105d2f8ec4e0b45ce61</code></p>
+    <a href="#data/kibor_spreads">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download KIBOR term spreads in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/kibor_spreads.parquet"><span>↓ Parquet</span><small>35.3 KB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Government debt</h2>
+
+ <div class="dataRow" id="view-sbp_bill_auctions" data-category="Government debt" data-tags="SBP government securities T bills PIB bond">
+  <details>
+   <summary><span><b>Treasury bill auctions</b><small class="dataID">sbp_bill_auctions.parquet</small></span>
+    <span class="tableMeta">1998-06-24 – 2026-09-30</span>
+    <span class="stat"><span>734 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>Auction proceeds and weighted average yields by term. Uses verified event dates. Each observation is a summary, so its proceeds should never be added to the detailed results.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_id</code></p><p><strong>Dates</strong> &nbsp;1998-06-24 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_government_auction_observation">core.sbp_government_auction_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_id</code><span>R1085</span><div>ID linking one row of auction results to its calculated measures.</div><code>event_id</code><span>A92</span><div>Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match.</div><code>auction_date</code><span>2026-05-13</span><div>Date of the linked auction, using the reviewed event date.</div><code>auction_number</code><span>724</span><div>Treasury bill auction number.</div><code>proceeds_pkr_m</code><span>915575.9507</span><div>Cash raised as shown in the auction report. 0 means that every bid was rejected. Amounts are in millions of Pakistani rupees.</div><code>weighted_average_yield_1_month</code><span>0.1132444735</span><div>Weighted average yield for the 1-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.</div><code>weighted_average_yield_3_month</code><span>0.1200796554</span><div>Weighted average yield for the 3-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.</div><code>weighted_average_yield_6_month</code><span>0.1227973869</span><div>Weighted average yield for the 6-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.</div><code>weighted_average_yield_12_month</code><span>0.1239452224</span><div>Weighted average yield for the 12-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>18e7cf21a47d9924f7ed314ec2d979ce7e9640766e385aaed78d25a4a376d9e1</code></p>
+    <a href="#data/sbp_bill_auctions">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Treasury bill auctions in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_bill_auctions.parquet"><span>↓ Parquet</span><small>25.4 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-sbp_bill_tenors" data-category="Government debt" data-tags="SBP government securities T bills PIB bond">
+  <details>
+   <summary><span><b>Treasury bill results by term</b><small class="dataID">sbp_bill_tenors.parquet</small></span>
+    <span class="tableMeta">2014-07-09 – 2026-09-30</span>
+    <span class="stat"><span>1,005 rows</span>22 columns</span></summary>
+   <div class="dataFields">
+    <p>Amounts, prices and yields for each maturity on a dated auction. A combined target repeats across tenors. Use target scope before adding figures. A rejected bid or the absence of bids can leave a yield blank.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_id</code></p><p><strong>Dates</strong> &nbsp;2014-07-09 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_government_auction_observation">core.sbp_government_auction_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_id</code><span>R10</span><div>ID linking one row of auction results to its calculated measures.</div><code>event_id</code><span>A413</span><div>Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match.</div><code>auction_date</code><span>2024-01-10</span><div>Date of the linked auction, using the reviewed event date.</div><code>auction_number</code><span>662</span><div>Treasury bill auction number.</div><code>isin</code><span>PK12T0901255</span><div>International Securities Identification Number printed in the report.</div><code>issue_date</code><span>2024-01-11</span><div>Date the government issued the security.</div><code>settlement_date</code><span>2024-01-11</span><div>Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date.</div><code>maturity_date</code><span>2025-01-09</span><div>Date the security is due for repayment. Six bond rows from May to July 2026 are corrected to 2031 and 2036, as in later reports of the same bonds. The source prints 1931 and 1936 there.</div><code>term_label</code><span>12-Month</span><div>Borrowing term as printed, including the original unit.</div><code>cutoff_price</code><span>82.7898</span><div>Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.</div><code>cutoff_yield</code><span>0.2084493593</span><div>Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it.</div><code>weighted_average_yield</code><span>0.2079253</span><div>Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.</div><code>noncompetitive_price</code><span>82.8257</span><div>Price applied to noncompetitive bids. Blank when no noncompetitive bids were accepted, and for all bonds.</div><code>offered_competitive_face_pkr_m</code><span>2109689.47</span><div>Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.</div><code>offered_competitive_proceeds_pkr_m</code><span>1743107.426</span><div>Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.</div><code>offered_noncompetitive_face_pkr_m</code><span>34812.21</span><div>Face value of submitted noncompetitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.</div><code>accepted_competitive_face_pkr_m</code><span>211080.36</span><div>Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_competitive_proceeds_pkr_m</code><span>174828.6671</span><div>Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_noncompetitive_face_pkr_m</code><span>34812.21</span><div>Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_noncompetitive_proceeds_pkr_m</code><span>28833.4566</span><div>Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>target_pkr_m</code><span>50000</span><div>Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.</div><code>target_scope</code><span>tenor_specific</span><div>Whether the target covers one term or all terms together. Count a shared target only once.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>3d5b434fa51fcede9b199d4807084b74b6b721ec891832e218a0b1d6c01f25a7</code></p>
+    <a href="#data/sbp_bill_tenors">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Treasury bill results by term in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_bill_tenors.parquet"><span>↓ Parquet</span><small>81.3 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-sbp_bond_securities" data-category="Government debt" data-tags="SBP government securities T bills PIB bond">
+  <details>
+   <summary><span><b>Investment bonds by security</b><small class="dataID">sbp_bond_securities.parquet</small></span>
+    <span class="tableMeta">2024-07-09 – 2026-09-18</span>
+    <span class="stat"><span>127 rows</span>25 columns</span></summary>
+   <div class="dataFields">
+    <p>Dated results by security, including issue, settlement and maturity dates, coupon, prices and accepted amounts. This report overlaps the bond term summary. The two sources can disagree.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_id</code></p><p><strong>Dates</strong> &nbsp;2024-07-09 – 2026-09-18</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_government_auction_observation">core.sbp_government_auction_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_id</code><span>R1007</span><div>ID linking one row of auction results to its calculated measures.</div><code>event_id</code><span>A243</span><div>Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match.</div><code>auction_date</code><span>2025-10-14</span><div>Date of the linked auction, using the reviewed event date.</div><code>isin</code><span>PK02Z1707279</span><div>International Securities Identification Number printed in the report.</div><code>issue_date</code><span>2025-07-17</span><div>Date the government issued the security.</div><code>settlement_date</code><span>2025-10-15</span><div>Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date.</div><code>maturity_date</code><span>2027-07-17</span><div>Date the security is due for repayment. Six bond rows from May to July 2026 are corrected to 2031 and 2036, as in later reports of the same bonds. The source prints 1931 and 1936 there.</div><code>tenor_months</code><span>24</span><div>Time to maturity in months, where the report gives a monthly term.</div><code>auction_type</code><span>Reopen</span><div>Whether the auction offers a new security or reopens an existing one.</div><code>coupon_structure</code><span>zero_coupon</span><div>How interest is paid, such as a fixed coupon or no coupon.</div><code>coupon_rate</code><span>0</span><div>Interest rate stated on the security, on the published scale.</div><code>cutoff_price</code><span>82.8465</span><div>Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.</div><code>cutoff_yield</code><span>0.1132924528</span><div>Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it.</div><code>weighted_average_yield</code><span>0.1132088556</span><div>Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.</div><code>offered_competitive_face_pkr_m</code><span>164100</span><div>Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.</div><code>offered_competitive_proceeds_pkr_m</code><span>135750.38</span><div>Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.</div><code>target_pkr_m</code><span>100000</span><div>Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.</div><code>accepted_competitive_face_pkr_m</code><span>12080</span><div>Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_competitive_proceeds_pkr_m</code><span>10009.1758</span><div>Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_noncompetitive_face_pkr_m</code><span>5473</span><div>Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>accepted_noncompetitive_proceeds_pkr_m</code><span>4534.786</span><div>Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>short_sale_accepted_face_pkr_m</code><span>0</span><div>Face value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.</div><code>short_sale_accepted_proceeds_pkr_m</code><span>0</span><div>Cash value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.</div><code>total_accepted_face_pkr_m</code><span>17553</span><div>Total face value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div><code>total_accepted_proceeds_pkr_m</code><span>14543.9618</span><div>Total cash value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>07fa6e0b0840b24736084910f9eeab07b640cc236fdf12078336a7f718fc2c03</code></p>
+    <a href="#data/sbp_bond_securities">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Investment bonds by security in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_bond_securities.parquet"><span>↓ Parquet</span><small>15.5 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-sbp_bond_tenors" data-category="Government debt" data-tags="SBP government securities T bills PIB bond">
+  <details>
+   <summary><span><b>Investment bonds by term</b><small class="dataID">sbp_bond_tenors.parquet</small></span>
+    <span class="tableMeta">2024-07-09 – 2026-09-18</span>
+    <span class="stat"><span>127 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>Reported term totals for bond events with established auction dates. Keep these separate from security-level figures. Of 127 paired records, 18 differ on weighted yield and one on accepted face value.</p>
+    <p><strong>Key</strong> &nbsp;<code>observation_id</code></p><p><strong>Dates</strong> &nbsp;2024-07-09 – 2026-09-18</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_government_auction_observation">core.sbp_government_auction_observation</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>observation_id</code><span>R1011</span><div>ID linking one row of auction results to its calculated measures.</div><code>event_id</code><span>A56</span><div>Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match.</div><code>auction_date</code><span>2025-09-05</span><div>Date of the linked auction, using the reviewed event date.</div><code>settlement_date</code><span>2025-09-08</span><div>Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date.</div><code>tenor_months</code><span>36</span><div>Time to maturity in months, where the report gives a monthly term.</div><code>coupon_structure</code><span>fixed_coupon</span><div>How interest is paid, such as a fixed coupon or no coupon.</div><code>coupon_rate</code><span>0.105</span><div>Interest rate stated on the security, on the published scale.</div><code>weighted_average_yield</code><span>0.1111139122</span><div>Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.</div><code>accepted_face_pkr_m</code><span>8145.4</span><div>Face value accepted for the reported entry. 0 means that nothing was accepted. Amounts are in millions of Pakistani rupees.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>b16f0724b996a98e1aa1d0b9f05f862d3901b5baaabc02efd9d0f398674a6bb2</code></p>
+    <a href="#data/sbp_bond_tenors">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Investment bonds by term in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_bond_tenors.parquet"><span>↓ Parquet</span><small>4.4 KB</small></a>
+ </div>
+</section>
+<section class="dataGroup"><h2>Economy</h2>
+
+ <div class="dataRow" id="view-sbp_macro" data-category="Economy" data-tags="SBP macro statistics">
+  <details>
+   <summary><span><b>Economic observations</b><small class="dataID">sbp_macro.parquet</small></span>
+    <span class="tableMeta">1969-06-01 – 2026-09-30</span>
+    <span class="stat"><span>9,897 rows</span>9 columns</span></summary>
+   <div class="dataFields">
+    <p>Reported values by series and period. Keep definition ID when joining across changes in units or frequency. Multiply by ten raised to the scale exponent for base units. Historical values may have been revised.</p>
+    <p><strong>Key</strong> &nbsp;<code>series_row_id</code></p><p><strong>Dates</strong> &nbsp;1969-06-01 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_macro_observation_snapshot">core.sbp_macro_observation_snapshot</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>series_row_id</code><span>1</span><div>Number linking an economic observation to its indicators.</div><code>series_id</code><span>PK_BROAD_MONEY_M2_PKR_M</span><div>Code for the economic series. The method or frequency may change over time.</div><code>definition_id</code><span>D7</span><div>Match this ID to the series definitions table to check the method, unit and frequency.</div><code>period_start</code><span>1969-06-01</span><div>First date covered by this observation.</div><code>period_end_exclusive</code><span>1969-06-02</span><div>First date after the period covered by this observation.</div><code>frequency</code><span>monthly</span><div>How often the series reports a value.</div><code>unit</code><span>PKR</span><div>Unit of measurement before applying the scale, such as PKR or USD.</div><code>scale_exponent</code><span>6</span><div>Multiply the reported value by 10 raised to this power. For example, 6 means millions.</div><code>value</code><span>18557</span><div>Figure for this period. Read it with the unit and scale exponent.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>a1c88aca21c0af299f82dadcc7bc8dbd762beb4e8bca532a54f10f78c2c5fed7</code></p>
+    <a href="#data/sbp_macro">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Economic observations in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_macro.parquet"><span>↓ Parquet</span><small>114.7 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-sbp_macro_indicators" data-category="Economy" data-tags="SBP macro statistics">
+  <details>
+   <summary><span><b>Economic indicators</b><small class="dataID">sbp_macro_indicators.parquet</small></span>
+    <span class="tableMeta">1969-06-01 – 2026-09-30</span>
+    <span class="stat"><span>9,897 rows</span>10 columns</span></summary>
+   <div class="dataFields">
+    <p>Changes, growth ratios, trailing standard deviations and standardised values. Join to observations by series row ID. Earlier observations may use different measurement definitions.</p>
+    <p><strong>Key</strong> &nbsp;<code>series_row_id</code></p><p><strong>Dates</strong> &nbsp;1969-06-01 – 2026-09-30</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/strict.sbp_macro_feature_v1">strict.sbp_macro_feature_v1</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>series_row_id</code><span>12</span><div>Number linking an economic observation to its indicators.</div><code>series_id</code><span>PK_BROAD_MONEY_M2_PKR_M</span><div>Code for the economic series. The method or frequency may change over time.</div><code>definition_id</code><span>D7</span><div>Match this ID to the series definitions table to check the method, unit and frequency.</div><code>period_start</code><span>1970-05-01</span><div>First date covered by this observation.</div><code>period_end_exclusive</code><span>1970-05-02</span><div>First date after the period covered by this observation.</div><code>days_since_previous</code><span>30</span><div>Calendar days since the preceding observation in the same series. Blank where a series starts or restarts.</div><code>value_change</code><span>288</span><div>Current value minus the previous value. Blank where a series starts or restarts.</div><code>change_ratio</code><span>0.01442452169</span><div>Change divided by the previous value. A value of 0.05 means a 5% rise. Blank when the previous value is zero or negative. Use value_change there.</div><code>z_score_12</code><span>1.081374901</span><div>Distance from the 12-observation average in standard deviations. The window does not cross a restart of the series.</div><code>standard_deviation_12</code><span>803.1442189</span><div>Sample standard deviation of the latest 12 values. The window does not cross a restart of the series.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>690b3ecdfde2c9bc9ad5df1fb5b4712a4e888317e1d0d3bea89dd4269b79d11b</code></p>
+    <a href="#data/sbp_macro_indicators">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Economic indicators in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_macro_indicators.parquet"><span>↓ Parquet</span><small>305.9 KB</small></a>
+ </div>
+ <div class="dataRow" id="view-sbp_macro_releases" data-category="Economy" data-tags="SBP macro statistics">
+  <details>
+   <summary><span><b>Monthly bulletin observations</b><small class="dataID">sbp_macro_releases.parquet</small></span>
+    <span class="tableMeta">2025-06-12 – 2026-07-10</span>
+    <span class="stat"><span>3,564 rows</span>8 columns</span></summary>
+   <div class="dataFields">
+    <p>Monthly values and the previous published value for each period, keyed by issue date. The issue date identifies the bulletin. It does not establish when every underlying figure was first available.</p>
+    <p><strong>Key</strong> &nbsp;<code>series_id</code>, <code>period_start</code>, <code>issue_date</code></p><p><strong>Dates</strong> &nbsp;2025-06-12 – 2026-07-10</p>
+    <p><strong>Source tables</strong> &nbsp;<a href="#table/core.sbp_macro_release_labelled_snapshot">core.sbp_macro_release_labelled_snapshot</a></p>
+    <div class="fieldList"><strong>Field</strong><strong>Example</strong><strong>Definition</strong><code>series_id</code><span>PK_BROAD_MONEY_M2_PKR_M</span><div>Code for the economic series. The method or frequency may change over time.</div><code>period_start</code><span>2025-01-01</span><div>First date covered by this observation.</div><code>period_end_exclusive</code><span>2025-02-01</span><div>First date after the period covered by this observation.</div><code>issue_date</code><span>2026-02-28</span><div>Date listed for this bulletin. It may differ from the publication date.</div><code>unit</code><span>PKR</span><div>Unit of measurement before applying the scale, such as PKR or USD.</div><code>scale_exponent</code><span>6</span><div>Multiply the reported value by 10 raised to this power. For example, 6 means millions.</div><code>value</code><span>35510556</span><div>Figure for this period. Read it with the unit and scale exponent.</div><code>previous_value</code><span>35510556</span><div>Value in the previous available bulletin for this same period. It equals the current value when the figure did not change. Blank for the first report.</div></div>
+    <p class="tableMeta">Example values are rounded for display. A dash means the source value is missing or was excluded.</p>
+    <p><strong>SHA-256</strong> &nbsp;<code>35928a9801afcc74aa1cd9059276f11351e5de6f375a23b547701f66e891c657</code></p>
+    <a href="#data/sbp_macro_releases">Link to this table</a>
+   </div>
+  </details>
+  <a class="dataGet" aria-label="Download Monthly bulletin observations in Parquet" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/sbp_macro_releases.parquet"><span>↓ Parquet</span><small>10.8 KB</small></a>
+ </div>
+</section>
+<div class="dlGuide"><p>Need the original records or the evidence behind a correction? <a href="#home">Browse the full archive</a> or <a href="#files">download the separate research samples</a>.</p>
+<p>When sharing these tables, cite the original provider and PakMarkets V1. <a href="https://github.com/zulfkicar/pakmarkets/blob/V1/RIGHTS.md">Sources and attribution</a></p></div>
+</section>
 <div id="home"><div id="searchBand">
-<h1>Search the catalogue</h1><p class="revision">Adjusted prices for <a href="#table/prices.adjusted_history">454 stock codes</a> · <a href="#methods/transform">How returns are measured</a> · <a href="price-limits/">PSX price-limit schedule</a> · <a href="#files">Research archive</a></p><form id="find"><input type="search" id="query" placeholder="Find a table or field" aria-label="Search catalogue"><button class="primary" aria-label="Search"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg><span>Search</span></button></form>
+<h1>Search the full archive</h1><div class="fullIntro">75 tables with original records, calculations and review fields. <a href="#data">Browse 28 data tables without review fields</a>.</div><p class="revision">Adjusted prices for <a href="#table/prices.adjusted_history">454 stock codes</a> · <a href="#methods/transform">How returns are measured</a> · <a href="price-limits/">PSX price-limit schedule</a> · <a href="#files">Research archive</a></p><form id="find"><input type="search" id="query" placeholder="Find a table or field" aria-label="Search catalogue"><button class="primary" aria-label="Search"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg><span>Search</span></button></form>
 <div id="sections" role="group" aria-label="Browse by section"><button data-section="">All tables</button><button data-section="market">Market data</button><button data-section="indicators">Calculated indicators</button><button data-section="reference">Reference data</button></div>
 <button id="filters" aria-expanded="false">Show filters</button>
 
@@ -634,19 +1243,53 @@ function preview(t){
 }
 const cautions={"core.psx_daily_quotations":["A zero volume day may carry the previous close. A filled high or low describes a flat range, not an observed trade.","Inspect \u003ccode>price_basis\u003c/code> and \u003ccode>reference_basis\u003c/code>. Older opening prices can repeat the previous close. Some delisted companies are missing.","Inspect the \u003ca href=\"#table/corrections.psx_source_corrections\">correction journal\u003c/a> for disputed observations and the \u003ca href=\"#files\">separate PSX averages\u003c/a> for additional coverage."],"prices.adjusted_history":["Returns for 454 codes can span months. Inspect \u003ccode>previous_traded_date\u003c/code>, \u003ccode>return_status\u003c/code> and \u003ccode>gross_return_segment\u003c/code>.","Of 1,601,542 returns, 518,080 use inferred references. Check the identity and original disclosures before interpreting an interval."],"prices.action_examples":["There are no dividend, bonus or rights factors before 11 November 2013. Some later entitlements lack factors. Check the evidence grade and the previous quotation."],"prices.event_factors":["There are no dividend, bonus or rights factors before 11 November 2013. Some later entitlements lack factors. Check the evidence grade and the previous quotation."],"prices.event_evidence":["Repeated citations can support one event. A quotation page may support a marker alone. Only the 96 listed PDFs have hosted downloads."],"core.psx_corporate_action_observation":["A sheet can repeat an earlier notice. Use \u003ccode>action_id\u003c/code> to join reports and \u003ccode>event_id\u003c/code> in the evidence table to count adjustments. An unknown announcement date stays blank.","The notice sheets stop on 24 July 2026. Some printed dates disagree. Check the date basis before using an ex-date."],"research.actions":["A sheet can repeat an earlier notice. Use \u003ccode>action_id\u003c/code> to join reports and \u003ccode>event_id\u003c/code> in the evidence table to count adjustments. An unknown announcement date stays blank.","The notice sheets stop on 24 July 2026. Some printed dates disagree. Check the date basis before using an ex-date."],"core.psx_action_factor_eligibility":["A sheet can repeat an earlier notice. Use \u003ccode>action_id\u003c/code> to join reports and \u003ccode>event_id\u003c/code> in the evidence table to count adjustments. An unknown announcement date stays blank.","The notice sheets stop on 24 July 2026. Some printed dates disagree. Check the date basis before using an ex-date."],"core.psx_futures_oi_observation":["The same code can recur across contracts. Use the report date and check duplicate records. An available workbook can contain no observations."],"core.psx_futures_oi_duplicate_row":["The same code can recur across contracts. Use the report date and check duplicate records. An available workbook can contain no observations."],"strict.psx_futures_oi_feature_v1":["The same code can recur across contracts. Use the report date and check duplicate records. An available workbook can contain no observations."],"core.pmex_source_post_date_eod":["Several delivery months can share one code. Some one-period returns use the opening quote. Range and volume reporting appears to change in late 2020."],"strict.pmex_reported_string_feature_v1":["Several delivery months can share one code. Some one-period returns use the opening quote. Range and volume reporting appears to change in late 2020."],"core.sbp_kibor_fixing":["Eight reports appear twice. Two bids on 22 December 2006 are misprinted and six other bids exceed the offer."],"strict.sbp_kibor_curve_feature_v1":["Eight reports appear twice. Two bids on 22 December 2006 are misprinted and six other bids exceed the offer."],"indices.khistocks_daily_levels":["Use \u003ccode>include_in_session_series\u003c/code> to exclude the four prints on Saturday 30 October 2010."],"indices.scs_daily_levels":["On 254 rows the reported percentage differs by over 0.01 percentage point from the change implied by the close and point change. Check the source fields before using returns."],"core.sbp_macro_release_labelled_snapshot":["The monthly foreign exchange average has a separate series ID from the daily rate. A bulletin date does not certify when traders saw the data."],"core.sbp_government_auction_observation":["Use \u003ccode>event_auction_date\u003c/code> for the linked auction. The original observations retain settlement labels for 495 and 608 and the conflicting detailed date for 546."],"core.psx_futures_oi_displayed_symbol_reuse":["The totals use the restored contract names. The displayed contract strings and the original code history remain available for comparison."],"core.psx_index_monthly_coverage":["August 2022 starts with an empty report on 1 August. The first constituent records are dated 2 August."],"core.psx_index_constituent_observation":["Weights are outside 95–105% on 60 dates. Missing free float can leave some ranks blank. A right and its parent may share an ISIN."],"strict.psx_index_snapshot_aggregate_feature_v1":["Weights are outside 95–105% on 60 dates. Missing free float can leave some ranks blank. A right and its parent may share an ISIN."],"strict.psx_raw_feature_v1":["These indicators use quoted prices. A closed day does not interrupt a window, but gaps and price discontinuities can. Use adjusted history for trade-to-trade returns including payouts."],"extension.psx_close_input_features":["These indicators use quoted prices. A closed day does not interrupt a window, but gaps and price discontinuities can. Use adjusted history for trade-to-trade returns including payouts."],"extension.psx_close_indicators":["These indicators use quoted prices. A closed day does not interrupt a window, but gaps and price discontinuities can. Use adjusted history for trade-to-trade returns including payouts."],"extension.psx_features_conservative":["These indicators use quoted prices. A closed day does not interrupt a window, but gaps and price discontinuities can. Use adjusted history for trade-to-trade returns including payouts."],"core.psx_observed_to_durable_mapping":["Every quoted code has a row. The 65 additions have no confirmed security ID. Check the dated index record and instrument class."],"core.psx_reset_reconciliation":["The review extends through 30 September 2026. Use \u003ccode>threshold_class\u003c/code> for the strict cutoff. A matching price alone cannot establish an entitlement."],"corrections.psx_source_corrections":["The 681 corrections apply to a copy. Flat inactive prices create no trades. Use \u003ccode>verification_method\u003c/code> to distinguish derived values."],"corrections.psx_corrected_features":["This is the full corrected history of 78 codes. Replace the corresponding indicator values by code and date to avoid double counting."]};
 const crumb='<a href="#home">← Return to search results</a>';
+const marketRows=[...document.querySelectorAll('#marketData .dataRow')];
+const rowTerms=marketRows.map(row=>terms(row.textContent+' '+row.dataset.tags).join(' '));
+function filterData(){
+ const wanted=terms($('dataQuery').value),group=$('dataTopic').value;
+ let count=0;
+ marketRows.forEach((row,i)=>{
+  row.hidden=!!((group&&row.dataset.category!==group)||!wanted.every(w=>rowTerms[i].includes(w)));
+  if(!row.hidden)count++;
+ });
+ document.querySelectorAll('#marketData .dataGroup').forEach(g=>{
+  g.hidden=!g.querySelector('.dataRow:not([hidden])');
+ });
+ $('dataCount').textContent=count===marketRows.length?count+' tables':count+' of '+marketRows.length+' tables';
+ $('blankData').hidden=count!==0;
+}
+function resetData(){
+ $('dataQuery').value='';$('dataTopic').value='';filterData();
+}
+$('dataQuery').oninput=filterData;
+$('dataTopic').onchange=filterData;
+$('resetData').onclick=()=>{resetData();$('dataQuery').focus()};
+function showData(hash){
+ const ref=hash.split('/')[1],row=ref&&$('view-'+ref);
+ if(row&&row.classList.contains('dataRow')){
+  resetData();
+  row.querySelector('details').open=true;
+  row.scrollIntoView({block:'start'});
+  row.querySelector('summary').focus({preventScroll:true});
+ }else filterData();
+}
+
 async function show(){
- const seq=++route,hash=location.hash.slice(1)||'home',panel=$('page');
+ const seq=++route,hash=location.hash.slice(1)||'data',panel=$('page');
  $('quick').hidden=!hash.startsWith('table/');
- $('home').hidden=hash!=='home';panel.hidden=hash==='home';
+ const dataRoute=hash==='data'||hash.startsWith('data/');
+ $('marketData').hidden=!dataRoute;
+ $('home').hidden=hash!=='home';panel.hidden=hash==='home'||dataRoute;
  for(const a of nav.querySelectorAll('a:not(.brand)'))a.classList.toggle('current',a.hash==='#'+(hash.startsWith('table/')?'home':hash.split('/')[0]));
  window.scrollTo(0,0);
+ if(dataRoute){showData(hash);return}
  if(hash==='home'){render();return}
  panel.innerHTML=crumb;
  if(hash==='files'){
- panel.innerHTML=crumb+'<h1>Download PakMarkets</h1><h2>Individual tables</h2><p>Each catalogue entry includes a preview, column definitions and a download link. Larger CSV files use gzip compression.</p><div class="row"><a class="primary get" href="#home">Browse tables</a><a class="get primary" href="'+release+'">See all files on GitHub ↗</a></div>'+
- '<h2>Download all 75 tables</h2><p>Requirements include Python 3.11 or later and 4 GB of free disk space. <a href="'+repo+'/archive/refs/tags/V1.zip">Download the project ZIP</a>, unzip it and open a terminal in the folder containing <code>download.py</code>.</p><pre>python download.py --output dataset</pre>'+
+ panel.innerHTML=crumb+'<h1>Download PakMarkets</h1><h2>Data tables</h2><p><a class="primary get" href="https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-data.zip">↓ Download all 28 tables · 612 MB</a> &nbsp; <a href="#data">Choose one Parquet file</a></p><p>With the V1 source code, install all 28 files or select a table by name.</p><pre>python download.py --data-only\npython download.py --data-only --table psx_daily</pre><p>SHA-256 of the data ZIP</p><code>fbb43be5b88902ad1c62042266ca706197303109ddd0fd95671e154e7cad99a5</code><h2>Full archive</h2><p>Each catalogue entry includes a preview, column definitions and a download link. Larger CSV files use gzip compression.</p><div class="row"><a class="primary get" href="#home">Browse tables</a><a class="get primary" href="'+release+'">See all files on GitHub ↗</a></div>'+
+ '<h2>Install all 75 tables</h2><p>Requirements include Python 3.11 or later and 4 GB of free disk space. <a href="'+repo+'/archive/refs/tags/V1.zip">Download the project ZIP</a>, unzip it and open a terminal in the folder containing <code>download.py</code>.</p><pre>python download.py --output dataset</pre>'+
  '<p>This revision downloads 1.55 GB and installs 1.87 GB. Use a fresh folder for a new revision. To resume, rerun the same command with the same folder.</p>'+
- '<p>Revision 2026-12-30 · SHA-256 of SHA256SUMS.txt</p><code>93fb77da43d19377905be056f3cdadf623117d49be069dde864dbb1d3c17af4c</code>'+
+ '<p>Revision 2026-12-30 · SHA-256 of SHA256SUMS.txt</p><code>c71bc1cf4fefaf2e9697f339a3b9647baaa7ed41f246f8a329571a4ee3db5feb</code>'+
  '<h2>Optional historical research</h2><p><a href="'+files+'pakmarkets-V1-historical-research.zip">Download the separate archive (24.8 MB)</a> or read the <a href="'+repo+'/blob/main/HISTORICAL.md">sample definitions</a>. The installer leaves this archive out. It includes 431,713 earlier feature rows, 349,519 next-session targets, 1,009,221 printed PSX weighted averages and separate quotation comparisons.</p><p>SHA-256 of the optional archive</p><code>5be934310a4cf6f96125cf789c32452f980d8575f21657b6ef21c7b44c60fad5</code>'+
  '<h2>PSX price-limit schedule</h2><p><a href="price-limits/">Look up the 17 reconstructed regimes</a> or <a href="price-limits/psx-price-limit-schedule-v1.csv" download>download the CSV</a>. This separate guide explains where V1 differs from historical notices.</p>'+
  '<h2>Source documents</h2><p><a href="#table/prices.event_evidence">Search 96 reports and notices</a>. Download these PDFs individually from GitHub.</p><h2>File guide and checksums</h2><ul class="links"><li><a href="'+files+'field-guide.zip">Table and column guide · '+size(asset(undefined).bytes)+'</a></li><li><a href="'+files+'downloads.json">File list for the download script</a></li><li><a href="'+files+'SHA256SUMS.txt">SHA-256 checksums for the release files</a></li><li><a href="'+repo+'">Project documentation</a></li></ul>'+

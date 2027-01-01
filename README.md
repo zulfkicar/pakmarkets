@@ -2,15 +2,40 @@
 
 PakMarkets brings together share prices, company notices, index members, futures, commodities, interest rates and economic statistics for Pakistan. Daily quotations cover **723 stock codes** from 30 June 1998 to 30 September 2026. **454 codes have adjusted prices**.
 
-[Browse the catalogue](https://zulfkicar.github.io/pakmarkets/) · [Download V1](https://github.com/zulfkicar/pakmarkets/releases/tag/V1) · [Field guide](https://github.com/zulfkicar/pakmarkets/releases/download/V1/field-guide.zip) · [Sources and methods](METHODS.md)
+**[Download 28 Parquet tables · 612 MB](https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-data.zip)** · [Search the tables](https://zulfkicar.github.io/pakmarkets/) · [Column guide](data/README.md) · [Full V1 release](https://github.com/zulfkicar/pakmarkets/releases/tag/V1)
 
-**V1 revision of 30 December 2026.** The main download contains 75 tables, 37,491,943 rows and 854 columns. This revision adds verified references and correction records, repairs return intervals and separates source dates from economic dates. The [review evidence](evidence/README.md) lists the changes, limitations and checks.
+## Start with the data
+
+The Parquet files contain dates, identifiers, values and the labels needed to read them. You can use the tables without filtering review flags. All 28 fit in one ZIP. You can also download a single table.
+
+| Download | Rows | Best for |
+|---|---:|---|
+| [Daily share prices](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_daily.parquet) | 3,629,228 | Prices and volume for 723 codes, including days without recorded trades |
+| [Complete traded prices](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_trades.parquet) | 1,703,557 | Positive volume and an opening and closing price inside the trading range |
+| [Reported references](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_references.parquet) | 1,778,040 | Positive reference prices from the provider and PSX |
+| [Adjusted prices](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_adjusted.parquet) | 1,362,831 | Historical comparisons within one adjustment segment |
+| [Returns between trades](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_returns.parquet) | 1,083,238 | Gross returns on screened intervals, with start and end dates |
+| [Share indicators](https://github.com/zulfkicar/pakmarkets/releases/download/V1/psx_indicators.parquet) | 3,629,228 | The V1 indicators with recalculated histories for 78 corrected codes |
+
+The [other tables](data/README.md#files) cover corporate actions, trading dates, indices, futures, commodities, interest rates, government debt and the economy. The [17-regime price-limit guide](https://zulfkicar.github.io/pakmarkets/price-limits/) includes a CSV and a two-page PDF.
+
+To use Python, get the [V1 source ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip). Run the following in the extracted folder. Omit `--table psx_daily` to get all 28 files.
+
+```sh
+python download.py --data-only --table psx_daily --output market-data
+```
+
+**Choose one calculation basis.** The daily price and indicator tables apply reviewed corrections. Adjusted prices and returns use the original V1 inputs and reviewed return screens. Earlier observations can include carried prices, repeated opening quotes or a later stock code. Read the [selection rules](data/README.md#choosing-a-series) before combining tables.
+
+## Full archive and evidence
+
+**V1 revision of 30 December 2026, published 1 January 2027.** The [full archive](https://zulfkicar.github.io/pakmarkets/#home) contains 75 tables, 37,491,943 rows and 854 columns. It preserves the source fields and audit history behind the Parquet downloads. This revision adds verified references and correction records, repairs return intervals and separates source dates from economic dates. See the [review evidence](evidence/README.md), [field guide](https://github.com/zulfkicar/pakmarkets/releases/download/V1/field-guide.zip) and [methods](METHODS.md).
 
 If you already have V1, keep your old files and checksums. Download the matching code and data into a **new folder**. The V1 name stays the same across revisions.
 
-**Optional historical research.** [Download the separate archive](https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-historical-research.zip) for earlier features and targets, exchange-weighted averages, dated price comparisons, estimated index membership, earlier futures labels, seven additional instruments in index reports and five provisional identifier leads. The main installer does not load it. [Read the sample definitions](HISTORICAL.md) before using the data.
+**Optional historical research.** [Download the separate archive](https://github.com/zulfkicar/pakmarkets/releases/download/V1/pakmarkets-V1-historical-research.zip) for earlier features and targets, exchange-weighted averages, dated price comparisons, estimated index membership, earlier futures labels, seven additional instruments in index reports and five provisional identifier leads. The full installer does not load it. [Read the sample definitions](HISTORICAL.md) before using the data.
 
-## Choose a table
+### Choose a full-archive table
 
 | Collection | Tables | Where to start |
 |---|---:|---|
@@ -35,9 +60,9 @@ For a corrected price study, start with `corrections.psx_source_corrections`. Th
 - **Notice dates have different meanings.** A sheet can repeat an earlier notice. Use `announcement_date` only where established. Coverage of the daily notice sheets ends on 24 July 2026.
 - **Market conventions change.** The meaning of several commodity fields appears to change in late 2020. The [methods guide](METHODS.md) covers this and remaining index, interest-rate and futures limitations.
 
-## Download the data
+## Install the full archive
 
-For one table, choose **Download** on its catalogue page. To install everything, [get the matching project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip), extract it and open a terminal in the folder containing `download.py`. Use Python 3.11 or newer. Allow 4 GB of free space for the 1.55 GB download, 1.87 GB of installed files and temporary copies.
+For one table, choose **Download** on its full-archive page. To install all 75, [get the matching project ZIP](https://github.com/zulfkicar/pakmarkets/archive/refs/tags/V1.zip), extract it and open a terminal in the folder containing `download.py`. Use Python 3.11 or newer. Allow 4 GB of free space for the 1.55 GB download, 1.87 GB of installed files and temporary copies.
 
 ```sh
 python download.py --output dataset
@@ -84,7 +109,7 @@ For the complete calculation check, run `python verify_series.py dataset` withou
 Muhammad Zulfiqar Ali. *PakMarkets V1*, revision of 30 December 2026. Cite the table ID, original provider, coverage dates, revision date and source commit. Record any changes and the SHA-256 of `SHA256SUMS.txt` for this revision.
 
 ```text
-93fb77da43d19377905be056f3cdadf623117d49be069dde864dbb1d3c17af4c
+c71bc1cf4fefaf2e9697f339a3b9647baaa7ed41f246f8a329571a4ee3db5feb
 ```
 
 The 29 December 2026 edition used checksum file SHA-256 `86ad1387276ecbed32feb9ddae67fa582d78452496a2737ff96cef5115752688`. An earlier V1 checksum file had SHA-256 `3697eb2641d51f0e764d6f2fc6044545d07e52eaeca7a9a48b48fc5afce1d121`. Keep checksums and copies of the files you used. A tag alone cannot recover a previous download.

@@ -1,0 +1,286 @@
+table,field,type,meaning
+psx_daily,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_daily,trading_date,DATE,Date printed on the share quotation.
+psx_daily,open,DOUBLE,Opening price in PKR before adjustment. In early observations this often repeats the preceding close.
+psx_daily,high,DOUBLE,High in PKR before adjustment. A zero on a day without a trade can be filled from the closing quote. Inverted ranges are blank.
+psx_daily,low,DOUBLE,Low in PKR before adjustment. A zero on a day without a trade can be filled from the closing quote. Inverted ranges are blank.
+psx_daily,close,DOUBLE,Closing price in PKR before adjustment. A carried close can appear on a day without a trade.
+psx_daily,volume,BIGINT,Shares traded in the units reported for the code. Zero means there was no recorded trade.
+psx_daily,average_price,DOUBLE,Reported average price in PKR on a day with a trade. Unavailable averages are blank.
+psx_trades,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_trades,trading_date,DATE,Date printed on the share quotation.
+psx_trades,open,DOUBLE,Opening price in PKR before adjustment. In early observations this often repeats the preceding close.
+psx_trades,high,DOUBLE,High in PKR before adjustment.
+psx_trades,low,DOUBLE,Low in PKR before adjustment.
+psx_trades,close,DOUBLE,Closing price in PKR before adjustment.
+psx_trades,volume,BIGINT,Positive volume reported for this code and date.
+psx_references,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_references,trading_date,DATE,Date printed on the share quotation.
+psx_references,reference_price,DOUBLE,"Positive reference price in PKR from the provider or a PSX closing summary, after reviewed edits. Inferred references are excluded."
+psx_adjusted,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_adjusted,trading_date,DATE,Date printed on the share quotation.
+psx_adjusted,adjustment_segment,VARCHAR,"ID of a period in which each quotation connects to the one before it. A new period starts where the reference price changed without reviewed terms, at a price known to be false, and where reference prices start or stop. Reviewed factors extend across these boundaries."
+psx_adjusted,open_share_adjusted,DOUBLE,"Share-adjusted open in PKR, using the V1 factor for changes in share units."
+psx_adjusted,high_share_adjusted,DOUBLE,"Share-adjusted high in PKR, using the V1 factor for changes in share units."
+psx_adjusted,low_share_adjusted,DOUBLE,"Share-adjusted low in PKR, using the V1 factor for changes in share units."
+psx_adjusted,close_share_adjusted,DOUBLE,"Share-adjusted close in PKR, using the V1 factor for changes in share units."
+psx_adjusted,open_capital_adjusted,DOUBLE,Reported open in Pakistani rupees after adjusting for capital changes only.
+psx_adjusted,high_capital_adjusted,DOUBLE,"Reported high in Pakistani rupees after adjusting for capital changes only. On days without a trade, a missing value is filled with the adjusted close."
+psx_adjusted,low_capital_adjusted,DOUBLE,"Reported low in Pakistani rupees after adjusting for capital changes only. On days without a trade, a missing value is filled with the adjusted close."
+psx_adjusted,close_capital_adjusted,DOUBLE,Reported close in Pakistani rupees after adjusting for capital changes only.
+psx_adjusted,open_distribution_adjusted,DOUBLE,Reported open in Pakistani rupees after adjusting for capital changes and cash payouts.
+psx_adjusted,high_distribution_adjusted,DOUBLE,"Reported high in Pakistani rupees after adjusting for capital changes and cash payouts. On days without a trade, a missing value is filled with the adjusted close."
+psx_adjusted,low_distribution_adjusted,DOUBLE,"Reported low in Pakistani rupees after adjusting for capital changes and cash payouts. On days without a trade, a missing value is filled with the adjusted close."
+psx_adjusted,close_distribution_adjusted,DOUBLE,Reported close in Pakistani rupees after adjusting for capital changes and cash payouts.
+psx_adjusted,adjusted_volume,DOUBLE,Volume expressed in later share units including consolidations and reductions. Original units can vary.
+psx_returns,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_returns,previous_traded_date,DATE,Starting trade date of the holding interval. It can fall before the first eligible return date.
+psx_returns,trading_date,DATE,Ending trade date of the holding interval.
+psx_returns,gross_return,DOUBLE,"Change in holding value from the preceding trade through this trade, including reviewed entitlements and excluding unresolved notice intervals. Multiply by 100 for percent."
+psx_indicators,symbol,VARCHAR,"Stock code printed in the report. A company can change its code, and another company may use it later."
+psx_indicators,trading_date,DATE,Date printed on the share quotation.
+psx_indicators,return_1,DOUBLE,Change since the previous close as a fraction of that close. A value of 0.02 means a 2% rise. Blank at the start of a series.
+psx_indicators,log_return_1,DOUBLE,Natural log of the closing price divided by the previous close. Blank at the start of a series.
+psx_indicators,log_return_5,DOUBLE,Natural log of the closing price divided by the close 5 observations earlier. Blank until the series has enough observations.
+psx_indicators,log_return_20,DOUBLE,Natural log of the closing price divided by the close 20 observations earlier. Blank until the series has enough observations.
+psx_indicators,log_return_60,DOUBLE,Natural log of the closing price divided by the close 60 observations earlier. Blank until the series has enough observations.
+psx_indicators,sma_gap_5,DOUBLE,"Closing price divided by the average of the last 5 closes, minus one. Blank until the series has enough observations."
+psx_indicators,sma_gap_20,DOUBLE,"Closing price divided by the average of the last 20 closes, minus one. Blank until the series has enough observations."
+psx_indicators,sma_gap_60,DOUBLE,"Closing price divided by the average of the last 60 closes, minus one. Blank until the series has enough observations."
+psx_indicators,ema_gap_ratio,DOUBLE,"The 12-period exponential moving average divided by the 26-period average, minus one. Blank until the series has enough observations."
+psx_indicators,macd,DOUBLE,Difference between the 12-period and 26-period exponential moving averages of the close. Blank until the series has enough observations.
+psx_indicators,macd_signal_9,DOUBLE,Exponential moving average of the last nine periods of the MACD trend indicator. Blank until the series has enough observations.
+psx_indicators,rsi_14,DOUBLE,"Relative strength index from 0 to 100, comparing recent gains and losses over 14 periods. Blank until the series has enough observations."
+psx_indicators,stochastic_k_14,DOUBLE,"Closing price as a percentage of the way from the lowest low to the highest high over 14 periods. On a day without a trade, the high and low count as equal to the close. Blank when the highest high equals the lowest low."
+psx_indicators,stochastic_d_3,DOUBLE,Average of the last three stochastic K readings. Blank when one of the three is blank.
+psx_indicators,adx_14,DOUBLE,"Average directional index over 14 periods. Higher values indicate stronger trends in either direction. On a day without a trade, the high and low count as equal to the close."
+psx_indicators,volatility_20,DOUBLE,Sample standard deviation of the last 20 log returns. Blank until the series has enough observations.
+psx_indicators,downside_volatility_20,DOUBLE,Root mean square of the last 20 log returns after replacing gains with zero. Blank until the series has enough observations.
+psx_indicators,return_skew_60,DOUBLE,Asymmetry of the last 60 returns. Positive values indicate a longer tail of gains. Blank until the series has enough observations. Also blank when all 60 returns are equal.
+psx_indicators,excess_kurtosis_60,DOUBLE,"How extreme the last 60 returns were compared with a normal distribution, which has a value of zero. Blank until the series has enough observations. Also blank when all 60 returns are equal."
+psx_indicators,drawdown_60,DOUBLE,"Closing price divided by the highest close in the last 60 observations, minus one. Blank until the series has enough observations."
+psx_indicators,true_range,DOUBLE,"Largest of the high minus low and the distances from the previous close to today’s high and low. On a day without a trade, the high and low count as equal to the close. Blank when a traded day has no high or low."
+psx_indicators,average_true_range_14,DOUBLE,"Average trading range using Wilder’s smoothing over 14 observations. On a day without a trade, the high and low count as equal to the close."
+psx_indicators,parkinson_volatility_20,DOUBLE,Volatility estimated from highs and lows over 20 periods using Parkinson’s method. Blank when one of the 20 days had no trade.
+psx_indicators,garman_klass_volatility_20,DOUBLE,"Volatility estimated from opening, high, low and closing prices over 20 periods using the Garman–Klass method. Blank when one of the 20 days had no trade or when the open lies outside the day’s range."
+psx_indicators,close_position,DOUBLE,"Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high."
+psx_indicators,estimated_turnover,DOUBLE,"Closing price times reported volume. This estimates the value traded. It is 0 on a day without a trade, even when the close is missing."
+psx_indicators,average_turnover_20,DOUBLE,Average of closing price times volume over 20 observations. Days without a trade count as 0. Blank when a close is missing on one of the 20 days.
+psx_indicators,amihud_illiquidity_20,DOUBLE,Average absolute return per unit of estimated turnover over the traded days among the last 20 observations. Higher values suggest less liquidity. Blank with fewer than 10 traded days.
+psx_indicators,zero_volume_share_20,DOUBLE,Fraction of the last 20 observations with zero reported volume. Blank until the series has enough observations.
+psx_indicators,unchanged_share_20,DOUBLE,Fraction of the last 20 closes equal to the preceding close. Blank until the series has enough observations.
+psx_indicators,weekday,DOUBLE,Day of the week from 1 for Monday to 7 for Sunday.
+psx_indicators,month,DOUBLE,Calendar month from 1 for January to 12 for December.
+psx_actions,symbol,VARCHAR,Provider lookup code. Historical labels may be retrospective. No permanent identity is implied.
+psx_actions,effective_date,DATE,"Date the adjustment takes effect. This is the day the exchange changed the reference price, or for SARC, SCL and UPFL the day the quotation fell. For JKSM on 29 September 2026 the exchange lowered the reference price one session later. The printed ex-date can be earlier."
+psx_actions,event_id,VARCHAR,"ID linking a reviewed corporate action to its adjustment factors, examples and supporting reports."
+psx_actions,action_class,VARCHAR,Type of reviewed corporate action. A combined event can involve more than one entitlement.
+psx_actions,capital_reference,DOUBLE,"Expected share price on the effective date after capital changes, before cash payouts. It starts from the last quotation before that date. For shares of another company paid out, only the distribution price changes."
+psx_actions,distribution_reference,DOUBLE,"Expected share price after capital changes and cash payouts. It normally equals the reference price of the effective date. For UPFL on 2 April 2021, SCL on 11 October 2017 and SARC on 21 October 2016 it equals the quotation of that day instead, because the exchange did not lower the reference price."
+psx_actions,capital_factor,DOUBLE,Multiplier for this event covering capital changes only.
+psx_actions,distribution_factor,DOUBLE,Multiplier for this event covering capital changes and cash payouts.
+psx_actions,volume_factor,DOUBLE,"Volume multiplier for splits, bonus shares, consolidations and capital reductions. Rights subscriptions are excluded, also when a bonus falls on the same date."
+psx_estimated_limits,symbol,VARCHAR,"Stock code printed in the report. A company can change its code, and another company may use it later."
+psx_estimated_limits,trading_date,DATE,Date printed on the share quotation.
+psx_estimated_limits,reference_price,DOUBLE,Positive reported reference price in PKR used for the modelled limits.
+psx_estimated_limits,upper_limit,DOUBLE,Estimated highest permitted price in Pakistani rupees.
+psx_estimated_limits,lower_limit,DOUBLE,Estimated lowest permitted price in Pakistani rupees.
+psx_estimated_limits,up_limit_ratio,DOUBLE,Upper limit as a fraction of the reference price before minimum moves and rounding.
+psx_estimated_limits,down_limit_ratio,DOUBLE,Lower limit as a fraction of the reference price before minimum moves and rounding.
+psx_sessions,trading_date,DATE,"Session date in Pakistan, including confirmed sessions missing from the quotation archive."
+psx_listings,symbol,VARCHAR,"Stock code printed in the report. A company can change its code, and another company may use it later."
+psx_listings,listing_date,DATE,Listing date where available.
+psx_listings,company_name,VARCHAR,Company name as printed in the report.
+psx_listings,category,VARCHAR,Listing category in the archive.
+psx_payouts,symbol,VARCHAR,"Stock code printed in the report. A company can change its code, and another company may use it later."
+psx_payouts,announcement_time,TIMESTAMP WITH TIME ZONE,"Timestamp of the announcement, stored as a UTC instant. Convert to Asia/Karachi for local time."
+psx_payouts,company_name,VARCHAR,Company or fund in the announcement. Spacing in the name of UBL Pakistan Enterprise ETF follows its other notices.
+psx_payouts,book_closure_start,DATE,First day the company closes its shareholder register.
+psx_payouts,book_closure_end,DATE,Last day of the book closure.
+psx_payouts,payout,VARCHAR,"Payout terms as printed, including any percentage and payment stage."
+psx_payouts,sector,VARCHAR,Industry sector named in the payout announcement.
+index_levels_khistocks,index_code,VARCHAR,Short code for the index.
+index_levels_khistocks,observation_date,DATE,Date shown for the index reading.
+index_levels_khistocks,index_name,VARCHAR,Name of the index as published.
+index_levels_khistocks,open,DOUBLE,Reported positive opening level in points. It can fall outside the reported range.
+index_levels_khistocks,high,DOUBLE,Reported high in points when the range contains the close.
+index_levels_khistocks,low,DOUBLE,Reported low in points when the range contains the close.
+index_levels_khistocks,close,DOUBLE,Positive closing index level in points.
+index_levels_khistocks,turnover,DOUBLE,Turnover in the publisher’s units.
+index_levels_khistocks,market_cap,DOUBLE,Combined market value in the publisher’s units.
+index_levels_khistocks,traded_value,DOUBLE,Value traded in the publisher’s units.
+index_levels_scs,index_code,VARCHAR,Short code for the index.
+index_levels_scs,observation_date,DATE,Date shown for the index reading.
+index_levels_scs,index_name,VARCHAR,Name of the index as published.
+index_levels_scs,open,DOUBLE,Reported positive opening level in points. It can fall outside the reported range.
+index_levels_scs,high,DOUBLE,Reported high in points when the range contains the close.
+index_levels_scs,low,DOUBLE,Reported low in points when the range contains the close.
+index_levels_scs,close,DOUBLE,Positive closing index level in points.
+index_levels_scs,activity,DOUBLE,Activity figure printed with the index. Its unit may vary.
+index_levels_scs,change_points,DOUBLE,Published change in index points.
+index_members,record_id,INTEGER,Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.
+index_members,snapshot_date,DATE,Date of the index membership report. Membership may change between reports.
+index_members,index_name,VARCHAR,Name of the index as published.
+index_members,isin,VARCHAR,Printed identifier in uppercase where the 12-character format is plausible. It can be shared by different instruments.
+index_members,symbol,VARCHAR,"Stock code printed in the report. A company can change its code, and another company may use it later."
+index_members,company_name,VARCHAR,Company name as printed in the report.
+index_members,price,DOUBLE,Reported positive price in PKR. A missing or zero quote is blank.
+index_members,index_weight_percent,DOUBLE,Percentage weight as reported. Values outside 0–100 are blank. Zero weights can occur in an entire report.
+index_members,free_float_shares,BIGINT,Shares available for public trading.
+index_members,free_float_market_cap,DOUBLE,Market value of those publicly traded shares.
+index_members,ordinary_shares,BIGINT,Total ordinary shares shown in the report.
+index_members,ordinary_shares_market_cap,DOUBLE,Market value of the ordinary shares.
+index_members,volume,BIGINT,Trading volume on the index sheet.
+index_summary,index_name,VARCHAR,Name of the index as published.
+index_summary,snapshot_date,DATE,Date of the index membership report. Membership may change between reports.
+index_summary,constituent_count,INTEGER,Number of member rows counted in this report.
+index_summary,total_weight_percent,DOUBLE,Sum of all reported weights in percent.
+index_summary,weight_concentration,DOUBLE,Sum of squared weights after dividing each by the total. Higher values mean fewer companies dominate the index.
+index_summary,effective_members,DOUBLE,One divided by weight concentration. This gives the size of an equally weighted index with the same concentration.
+index_summary,largest_weight_percent,DOUBLE,Weight of the largest member in percent.
+index_summary,top_five_weight_percent,DOUBLE,Combined weight of the five largest members in percent. For an index with fewer than five members this is the total weight.
+index_summary,total_free_float_value,DOUBLE,Combined market value of freely traded shares for members with a published value.
+psx_futures,record_id,INTEGER,Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.
+psx_futures,request_date,DATE,Date the futures report was requested. It may differ from the trading date.
+psx_futures,contract_code,VARCHAR,"Restored contract string, including recovered suffixes. The full archive also keeps each original printed label."
+psx_futures,category,VARCHAR,Category printed beside the futures code.
+psx_futures,open_interest_contracts,BIGINT,"Number of contracts still open. For weekly reports up to April 2008 this is the count for the day of the report. Before 26 September 2005 the reports print shares, which are divided by 500."
+psx_futures,open_interest_volume,BIGINT,Number of shares represented by the open positions. For weekly reports from 26 September 2005 to April 2008 this is the contract count multiplied by 500.
+psx_futures,open_interest_value,BIGINT,Value of the open positions in the report’s units. For weekly reports this is the amount for the day of the report.
+psx_futures,free_float_volume,BIGINT,Number of shares available for public trading as reported.
+psx_futures,free_float_percent,DOUBLE,Percentage of the free float shown in the report.
+psx_futures_indicators,record_id,INTEGER,Match this number to the same row in the related market and indicator tables. Futures and index reports use separate numbering.
+psx_futures_indicators,request_date,DATE,Date the futures report was requested. It may differ from the trading date.
+psx_futures_indicators,contract_code,VARCHAR,"Contract code as printed, with the missing letters restored where the report cut it off. The exchange can reuse the same code for different expiry dates."
+psx_futures_indicators,log_contracts,DOUBLE,Natural log of one plus the number of open contracts.
+psx_futures_indicators,contract_change,DOUBLE,"Open contracts minus the count for this code on the previous available report. It is blank when the code is not on that report, or when more than one trading day between the two has no report. It is also blank for WTL-SEP on 5 September 2018, because it is not settled whether the repeated rows of 27 August to 4 September are one position or two."
+psx_futures_indicators,contract_change_ratio,DOUBLE,Change in open contracts divided by the count on the previous available report. It is blank when that count is zero or when contract_change is blank.
+psx_futures_indicators,log_volume,DOUBLE,Natural log of one plus open interest volume.
+psx_futures_indicators,log_value,DOUBLE,Natural log of one plus the value of open positions.
+psx_futures_indicators,volume_per_contract,DOUBLE,Open interest volume divided by the number of open contracts.
+psx_futures_indicators,contract_rank,DOUBLE,"Rank by open contracts within the report, from 0 for lowest to 1 for highest. Ties share a rank. Rows without a count are left out. A repeated row counts once, except in the seven WTL-SEP pairs of 27 August to 4 September 2018, where both rows count."
+pmex_daily,quote_id,INTEGER,Number linking a PMEX price record to its indicators.
+pmex_daily,posted_date,DATE,Date PMEX posted the report. Trading may have taken place on another date.
+pmex_daily,contract_code,VARCHAR,Contract code as printed. The exchange can reuse the same code for different expiry dates.
+pmex_daily,open,"DECIMAL(38,12)",Reported open in the contract’s price units. An all-zero inactive price block is blank.
+pmex_daily,high,"DECIMAL(38,12)",Reported high in the contract’s price units. An all-zero inactive price block is blank.
+pmex_daily,low,"DECIMAL(38,12)",Reported low in the contract’s price units. An all-zero inactive price block is blank.
+pmex_daily,close,"DECIMAL(38,12)",Reported close in the contract’s price units. An all-zero inactive price block is blank.
+pmex_daily,traded_volume,"DECIMAL(38,12)",Number of units traded as reported. A blank means volume is unknown.
+pmex_daily,settlement_price,"DECIMAL(38,12)",Reported settlement price in the contract’s quoted units.
+pmex_daily,conversion_rate,"DECIMAL(38,12)",Conversion figure reported for this contract. Check the contract terms for units.
+pmex_indicators,quote_id,INTEGER,Number linking a PMEX price record to its indicators.
+pmex_indicators,posted_date,DATE,Date PMEX posted the report. Trading may have taken place on another date.
+pmex_indicators,contract_code,VARCHAR,Contract code as printed. The exchange can reuse the same code for different expiry dates.
+pmex_indicators,log_return_1,DOUBLE,"Natural log of the closing price divided by the previous close. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open, which is the previous settlement of that contract. It covers one settlement step. Traded rows of such codes are blank. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction."
+pmex_indicators,log_return_5,DOUBLE,Natural log of the closing price divided by the close 5 observations earlier.
+pmex_indicators,log_return_20,DOUBLE,Natural log of the closing price divided by the close 20 observations earlier.
+pmex_indicators,volatility_20,DOUBLE,Sample standard deviation of the last 20 log returns.
+pmex_indicators,true_range,DOUBLE,"Largest of the high minus low and the distances from the previous close to today’s high and low. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open as the previous close. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction."
+pmex_indicators,average_true_range_14,DOUBLE,Average trading range using Wilder’s smoothing over 14 observations.
+pmex_indicators,close_position,DOUBLE,"Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high."
+pmex_indicators,log_volume,DOUBLE,Natural log of one plus reported trading volume.
+pmex_indicators,no_trade_share_20,DOUBLE,Fraction of the last 20 observations without a trade. It is blank when the trading status of any of them is unknown.
+pmex_indicators,settlement_gap_ratio,DOUBLE,"Settlement price divided by the closing price, minus one."
+kibor,observation_date,DATE,Date printed on the KIBOR report.
+kibor,tenor_quantity,INTEGER,Length of the borrowing period in the units shown in tenor_unit.
+kibor,tenor_unit,VARCHAR,"Unit of the borrowing period, such as a week, month or year."
+kibor,bid,"DECIMAL(18,8)","Rate at which banks bid to borrow for this term, as published."
+kibor,offer,"DECIMAL(18,8)","Rate at which banks offer to lend for this term, as published."
+kibor,midpoint,DOUBLE,Arithmetic mean of the bid and offer in the printed units.
+kibor,bid_offer_spread,DOUBLE,Offer less bid in the printed units.
+kibor_spreads,observation_date,DATE,Date printed on the KIBOR report.
+kibor_spreads,spread_12m_1m,DOUBLE,"Twelve-month midpoint minus one-month midpoint, on the printed scale. A one-year rate counts as twelve months."
+kibor_spreads,spread_3m_1w,DOUBLE,"Three-month midpoint minus one-week midpoint, on the printed scale."
+sbp_bill_auctions,observation_id,VARCHAR,ID linking one row of auction results to its calculated measures.
+sbp_bill_auctions,event_id,VARCHAR,"Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match."
+sbp_bill_auctions,auction_date,DATE,"Date of the linked auction, using the reviewed event date."
+sbp_bill_auctions,auction_number,BIGINT,Treasury bill auction number.
+sbp_bill_auctions,proceeds_pkr_m,DOUBLE,Cash raised as shown in the auction report. 0 means that every bid was rejected. Amounts are in millions of Pakistani rupees.
+sbp_bill_auctions,weighted_average_yield_1_month,DOUBLE,"Weighted average yield for the 1-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered."
+sbp_bill_auctions,weighted_average_yield_3_month,DOUBLE,"Weighted average yield for the 3-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered."
+sbp_bill_auctions,weighted_average_yield_6_month,DOUBLE,"Weighted average yield for the 6-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered."
+sbp_bill_auctions,weighted_average_yield_12_month,DOUBLE,"Weighted average yield for the 12-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered."
+sbp_bill_tenors,observation_id,VARCHAR,ID linking one row of auction results to its calculated measures.
+sbp_bill_tenors,event_id,VARCHAR,"Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match."
+sbp_bill_tenors,auction_date,DATE,"Date of the linked auction, using the reviewed event date."
+sbp_bill_tenors,auction_number,BIGINT,Treasury bill auction number.
+sbp_bill_tenors,isin,VARCHAR,International Securities Identification Number printed in the report.
+sbp_bill_tenors,issue_date,DATE,Date the government issued the security.
+sbp_bill_tenors,settlement_date,DATE,"Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date."
+sbp_bill_tenors,maturity_date,DATE,"Date the security is due for repayment. Six bond rows from May to July 2026 are corrected to 2031 and 2036, as in later reports of the same bonds. The source prints 1931 and 1936 there."
+sbp_bill_tenors,term_label,VARCHAR,"Borrowing term as printed, including the original unit."
+sbp_bill_tenors,cutoff_price,DOUBLE,Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.
+sbp_bill_tenors,cutoff_yield,DOUBLE,"Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it."
+sbp_bill_tenors,weighted_average_yield,DOUBLE,"Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted."
+sbp_bill_tenors,noncompetitive_price,DOUBLE,"Price applied to noncompetitive bids. Blank when no noncompetitive bids were accepted, and for all bonds."
+sbp_bill_tenors,offered_competitive_face_pkr_m,DOUBLE,Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,offered_competitive_proceeds_pkr_m,DOUBLE,Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,offered_noncompetitive_face_pkr_m,DOUBLE,Face value of submitted noncompetitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,accepted_competitive_face_pkr_m,DOUBLE,Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,accepted_competitive_proceeds_pkr_m,DOUBLE,Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,accepted_noncompetitive_face_pkr_m,DOUBLE,Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,accepted_noncompetitive_proceeds_pkr_m,DOUBLE,Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,target_pkr_m,DOUBLE,Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.
+sbp_bill_tenors,target_scope,VARCHAR,Whether the target covers one term or all terms together. Count a shared target only once.
+sbp_bond_securities,observation_id,VARCHAR,ID linking one row of auction results to its calculated measures.
+sbp_bond_securities,event_id,VARCHAR,"Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match."
+sbp_bond_securities,auction_date,DATE,"Date of the linked auction, using the reviewed event date."
+sbp_bond_securities,isin,VARCHAR,International Securities Identification Number printed in the report.
+sbp_bond_securities,issue_date,DATE,Date the government issued the security.
+sbp_bond_securities,settlement_date,DATE,"Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date."
+sbp_bond_securities,maturity_date,DATE,"Date the security is due for repayment. Six bond rows from May to July 2026 are corrected to 2031 and 2036, as in later reports of the same bonds. The source prints 1931 and 1936 there."
+sbp_bond_securities,tenor_months,BIGINT,"Time to maturity in months, where the report gives a monthly term."
+sbp_bond_securities,auction_type,VARCHAR,Whether the auction offers a new security or reopens an existing one.
+sbp_bond_securities,coupon_structure,VARCHAR,"How interest is paid, such as a fixed coupon or no coupon."
+sbp_bond_securities,coupon_rate,DOUBLE,"Interest rate stated on the security, on the published scale."
+sbp_bond_securities,cutoff_price,DOUBLE,Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.
+sbp_bond_securities,cutoff_yield,DOUBLE,"Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it."
+sbp_bond_securities,weighted_average_yield,DOUBLE,"Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted."
+sbp_bond_securities,offered_competitive_face_pkr_m,DOUBLE,Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,offered_competitive_proceeds_pkr_m,DOUBLE,Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,target_pkr_m,DOUBLE,Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,accepted_competitive_face_pkr_m,DOUBLE,Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,accepted_competitive_proceeds_pkr_m,DOUBLE,Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,accepted_noncompetitive_face_pkr_m,DOUBLE,Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,accepted_noncompetitive_proceeds_pkr_m,DOUBLE,Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,short_sale_accepted_face_pkr_m,DOUBLE,Face value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,short_sale_accepted_proceeds_pkr_m,DOUBLE,Cash value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,total_accepted_face_pkr_m,DOUBLE,Total face value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_securities,total_accepted_proceeds_pkr_m,DOUBLE,Total cash value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.
+sbp_bond_tenors,observation_id,VARCHAR,ID linking one row of auction results to its calculated measures.
+sbp_bond_tenors,event_id,VARCHAR,"Number linking an auction to its results, indicators and disputed figures. Some records have no confirmed match."
+sbp_bond_tenors,auction_date,DATE,"Date of the linked auction, using the reviewed event date."
+sbp_bond_tenors,settlement_date,DATE,"Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date."
+sbp_bond_tenors,tenor_months,BIGINT,"Time to maturity in months, where the report gives a monthly term."
+sbp_bond_tenors,coupon_structure,VARCHAR,"How interest is paid, such as a fixed coupon or no coupon."
+sbp_bond_tenors,coupon_rate,DOUBLE,"Interest rate stated on the security, on the published scale."
+sbp_bond_tenors,weighted_average_yield,DOUBLE,"Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted."
+sbp_bond_tenors,accepted_face_pkr_m,DOUBLE,Face value accepted for the reported entry. 0 means that nothing was accepted. Amounts are in millions of Pakistani rupees.
+sbp_macro,series_row_id,INTEGER,Number linking an economic observation to its indicators.
+sbp_macro,series_id,VARCHAR,Code for the economic series. The method or frequency may change over time.
+sbp_macro,definition_id,VARCHAR,"Match this ID to the series definitions table to check the method, unit and frequency."
+sbp_macro,period_start,DATE,First date covered by this observation.
+sbp_macro,period_end_exclusive,DATE,First date after the period covered by this observation.
+sbp_macro,frequency,VARCHAR,How often the series reports a value.
+sbp_macro,unit,VARCHAR,"Unit of measurement before applying the scale, such as PKR or USD."
+sbp_macro,scale_exponent,INTEGER,"Multiply the reported value by 10 raised to this power. For example, 6 means millions."
+sbp_macro,value,"DECIMAL(38,12)",Figure for this period. Read it with the unit and scale exponent.
+sbp_macro_indicators,series_row_id,INTEGER,Number linking an economic observation to its indicators.
+sbp_macro_indicators,series_id,VARCHAR,Code for the economic series. The method or frequency may change over time.
+sbp_macro_indicators,definition_id,VARCHAR,"Match this ID to the series definitions table to check the method, unit and frequency."
+sbp_macro_indicators,period_start,DATE,First date covered by this observation.
+sbp_macro_indicators,period_end_exclusive,DATE,First date after the period covered by this observation.
+sbp_macro_indicators,days_since_previous,INTEGER,Calendar days since the preceding observation in the same series. Blank where a series starts or restarts.
+sbp_macro_indicators,value_change,DOUBLE,Current value minus the previous value. Blank where a series starts or restarts.
+sbp_macro_indicators,change_ratio,DOUBLE,Change divided by the previous value. A value of 0.05 means a 5% rise. Blank when the previous value is zero or negative. Use value_change there.
+sbp_macro_indicators,z_score_12,DOUBLE,Distance from the 12-observation average in standard deviations. The window does not cross a restart of the series.
+sbp_macro_indicators,standard_deviation_12,DOUBLE,Sample standard deviation of the latest 12 values. The window does not cross a restart of the series.
+sbp_macro_releases,series_id,VARCHAR,Code for the economic series. The method or frequency may change over time.
+sbp_macro_releases,period_start,DATE,First date covered by this observation.
+sbp_macro_releases,period_end_exclusive,DATE,First date after the period covered by this observation.
+sbp_macro_releases,issue_date,DATE,Date listed for this bulletin. It may differ from the publication date.
+sbp_macro_releases,unit,VARCHAR,"Unit of measurement before applying the scale, such as PKR or USD."
+sbp_macro_releases,scale_exponent,BIGINT,"Multiply the reported value by 10 raised to this power. For example, 6 means millions."
+sbp_macro_releases,value,"DECIMAL(38,12)",Figure for this period. Read it with the unit and scale exponent.
+sbp_macro_releases,previous_value,"DECIMAL(38,12)",Value in the previous available bulletin for this same period. It equals the current value when the figure did not change. Blank for the first report.
