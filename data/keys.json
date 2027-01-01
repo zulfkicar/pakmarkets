@@ -1,37 +1,38 @@
 {
-  "psx_daily": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_trades": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_references": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_adjusted": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_returns": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_indicators": [
-    "symbol",
-    "trading_date"
-  ],
-  "psx_actions": [
-    "event_id"
-  ],
-  "psx_estimated_limits": [
+  "psx": [
     "symbol",
     "trading_date"
   ],
   "psx_sessions": [
     "trading_date"
+  ],
+  "psx_announcements": [
+    "company_name",
+    "announced_at"
+  ],
+  "psx_issuer_securities": [
+    "company_name",
+    "symbol"
+  ],
+  "psx_book_closures": [
+    "company_name",
+    "book_closure_start",
+    "book_closure_end"
+  ],
+  "psx_meetings": [
+    "company_name",
+    "meeting_date",
+    "meeting_time",
+    "location"
+  ],
+  "psx_entitlements": [
+    "company_name",
+    "book_closure_start",
+    "book_closure_end",
+    "ex_price_date",
+    "entitlement",
+    "amount",
+    "unit"
   ],
   "psx_listings": [
     "symbol",
@@ -42,11 +43,12 @@
     "announcement_time",
     "company_name"
   ],
-  "index_levels_khistocks": [
-    "index_code",
-    "observation_date"
+  "psx_other_quotes": [
+    "symbol",
+    "trading_date"
   ],
-  "index_levels_scs": [
+  "index_levels": [
+    "provider",
     "index_code",
     "observation_date"
   ],
@@ -57,25 +59,24 @@
     "index_name",
     "snapshot_date"
   ],
-  "psx_futures": [
-    "record_id"
-  ],
-  "psx_futures_indicators": [
-    "record_id"
-  ],
-  "pmex_daily": [
-    "quote_id"
-  ],
-  "pmex_indicators": [
-    "quote_id"
-  ],
   "kibor": [
     "observation_date",
     "tenor_unit",
     "tenor_quantity"
   ],
-  "kibor_spreads": [
-    "observation_date"
+  "pmex": [
+    "quote_id"
+  ],
+  "psx_futures": [
+    "record_id"
+  ],
+  "psx_index_futures": [
+    "contract_code",
+    "trading_date"
+  ],
+  "psx_debt": [
+    "symbol",
+    "trading_date"
   ],
   "sbp_bill_auctions": [
     "observation_id"
@@ -83,16 +84,10 @@
   "sbp_bill_tenors": [
     "observation_id"
   ],
-  "sbp_bond_securities": [
-    "observation_id"
-  ],
-  "sbp_bond_tenors": [
+  "sbp_bonds": [
     "observation_id"
   ],
   "sbp_macro": [
-    "series_row_id"
-  ],
-  "sbp_macro_indicators": [
     "series_row_id"
   ],
   "sbp_macro_releases": [

@@ -1,0 +1,16 @@
+{
+  "name": "pakmarkets-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@wllama/wllama": "4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

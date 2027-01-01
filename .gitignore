@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+web/node_modules/
+web/build/
+dataset/
+market-data/
+*.part
+*.tmp

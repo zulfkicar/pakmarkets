@@ -34,10 +34,15 @@ def test_public_keys():
 def test_catalogue():
     directory=Path(__file__).resolve().parents[1]
     manifest=json.loads((directory/'downloads.json').read_text())
-    db=json.JSONDecoder().raw_decode((directory/'docs/index.html').read_text(encoding='utf8').split(' db=',1)[1])[0]
-    assert manifest==db['assets']
-    assert len(db['tables'])==75
-    hashes={a.get('id'):a.get('content_sha256') for a in manifest}
-    for t in db['tables']:
-        assert hashes[t['id']]==t['sha256']
-        assert [f['column'] for f in db['fields'][t['id']]]==t['cols']
+    data=(directory/'docs/ask/data.js').read_text(encoding='utf8')
+    db=json.loads(data.removeprefix('globalThis.PakData=').strip().removesuffix(';'))
+    assert len(db['tables'])==23
+    assert db['total']==7_135_644
+    assert {a['id']:a['content_sha256'] for a in manifest}=={k:t['sha256']for k,t in db['tables'].items()}
+    for t in db['tables'].values():
+        assert len(t['fields'])==t['columns']
+        assert all(f['available']+f['missing']==t['rows'] for f in t['fields'])
+        assert len(t['blocks'])==(t['bytes']+db['blockBytes']-1)//db['blockBytes']
+    assert len(db['calendar'])==6984 and len(db['gaps'])==4
+    assert len({a[0] for a in db['annual']})==891
+    assert [sum(a[i] for a in db['annual']) for i in (2,3,4,5,9)]==[3614857,2059692,1556333,1580789,4292]

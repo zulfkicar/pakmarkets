@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PSX price limits from 2002 to 2026 · PakMarkets V1</title>
-<meta name="description" content="Look up the 17 historical price-limit regimes used by PakMarkets V1. Download the CSV, reproduce estimated bounds and check where the reconstruction differs from historical sources.">
+<meta name="description" content="Check historical price-limit estimates for PSX shares. Read the evidence and download the 17-period schedule.">
 <link rel="canonical" href="https://zulfkicar.github.io/pakmarkets/price-limits/">
 <style>
-:root{--navy:#162e51;--blue:#0b4778;--sea:#006f68;--text:#1b2837;--muted:#435b72;--bg:#fff;--panel:#f3f7fa;--line:#cbd9e4;--faint:#e5eef5;--selected:#e4f3ff;--hint:#fff6e5;--deep:#804108;--border:#bc6414;--okbg:#e0f5ef;--accent:#0064af;color-scheme:light;font-family:"Source Sans Pro Web","Segoe UI",Arial,sans-serif;color:var(--text);font-size:16px;font-variant-numeric:tabular-nums;line-height:1.52;scroll-padding-top:12px}
+:root{--navy:#113f38;--blue:#086554;--sea:#006f68;--text:#1b2837;--muted:#435b72;--bg:#fff;--panel:#f2f7f4;--line:#cbd9e4;--faint:#e5eef5;--selected:#e1f2e9;--hint:#fff6e5;--deep:#804108;--border:#bc6414;--okbg:#e0f5ef;--accent:#096653;color-scheme:light;font-family:"Source Sans Pro Web","Segoe UI",Arial,sans-serif;color:var(--text);font-size:16px;font-variant-numeric:tabular-nums;line-height:1.52;scroll-padding-top:12px}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--bg)}a,button{color:var(--blue);text-underline-offset:3px}a:hover,button:hover{text-decoration-thickness:2px}button,input{font:inherit;min-width:0;color:inherit}input{border-radius:4px;background:var(--bg);border:1px solid #768ca0;padding:7px 10px;min-height:42px;width:100%}summary,button{cursor:pointer}button:disabled{opacity:.5;cursor:auto}svg{display:block}button{background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;padding:0;color:var(--blue);font-weight:600}
 :focus-visible{outline:3px solid #2491ff;outline-offset:4px}
 .wrap{width:min(1160px,92%);margin:auto}
@@ -109,13 +109,13 @@ footer .bar a{font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="../" aria-label="PakMarkets catalogue"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#07648d" d="M0 0h18L0 18zm40 40H22l18-18z"/><path fill="#1a4480" d="M0 22 22 0h18L0 40z"/><path fill="#00a6d2" d="M4 40 40 4v14L18 40z"/></svg>PakMarkets</a>
-<div class="links"><a href="../#table/diagnostic.psx_price_limit_observation_v1">View the data table</a><a href="psx-price-limit-schedule-v1.csv" class="cta" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download CSV</a></div></div></header>
+<header><div class="wrap"><a class="brand" href="../index.html" aria-label="PakMarkets catalogue"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#07648d" d="M0 0h18L0 18zm40 40H22l18-18z"/><path fill="#1a4480" d="M0 22 22 0h18L0 40z"/><path fill="#00a6d2" d="M4 40 40 4v14L18 40z"/></svg>PakMarkets</a>
+<div class="links"><a href="../ask/index.html#table/psx">PSX fields</a><a href="psx-price-limit-schedule-v1.csv" class="cta" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download CSV</a></div></div></header>
 <main class="wrap">
 <section class="intro">
 <div class="eyebrow"><span class="paper">PakMarkets · </span>V1 &nbsp;·&nbsp; Historical guide &nbsp;·&nbsp; Equities</div>
 <h1>PSX price limits, 2002–2026</h1>
-<p class="lead">Look up the 17 regimes PakMarkets used to estimate upper and lower prices for individual shares. Use the date and reference price from the <a href="../#table/diagnostic.psx_price_limit_observation_v1">V1 price-limit table</a> to reproduce a row.</p>
+<p class="lead">Look up a date and reference price to estimate the range for a share. The <a href="../guide.html#s-10">daily data guide</a> explains which observations have calculated limits.</p>
 <nav aria-label="Guide"><a href="#schedule">All 17 regimes</a><a href="#method">Calculation</a><a href="#sources">Historical evidence</a><a href="#usage">Using the CSV</a><a href="psx-price-limit-guide-v1.pdf" download>Two-page PDF ↓</a></nav>
 <div class="caveat"><b>Historical estimates.</b> V1 uses different downside rates from documented rules in <a href="#early">regime 2</a> and <a href="#crisis">regime 4</a>. The first period is uncertain, and <a href="#floor">regime 6</a> simplifies the 2008 floor. Consult exchange notices for the rules applicable to a trade.</div>
 </section>
@@ -124,7 +124,7 @@ footer .bar a{font-weight:600}
 <h2>Look up a date</h2>
 <div class="inputs"><label><span>Trading date</span><input type="date" id="date" min="2002-01-02" max="2026-09-30" value="2024-06-10"></label>
 <label><span>Reference price (PKR)</span><input type="text" inputmode="decimal" autocomplete="off" id="ref" maxlength="13" value="139.71" aria-describedby="basis"></label></div>
-<div id="basis" class="sm">Enter the diagnostic table’s <code>reference_price</code> for that day. Leave it blank to see the rates alone.</div>
+<div id="basis" class="sm">Enter the day’s <code>reference_price</code> from <code>psx.parquet</code> to the nearest paisa. Leave the price blank to see the rates alone.</div>
 <div class="switcher"><span class="muted">Examples</span><button type="button" data-date="2024-06-10" data-price="139.71">FFC in 2024</button><button type="button" data-date="2008-06-24" data-price="100.00">2008 intervention</button><button type="button" data-date="2024-07-22" data-price="6.50">Minimum move</button></div>
 </div>
 <div class="result" aria-live="polite" aria-atomic="true">
@@ -137,7 +137,7 @@ footer .bar a{font-weight:600}
 </section>
 <noscript><p>The full schedule and examples are below. Enable JavaScript to use the date lookup.</p></noscript>
 <section id="schedule" class="section">
-<div class="section-top"><h2>Reconstructed schedule</h2><a href="psx-price-limit-schedule-v1.csv" download>Download all 17 rows (CSV) ↓</a></div>
+<div class="section-top"><h2>Historical schedule</h2><a href="psx-price-limit-schedule-v1.csv" download>Download all 17 rows (CSV) ↓</a></div>
 <p class="description">Both dates are inclusive. A tick is PKR 0.01. Subtract the downward move from the reference. Each minimum applies to the move in PKR, before rounding. <span class="no-print">Select a start date to try its rates.</span></p>
 <figure>
 <div class="chart-key"><span class="key"><i class="up"></i>Upward rate</span><span class="key"><i class="down"></i>Downward rate</span><span>Full bar = 10%</span><span>One tick = PKR 0.01</span></div>
@@ -147,11 +147,11 @@ footer .bar a{font-weight:600}
 <tbody>
 <tr id="r1" data-rates="2002-01-02 2002-07-01 75 75 100 100"><th scope="row">1</th><td class="period"><a href="#lookup" aria-label="Try regime 1 from 2 Jan 2002">2 Jan 2002</a> – 30 Jun 2002</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#early">Uncertain</a></td></tr>
 <tr id="r2" data-rates="2002-07-01 2005-04-26 75 75 150 100"><th scope="row">2</th><td class="period"><a href="#lookup" aria-label="Try regime 2 from 1 Jul 2002">1 Jul 2002</a> – 25 Apr 2005</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:75%"></i></span><strong>7.5%</strong></div></td><td class="money" data-label="Min rise">1.50</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#early">Source differs</a></td></tr>
-<tr id="r3" data-rates="2005-04-26 2008-06-24 50 50 100 100"><th scope="row">3</th><td class="period"><a href="#lookup" aria-label="Try regime 3 from 26 Apr 2005">26 Apr 2005</a> – 23 Jun 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#other">Reconstructed</a></td></tr>
+<tr id="r3" data-rates="2005-04-26 2008-06-24 50 50 100 100"><th scope="row">3</th><td class="period"><a href="#lookup" aria-label="Try regime 3 from 26 Apr 2005">26 Apr 2005</a> – 23 Jun 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#other">Historical</a></td></tr>
 <tr id="r4" data-rates="2008-06-24 2008-07-14 100 50 100 100"><th scope="row">4</th><td class="period"><a href="#lookup" aria-label="Try regime 4 from 24 Jun 2008">24 Jun 2008</a> – 13 Jul 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:100%"></i></span><strong>10%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence warnlink" href="#crisis">Source differs</a></td></tr>
-<tr id="r5" data-rates="2008-07-14 2008-08-28 50 50 100 100"><th scope="row">5</th><td class="period"><a href="#lookup" aria-label="Try regime 5 from 14 Jul 2008">14 Jul 2008</a> – 27 Aug 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#crisis">Reconstructed</a></td></tr>
+<tr id="r5" data-rates="2008-07-14 2008-08-28 50 50 100 100"><th scope="row">5</th><td class="period"><a href="#lookup" aria-label="Try regime 5 from 14 Jul 2008">14 Jul 2008</a> – 27 Aug 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#crisis">Historical</a></td></tr>
 <tr id="r6" data-rates="2008-08-28 2008-12-15 50 0 100 0"><th scope="row">6</th><td class="period"><a href="#lookup" aria-label="Try regime 6 from 28 Aug 2008">28 Aug 2008</a> – 14 Dec 2008</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:0%"></i></span><strong>0%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">0.00</td><td class="refnote"><a class="evidence warnlink" href="#floor">Floor proxy</a></td></tr>
-<tr id="r7" data-rates="2008-12-15 2020-01-20 50 50 100 100"><th scope="row">7</th><td class="period"><a href="#lookup" aria-label="Try regime 7 from 15 Dec 2008">15 Dec 2008</a> – 19 Jan 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#floor">Reconstructed</a></td></tr>
+<tr id="r7" data-rates="2008-12-15 2020-01-20 50 50 100 100"><th scope="row">7</th><td class="period"><a href="#lookup" aria-label="Try regime 7 from 15 Dec 2008">15 Dec 2008</a> – 19 Jan 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:50%"></i></span><strong>5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:50%"></i></span><strong>5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence" href="#floor">Historical</a></td></tr>
 <tr id="r8" data-rates="2020-01-20 2020-02-03 55 55 100 100"><th scope="row">8</th><td class="period"><a href="#lookup" aria-label="Try regime 8 from 20 Jan 2020">20 Jan 2020</a> – 2 Feb 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:55%"></i></span><strong>5.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:55%"></i></span><strong>5.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
 <tr id="r9" data-rates="2020-02-03 2020-02-17 60 60 100 100"><th scope="row">9</th><td class="period"><a href="#lookup" aria-label="Try regime 9 from 3 Feb 2020">3 Feb 2020</a> – 16 Feb 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:60%"></i></span><strong>6%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:60%"></i></span><strong>6%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
 <tr id="r10" data-rates="2020-02-17 2020-03-02 65 65 100 100"><th scope="row">10</th><td class="period"><a href="#lookup" aria-label="Try regime 10 from 17 Feb 2020">17 Feb 2020</a> – 1 Mar 2020</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:65%"></i></span><strong>6.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:65%"></i></span><strong>6.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
@@ -163,28 +163,28 @@ footer .bar a{font-weight:600}
 <tr id="r16" data-rates="2024-07-08 2024-07-22 95 95 100 100"><th scope="row">16</th><td class="period"><a href="#lookup" aria-label="Try regime 16 from 8 Jul 2024">8 Jul 2024</a> – 21 Jul 2024</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:95%"></i></span><strong>9.5%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:95%"></i></span><strong>9.5%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
 <tr id="r17" data-rates="2024-07-22 2026-10-01 100 100 100 100"><th scope="row">17</th><td class="period"><a href="#lookup" aria-label="Try regime 17 from 22 Jul 2024">22 Jul 2024</a> – 30 Sep 2026</td><td class="frac" data-label="Up"><div><span aria-hidden="true" class="track"><i class="up" style="width:100%"></i></span><strong>10%</strong></div></td><td class="frac" data-label="Down"><div><span aria-hidden="true" class="track"><i class="down" style="width:100%"></i></span><strong>10%</strong></div></td><td class="money" data-label="Min rise">1.00</td><td class="money" data-label="Min fall">1.00</td><td class="refnote"><a class="evidence ok" href="#steps">PSX notice</a></td></tr>
 </tbody></table></div>
-<figcaption>6,120 dates with quotations. V1 has 3,259,151 quote rows inside the schedule. Of those, 3,210,212 have both limits and 48,939 lack a usable reference. The 370,077 earlier rows have no assigned regime.</figcaption>
-<p class="paper imprints"><a href="https://zulfkicar.github.io/pakmarkets/price-limits/">PakMarkets · Interactive guide and CSV</a><span>V1 · 30 Dec 2026 &nbsp; / &nbsp; 1 of 2</span></p>
+<figcaption>There are 3,247,360 daily rows across 6,120 quotation dates inside the schedule. Of those, 1,686,582 have both estimated limits. A further 367,497 daily rows predate the schedule.</figcaption>
+<p class="paper imprints"><a href="https://zulfkicar.github.io/pakmarkets/price-limits/">PakMarkets · Interactive guide and CSV</a><span>V1 · PSX &nbsp; / &nbsp; 1 of 2</span></p>
 </figure>
 </section>
 <section class="section" id="method">
 <h2>Reproduce a limit</h2>
 <div class="formrow">
 <div><h3>Round the move down to a whole paisa</h3>
-<ol><li>Use <code>reference_price</code> from the diagnostic table. When the reference is missing, keep both estimates empty.</li>
+<ol><li>Use <code>reference_price</code> in <code>psx.parquet</code>, rounded to the nearest paisa. When the reference is missing, leave both estimates empty.</li>
 <li>For each direction, take the larger of the reference times its rate and the minimum rupee move.</li>
 <li>Round each move down to the nearest PKR 0.01. Add the upward move to the reference and subtract the downward move from it.</li></ol></div>
 <div class="math"><h3>FFC on 10 June 2024</h3>
 <p>The reported reference was PKR 139.71. Regime 14 applied 8.5% in each direction.</p>
 <p>139.71 × 0.085 = 11.87535. That exceeds the PKR 1 minimum. Rounding the move down gives <b>PKR 11.87</b>.</p>
 <p>139.71 − 11.87 = <b>127.84</b> lower<br>139.71 + 11.87 = <b>151.58</b> upper</p></div></div>
-<div class="caveat"><b>Low prices need care.</b> For a PKR 6.50 reference in regime 17, the PKR 1 minimum overrides a 65-paisa move. For references below the minimum, V1 can give a negative lower bound. The published table contains 153,427 such results. They are arithmetic outputs and cannot serve as executable prices.</div>
-<details><summary>How V1 chooses a reference price</summary>
-<p>The two price tables can have different reference prices. Use <code>reference_basis</code>, <code>reference_date</code> and <code>reference_gap_days</code> in <code>diagnostic.psx_price_limit_observation_v1</code>.</p>
-<ul><li>Before 6 May 2005 the calculation relies on an earlier usable close. This can miss a dividend, bonus or rights adjustment.</li>
-<li>From 6 May 2005 through 1 November 2013 some references are inferred from the open or an unchanged close on a day without trading. When permitted, V1 uses an earlier close if no better reference exists. On 4–8 November 2013, the PSX closing file supplies 1,517 verified references, including 178 under earlier ticker names. Other rows retain the fallback.</li>
-<li>From 11 November 2013 the calculation uses positive reported references. It leaves both estimates blank on the 217 rows with zero references.</li>
-<li>Across the full schedule there are 1,776,611 reported references, 605,641 inferred from the open, 446,198 inferred from an unchanged close, 1,517 from PSX closing files and 380,245 from previous closes. Some gaps exceed four calendar days. The actual V1 row takes precedence over a general assumption about dates.</li></ul>
+<div class="caveat"><b>Low prices need care.</b> For a PKR 6.50 reference in regime 17, the PKR 1 minimum overrides a 65-paisa move. If the lower result would be zero or negative, the data file leaves both bounds blank.</div>
+<details><summary>Which dates have estimates?</summary>
+<p>The daily file uses eligible references from 4 November 2013 onward. The 17-period schedule starts in 2002 for historical context. The calculator works throughout that schedule for an example reference, including dates when no security has a published price pair.</p>
+<p>Read <code>estimated_lower_limit</code> and <code>estimated_upper_limit</code> together. A blank pair can reflect a missing or ineligible reference or a nonpositive lower bound. Check the dated exchange notice before drawing a conclusion about a particular instrument.</p>
+
+
+
 </details></section>
 <section id="sources" class="section">
 <h2>Where V1 and the historical record differ</h2>
@@ -206,30 +206,30 @@ footer .bar a{font-weight:600}
 <details><summary>How strongly do the prices support the earlier downside rates?</summary>
 <p>For regime 2, take the 73,980 rows with positive volume, a positive close and a reference of at least PKR 20. Of these, 1,543 closes were within one paisa of a 5% decline. One was within a paisa of a 7.5% decline.</p>
 <p>For regime 4, take the corresponding 660 rows with a reference of at least PKR 100. There were 347 closes within a paisa of a 1% decline and none within a paisa of a 5% decline. The two reference thresholds keep the PKR 1 minimum from dominating either comparison.</p>
-<p>These counts compare the raw close with the reference times one minus the rate, before rounding. Earlier references can be inferred. A cluster of observed moves cannot determine which rule applied to every security.</p>
+<p>These counts compare the raw close with the reference times one minus the rate, before rounding. Historical examples can use hypothetical reference prices. A cluster of observed moves cannot determine which rule applied to every security.</p>
 </details>
 <details id="other"><summary>What do the other periods and evidence labels mean?</summary>
 <p>Regimes 3, 5 and 7 use symmetric 5% rates. The change on 26 April 2005 comes from observed prices. The dates in July and December 2008 also align with the committee’s chronology. The guide marks these periods as reconstructions. A notice match applies only to the specified schedule parameters. It does not verify every quote, exception or reference.</p>
 </details>
 </section>
 <section class="section" id="usage">
-<div class="section-top"><h2>Use the schedule with the data</h2><a href="../#table/diagnostic.psx_price_limit_observation_v1">Browse the 15 table fields ↗</a></div>
+<div class="section-top"><h2>Use the schedule with the data</h2><a href="../ask/index.html#field/psx/estimated_upper_limit">Check the field definition ↗</a></div>
 <p class="description">The <a href="psx-price-limit-schedule-v1.csv" download>companion CSV</a> stores fractions, so 0.075 means 7.5%. The start date is inclusive and the end date is exclusive. The last end date, 1 October 2026, only caps V1 coverage. It does not mark a confirmed rule change.</p>
-<p class="no-print">Save the CSV beside a folder called <code>dataset</code> containing the V1 download. This DuckDB query keeps earlier observations with a blank regime.</p>
-<pre><code>SELECT p.trading_date, p.symbol, s.regime_id, s.evidence_status,
-       p.reference_price, p.reference_basis, p.lower_limit, p.upper_limit
-FROM read_parquet('dataset/tables/diagnostic.psx_price_limit_observation_v1.parquet') p
-LEFT JOIN read_csv_auto('psx-price-limit-schedule-v1.csv') s
+<p class="no-print">Run this DuckDB query in the extracted PakMarkets folder. A left join retains dates before the first regime.</p>
+<pre><code>SELECT p.trading_date, p.symbol, s.regime_id, s.note,
+       p.reference_price, p.estimated_lower_limit, p.estimated_upper_limit
+FROM read_parquet('psx.parquet') p
+LEFT JOIN read_csv_auto('reference/psx-price-limit-schedule-v1.csv') s
   ON p.trading_date &gt;= s.from_inclusive
  AND p.trading_date &lt;  s.to_exclusive;</code></pre>
-<p class="sm">Validation covered all 3,629,228 rows and all five schedule parameters. For all 3,210,212 complete pairs, recalculation in integer paisa reproduced both V1 limits. This checks the published arithmetic and leaves the historical differences above open.</p>
-<details><summary>Version and file hashes</summary><p>This companion documents the PakMarkets V1 revision of 30 December 2026. It is published separately from the 75 tables. Use SHA-256 to identify the files.</p>
-<p>Schedule CSV<br><code>8334ef942c91950492224d78d55dd9d4626323811b5c8f7d84802175b5f2c173</code></p>
-<p>Price-limit Parquet<br><code>b1ef04881fc488bdd7fb9289b26f4bb91c6266871cdc41bff265f5055be37112</code></p></details>
+<p class="sm">The integer-paisa calculation matches all 1,686,582 published pairs. Historical rule uncertainties remain as described above.</p>
+<details><summary>File checksums</summary><p>Use SHA-256 to verify the two files.</p>
+<p>Schedule CSV<br><code>378e6dbe6a707cabf2a5015e9613d4f8f53c8f89ab611328f7b83524d3f8a871</code></p>
+<p>PSX daily data<br><code>332340b2105bb6445c22036730f89bb34126ed2bb56a011e9271d04c83a1e064</code></p></details>
 </section>
 </main>
-<footer><div class="wrap"><div class="bar"><a href="../">PakMarkets catalogue</a><a href="https://github.com/zulfkicar/pakmarkets/releases/tag/V1">Get V1 on GitHub ↗</a><a href="#schedule">Back to schedule ↑</a></div>
-<p style="margin-top:14px">Muhammad Zulfiqar Ali · PakMarkets V1 · Historical PSX price-limit schedule · 30 December 2026. Quotations from KHistocks / Business Recorder with Pakistan Stock Exchange material. See <a href="https://github.com/zulfkicar/pakmarkets/blob/main/RIGHTS.md">source credits</a> and <a href="https://github.com/zulfkicar/pakmarkets/blob/main/LICENSE-DATA.md">licence terms</a>.</p></div></footer>
+<footer><div class="wrap"><div class="bar"><a href="../index.html">PakMarkets catalogue</a><a href="https://github.com/zulfkicar/pakmarkets/releases/tag/V1">Get V1 on GitHub ↗</a><a href="#schedule">Back to schedule ↑</a></div>
+<p style="margin-top:14px">Muhammad Zulfiqar Ali · PakMarkets V1 · Historical PSX price-limit schedule. Quotations from KHistocks / Business Recorder with Pakistan Stock Exchange material. See <a href="https://github.com/zulfkicar/pakmarkets/blob/main/RIGHTS.md">source credits</a> and <a href="https://github.com/zulfkicar/pakmarkets/blob/main/LICENSE-DATA.md">licence terms</a>.</p></div></footer>
 <script>
 'use strict';
 const get=id=>document.getElementById(id);
@@ -255,7 +255,7 @@ function show(){
  get('follow').hidden=!r;
  if(!r){
    get('which').textContent=d?'Outside V1 coverage':'Choose a date';
-   get('formula').textContent='The reconstructed schedule runs from 2 January 2002 through 30 September 2026.';
+   get('formula').textContent='The historical schedule runs from 2 January 2002 through 30 September 2026.';
    return;
  }
  get('which').textContent='Regime '+(index+1);
@@ -278,8 +278,8 @@ function show(){
    // Integer paisa times a rate in thousandths. Round the move down before adding or subtracting.
    const above=Math.max(Math.floor(price*r.up/1000),r.rise);
    const below=Math.max(Math.floor(price*r.down/1000),r.fall);
-   get('lower').textContent=money(price-below);
-   get('upper').textContent=money(price+above);
+   get('lower').textContent=price>below?money(price-below):'—';
+   get('upper').textContent=price>below?money(price+above):'—';
    const label=d==='2024-06-10'&&price===13971?'FFC reference':'Example reference';
    get('formula').textContent=label+' PKR '+money(price)+'. Subtract '+money(below)+' or add '+money(above)+'.';
    if(price-below<=0)notes.push('The lower result is zero or negative. It cannot be used as a trade price.');

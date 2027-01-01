@@ -1,0 +1,9 @@
+# Release manifests and generated web files are verified byte for byte.
+docs/** -text
+data/*.csv -text
+evidence/documents.csv -text
+downloads.json -text
+*.pdf binary
+*.sh text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf

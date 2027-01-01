@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>PakMarkets V1 · Data guide</title><style>
+:root{font:16px/1.64 'Segoe UI',Arial,sans-serif;color:#12363a;background:#f5f7f3}
+*{box-sizing:border-box}body{margin:0}a{color:#006a5b;text-decoration-thickness:1px;text-underline-offset:.18em}a:focus-visible{outline:3px solid #ffb444}
+header{background:#092f31;border-top:4px solid #edc768}
+nav{display:flex;gap:23px;flex-wrap:wrap;align-items:center;padding:16px 4%;max-width:1400px;margin:auto;font-size:.92em}
+nav b{font-size:1.35em;letter-spacing:-.035em;margin-right:auto}nav a,nav b{color:#effaf6;text-decoration:none}
+nav a:hover{text-decoration:underline}main{max-width:1340px;padding:36px 4%;margin:auto;display:grid;grid-template-columns:minmax(180px,235px) minmax(0,1fr);gap:36px}
+article{background:white;border:1px solid #d6e3de;border-radius:14px;padding:clamp(18px,3.5vw,48px);overflow-wrap:anywhere}
+h1,h2{font:500 2.65em/1.17 Georgia,serif;letter-spacing:-.034em}h1{margin:0 0 .45em}h2{font-size:1.85em;margin:1.45em 0 .7em;padding-top:1em;border-top:1px solid #d8e4de}
+h3{font-size:1.12em;margin-top:2em}aside{position:sticky;top:22px;align-self:start;font-size:.9rem}aside b{display:block;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#53706b}
+aside a{display:block;padding:10px 0;text-decoration:none;line-height:1.45;border-bottom:1px solid #d6e3de}
+aside a:hover{text-decoration:underline}table{border-collapse:collapse;width:100%;min-width:580px;font-variant-numeric:tabular-nums;font-size:.9em}
+.overflow{max-width:100%;overflow-x:auto;margin:1.5em 0;border-radius:7px;border:1px solid #d5e2da}td,th{padding:10px 13px;border-bottom:1px solid #d5e2da;text-align:left;vertical-align:top;overflow-wrap:normal}
+th{background:#e7f1eb}tr:last-child td{border:0}li{margin:10px 0}pre{white-space:pre-wrap;background:#103b3c;padding:20px;color:#effaf6;border-radius:7px}
+code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.89em}footer{font-size:14px;color:#526a66;padding:0 4% 28px;text-align:center}
+@media(max-width:850px){main{display:block;padding:14px 3%}aside{position:static;margin-bottom:14px}aside a{display:inline;padding:5px 0;margin-right:12px;border:0;text-decoration:underline;line-height:2}
+h1{font-size:2em}h2{font-size:1.55em}nav{gap:12px;font-size:.84em}nav b{width:100%}article{padding:16px}ul,ol{padding-left:23px}}
+@media print{nav,aside{display:none}main{display:block;padding:0}article{padding:0;border:none}.overflow{overflow:visible}table{min-width:0}tr{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><header><nav><b>PakMarkets · V1</b><a href="index.html">PSX explorer</a><a href="ask/index.html">Ask PakMarkets</a><a href="README.html">Quick start</a><a href="guide.html">Data guide</a><a href="reference/RIGHTS.html">Sources</a></nav></header>
+<main><aside><b>On this page</b><a href="#s-1">Trading dates and prices</a><a href="#s-2">Symbols and trading instruments</a><a href="#s-3">Opening prices and source readings</a><a href="#s-4">Estimates and conditional terms</a><a href="#s-5">Adjusted prices</a><a href="#s-6">Returns and indicators</a><a href="#s-7">Corporate actions and companies</a><a href="#s-8">Debt and index contracts</a><a href="#s-9">Other markets</a><a href="#s-10">Price limits</a></aside><article><h1>PakMarkets V1 · Data guide</h1>
+<p><a href="index.html">Explore the data</a> · <a href="README.html">Quick start</a> · <a href="fields.csv">Field definitions</a> · <a href="reference/RIGHTS.html">Sources</a></p>
+<h2 id="s-1">Trading dates and prices</h2>
+<p>The key in <a href="psx.parquet">psx.parquet</a> is <code>symbol, trading_date</code>. Dates follow the Pakistan exchange calendar. The calendar contains 6,984 sessions. Daily quotations cover 6,980 of them. Four session dates have no quotation records for any security.</p>
+<p>One daily row can represent many trades. A volume of zero indicates no recorded volume for the security on that date. Closing marks can appear on these dates. A missing price is blank. A code can be reused or changed, so check issuer identity before joining long histories.</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>open</td>
+<td>Opening price on a traded date. Historical periods without an identifiable opening remain blank.</td>
+</tr>
+<tr>
+<td>high, low</td>
+<td>Prices at the extremes of the traded range.</td>
+</tr>
+<tr>
+<td>close</td>
+<td>Closing price or daily valuation. An official close can lie outside the traded range.</td>
+</tr>
+<tr>
+<td>reference_price</td>
+<td>Price used to measure the day's change.</td>
+</tr>
+<tr>
+<td>weighted_average</td>
+<td>Weighted price printed in the exchange report.</td>
+</tr>
+<tr>
+<td>provider_average_price</td>
+<td>Average supplied by the historical data provider. It may differ from the exchange average.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Historical opening prices use the security identifier, date, range, close and volume to match source records. Reference prices belong in their own field. Among the 2,059,692 trading observations, 1,580,789 have an opening price and 2,059,665 have a closing price.</p>
+<p>In the <a href="fields.csv">column dictionary</a>, <code>missing</code> counts all blanks. The last three columns also give the group, its size and the blank count within that group. An event field applies only on an event date. For example, subscription prices apply to the 99 rights actions.</p>
+<h2 id="s-2">Symbols and trading instruments</h2>
+<p>Use <code>symbol</code> and <code>trading_date</code> as the daily key. The 891 symbols include ordinary shares, preference shares, funds and rights. One issuer can have several securities trading on the same day.</p>
+<ul>
+<li>On 16 April 2024, the ordinary share <code>IMAGE</code> closed at PKR 11.75 on 3,599,000 units. The separately traded right <code>IMAGER2</code> closed at PKR 0.96 on 11,987,500 units. Keep these instruments distinct.</li>
+<li>A single security can also trade under different codes over time. On 4 November 2016, TPL Properties appears once under <code>symbol = 'TPLP'</code> and <code>exchange_symbol = 'TPLPL'</code>. That day's volume is 7,700,000 shares.</li>
+<li>The <strong>Exchange code</strong> option in the explorer selects observations with a printed ticker from 4 November 2013 onward. The 938 printed codes include historical aliases. This is a subset of the same daily data. A blank exchange code means there is no matched printed identifier for that observation.</li>
+</ul>
+<p><code>printed_name</code> and <code>sector_code</code> follow the report for the date. Leading zeros in sector codes matter. Company abbreviations, market labels and sector codes can change. For a ticker transition, check the dated exchange code, the instrument and the <a href="https://www.psx.com.pk/psx/themes/psx/uploads/Change-of-name-information-19-Sep-2025.pdf">PSX name-change register</a>.</p>
+<h2 id="s-3">Opening prices and source readings</h2>
+<p>Each row keeps the opening price, other source readings and estimates in distinct columns. Select the field that matches your analysis.</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it measures</th>
+<th style="text-align:right">Positive-volume dates with a value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td>Daily opening price</td>
+<td style="text-align:right">1,580,789</td>
+</tr>
+<tr>
+<td><code>archive_open</code></td>
+<td>Opening from one archive when the daily opening is unavailable</td>
+<td style="text-align:right">173,600</td>
+</tr>
+<tr>
+<td><code>estimated_open</code></td>
+<td>Single-price, one-unit or statistical estimate</td>
+<td style="text-align:right">217,352</td>
+</tr>
+<tr>
+<td><code>early_median_open</code></td>
+<td>Model extrapolation for 1998–2001</td>
+<td style="text-align:right">63,265</td>
+</tr>
+<tr>
+<td><code>reported_open</code></td>
+<td>A provider field that can represent a reference price</td>
+<td style="text-align:right">476,973</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>reported_open</code> can overlap the other source fields. For example, on 26 September 2007 HBL had a provider reading of PKR 275.30 and an archive reading of PKR 266.00. The daily opening is blank. The two readings are alternatives. Adding their coverage counts would count the same day twice. Where the exchange reports trading but gives no opening price, the provider value stays in <code>reported_open</code>. The <code>reported_high</code> field also preserves the provider’s quoted precision when the exchange supplies a more precise high.</p>
+<p>On dates with zero recorded volume, <code>reported_open</code>, <code>reported_high</code> and <code>reported_low</code> may contain valuation marks. The main open, high and low stay blank. The <code>archive_low</code> field holds a separate reading for AKDSL on 23 September 2016.</p>
+<p>When the provider and exchange volumes differ, <code>exchange_volume</code> gives the exchange quantity for comparison with <code>volume</code>. The 332 differences are all dated 27 October 2021. The two quantities describe the same security and date. Do not add them. <code>average_page</code> locates the weighted price in the day's exchange report. The weighted price can differ from the closing price.</p>
+<h2 id="s-4">Estimates and conditional terms</h2>
+<p>The opening estimates use end-of-day information. They cannot establish an execution price available at the opening.</p>
+<ul>
+<li><code>estimated_open</code> covers 217,352 observations. The calculations use a single-price condition, a one-unit trade or a conditional median. The 209 one-unit cases also have estimated highs and lows.</li>
+<li><code>early_median_open</code> covers 63,265 observations during 1998–2001. Treat this period separately because it precedes the training years.</li>
+<li><code>open_p10</code> and <code>open_p90</code> are empirical percentiles for the model groups. The groups use the closing position, the preceding close, the price average and the width of the day's range. The training sample covers 2014–2018. The percentiles do not guarantee an interval for a particular day.</li>
+<li>Estimated turnover equals the closing price times quantity. The rolling average and illiquidity measure use this approximation.</li>
+<li><code>estimated_upper_limit</code> and <code>estimated_lower_limit</code> use eligible reference prices and the historical schedule. There are 1,686,582 pairs with a positive lower bound from 4 November 2013 onward.</li>
+<li>Conditional actions and returns depend on assumptions about a date, price, subscription or payment term. They occupy the columns beginning with <code>conditional_</code>.</li>
+</ul>
+<h2 id="s-5">Adjusted prices</h2>
+<p>Compare observations with the same <code>symbol</code>, <code>segment_start</code> and <code>basis_date</code>. The basis date is the final eligible trade in the segment. The adjustment series begins in November 2013. An interval without a reliable adjustment factor can break the series.</p>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Basis</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share</td>
+<td>Expresses prices and volume in the share units at the end of a segment. Paid rights are excluded from unit changes.</td>
+</tr>
+<tr>
+<td>Capital</td>
+<td>Accounts for capital changes, including the subscription value of rights.</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Also accounts for cash distributions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Let P be the pre-event price, M the share multiplier, R the rights ratio, S the subscription price and D the cash per old share. The share price factor is 1 / (M − R). The capital factor is (P + R × S) / (P × M). The distribution factor is (P − D + R × S) / (P × M). With no rights, the subscription contribution R × S is zero. Apply factors for events after the observation through the basis date. This calculation uses subsequent events.</p>
+<h2 id="s-6">Returns and indicators</h2>
+<p><code>gross_return</code> measures the return from the close on <code>previous_traded_date</code> to the close on <code>trading_date</code>, before fees and taxes. Cash distributions stay in cash. Share changes apply to the holding. Intervals that require paid rights participation are excluded. A value of 0.01 means 1%.</p>
+<p><code>return_sessions</code> counts exchange sessions after the purchase date through the sale date. Use 1 for a single session. A suspension can make a trade-to-trade interval much longer.</p>
+<p><code>return_1</code> is a change between consecutive quotation closes. Rolling indicators use eligible quotations, including inactive marks. A change in the closing mark without recorded volume can restart a series. The indicator calculation also breaks at missing sessions and unexplained price resets. For consecutive dates with matching reference prices, it follows the transition from LPCL to PAKCEM on 18 August 2015 and from NITG-ETF and UBLP-ETF to NITGETF and UBLPETF on 31 March 2020. Window lengths are observations. Range-based volatility requires the necessary price fields throughout the window.</p>
+<p>The daily file can contain a market quotation and technical indicators without an adjustment segment or a holding return. The latter fields require an eligible sequence of corporate actions. Use <code>return_1</code> for a consecutive quotation price change and <code>gross_return</code> for an eligible holding interval.</p>
+<h2 id="s-7">Corporate actions and companies</h2>
+<p>A corporate action appears on its effective date. The last trade with entitlement and the date of the pre-event price can differ. The latter identifies the price used for adjustment factors.</p>
+<p>Company announcements cover 10 April through 30 September 2026. The 1,252 notices include 1,106 financial results. Profit is stated in PKR millions and earnings per share in PKR. Keep consolidated and unconsolidated accounts separate. Values in the annual columns come from the annual statements and may have appeared after the announcement date.</p>
+<p>Some issuers have several securities. Match notices to issuers before mapping them to symbols. Meeting dates can lie beyond the quotation window. The first and last quotation dates for a notice show when it appeared in the available reports. Payout timestamps are stored in UTC. Interpret them in Asia/Karachi for local analysis.</p>
+<h2 id="s-8">Debt and index contracts</h2>
+<p><a href="markets/psx_debt.parquet">PSX debt quotations</a> covers Treasury bills, Pakistan investment bonds, term finance certificates and other debt securities. Quantities can represent face amounts. Keep reported debt volumes separate from share counts. These daily quotes serve a different purpose from SBP auction results.</p>
+<p><a href="markets/psx_index_futures.parquet">KSE-30 index futures</a> records daily prices in index points and volume in contracts. <code>contract_code</code> includes the contract month. The <a href="markets/psx_futures.parquet">PSX futures reports</a> measure open interest. Daily turnover and open interest measure different things.</p>
+<p><a href="supplementary/psx_other_quotes.parquet">Other quotations</a> covers separate listing periods and dates with uncertainty about repeated observations or price units. Confirm the dated identity before using these records in a continuous series.</p>
+<h2 id="s-9">Other markets</h2>
+<div class="overflow" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Join and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index levels</td>
+<td>Select one provider per time series. Price observations and units of market activity may differ across providers.</td>
+</tr>
+<tr>
+<td>Index membership</td>
+<td>The snapshot date identifies the report. Keep the record ID. An ISIN can occur under more than one code. Index composition statistics cover reports with weights totaling 95% to 105%.</td>
+</tr>
+<tr>
+<td>KIBOR</td>
+<td>Match the observation date, term length and unit. A term spread is the longer-term midpoint less the shorter-term midpoint on the same date. One year equals twelve months.</td>
+</tr>
+<tr>
+<td>PMEX</td>
+<td>Quote ID distinguishes delivery months that can share a contract code and date.</td>
+</tr>
+<tr>
+<td>PSX futures</td>
+<td>Use record ID for a contract observation. The request date identifies the report.</td>
+</tr>
+<tr>
+<td>Treasury bills</td>
+<td>Auction totals and maturity-level results overlap. A combined target can appear against several maturities.</td>
+</tr>
+<tr>
+<td>Investment bonds</td>
+<td>Security reports and tenor reports give distinct values. Their yields differ for 18 records and accepted face values differ for one. Read the tenor columns separately.</td>
+</tr>
+<tr>
+<td>Economic series</td>
+<td>Follow the definition, frequency and unit alongside the series ID. Multiply a value by ten raised to its scale exponent for base units. The bulletin's issue date describes the release. It may differ from the first availability of a figure.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s-10">Price limits</h2>
+<p>The <a href="reference/psx-price-limit-schedule-v1.csv">historical schedule</a> covers 17 periods from January 2002 through September 2026. The start is inclusive and the end is exclusive. Rates are fractions. A rate of 0.10 means 10%.</p>
+<p>The calculation first rounds the reference to the nearest paisa. For each direction it rounds the percentage move down to a whole paisa and applies the minimum rupee move. The schedule gives indicative bounds. The rules for rights, the first day of trading and special securities can differ. The <a href="reference/psx-price-limit-guide-v1.pdf">illustrated guide</a> gives a worked example, source links and the assumptions for periods with uncertain rules. Consult the applicable exchange notice when exact rules matter.</p>
+</article></main><footer>PakMarkets V1 · Pakistan market data</footer></body></html>

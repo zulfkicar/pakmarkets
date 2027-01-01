@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self'; img-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Ask about PakMarkets V1. Explore Pakistan market records, look up a price and check the source, in your own browser.">
+<title>Ask PakMarkets · V1</title>
+<link rel="stylesheet" href="ask.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 36 34"><path stroke="#cce8da" stroke-width="2" d="M6 12v21M18 4v25M30 0v23"/><path fill="#6ad3ae" stroke="none" d="M2 16h8v11H2zM14 11h8v12h-8z"/><path fill="#edc768" stroke="none" d="M26 4h8v12h-8z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="loupe" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M6 4h12c2 0 3 1 3 3v8c0 2-1 3-3 3H9l-6 4V7c0-2 1-3 3-3zM7 9h10M7 13h6"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="steps" viewBox="0 0 24 24"><path d="M3 19h18M5 15V9m7 6V4m7 11V7"/></symbol>
+<symbol id="rates" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M20 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0 0 4m3-13h7m-7 4h4"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c0 5 3 9 8 9-5 0-8 4-8 9 0-5-3-9-8-9 5 0 8-4 8-9zm9-1v6m-3-3h6"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5c-1 0-2-1-2-2zM8 13h8m-4-4v8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</defs></svg>
+<a class="skip" href="#question">Skip to question</a>
+<div id="shell">
+<div id="scrim" hidden></div>
+<aside id="rail" aria-label="Dataset directory">
+  <div class="identity"><a href="../index.html"><svg><use href="#mark"/></svg>PakMarkets <small>V1</small></a><button class="mobile icon" aria-label="Close directory" id="closeNav"><svg><use href="#close"/></svg></button></div>
+  <button id="fresh" class="primary"><svg><use href="#plus"/></svg>New chat</button>
+  <div class="railtitle"><h2>Data directory</h2><span id="filecount"></span></div>
+  <label class="filter"><svg><use href="#loupe"/></svg><input id="filter" type="search" placeholder="Find a table or field" aria-label="Find a table or field" autocomplete="off"></label>
+  <div id="directory" tabindex="0" aria-label="Tables"></div>
+  <div class="footnav">
+    <a href="../index.html"><svg><use href="#grid"/></svg>Market explorer</a>
+    <a href="../guide.html"><svg><use href="#guide"/></svg>Data guide</a>
+  </div>
+</aside>
+<main id="main">
+<header>
+  <div class="left"><button id="menuBtn" class="mobile icon" aria-label="Open directory" aria-controls="rail" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    <h1>Ask PakMarkets</h1><span class="local" id="local">In this browser</span>
+  </div>
+  <div class="tools">
+    <button id="newMobile" class="icon mobile" aria-label="New chat"><svg><use href="#plus"/></svg></button>
+    <button id="attach" aria-label="Choose local files"><svg><use href="#files"/></svg><span id="fileState">Use local files</span></button>
+    <button id="help" aria-label="How it works"><svg><use href="#info"/></svg><span>How it works</span></button>
+  </div>
+</header>
+<div id="workspace">
+  <div id="scroll">
+    <section class="wrap" id="welcome">
+      <div id="kicker">PakMarkets &nbsp; / &nbsp; V1</div>
+      <h2>What would you like to know?</h2>
+      <p>Look up a price, explore a market or check how a field is calculated. Every answer links to its sources.</p>
+    </section>
+    <div id="firstPrompt"></div>
+    <section class="wrap" id="prompts" aria-labelledby="startLabel">
+      <h3 id="startLabel">Try a question</h3><div id="examples"></div>
+    </section>
+    <section id="thread" class="wrap" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></section>
+  </div>
+  <div id="bottomPrompt"></div>
+</div>
+<div id="composer" class="wrap">
+  <form id="askForm">
+    <label class="sr" for="question">Ask a question about PakMarkets</label>
+    <textarea id="question" placeholder="Ask about the data…" maxlength="560" rows="2" required></textarea>
+    <div id="actions">
+      <button id="model" type="button"><svg><use href="#spark"/></svg><span id="modelState">Local AI</span></button>
+      <span class="status" id="status" role="status"></span>
+      <button id="submit" class="icon" type="submit" aria-label="Send question"><svg><use href="#send"/></svg></button>
+    </div>
+  </form>
+  <div class="hint"><span id="connection">Questions stay in this tab.</span><span class="enter">Enter to send · Shift + Enter for a new line</span></div>
+</div>
+<noscript>Enable JavaScript to use the browser assistant. You can also read the <a href="../guide.html">data guide</a>.</noscript>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="dialogTop"><h2 id="detailTitle">Details</h2><button id="dismiss" class="icon" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="detailBody"></div></dialog>
+<input type="file" id="inputFiles" hidden multiple accept=".parquet">
+<input type="file" id="inputFolder" hidden multiple webkitdirectory>
+</body>
+</html>

@@ -1,7 +1,7 @@
-"""Verify the eight V1 exception classes using the installed public tables.
+"""Verify the eight V1 exception classes using the calculation inputs.
 
-Usage: python verify_revision.py dataset
-Optional: add --historical path/to/pakmarkets-V1-historical-research.zip
+Usage: python verify_revision.py PakMarkets-V1-inputs
+Optional: add --historical path/to/PakMarkets-V1-research.zip
 """
 from collections import Counter
 from decimal import Decimal
@@ -176,8 +176,8 @@ def audit(root):
 def historical(path):
     with path.open('rb') as stream:
         require(hashlib.file_digest(stream, 'sha256').hexdigest() ==
-                '5be934310a4cf6f96125cf789c32452f980d8575f21657b6ef21c7b44c60fad5',
-                'The historical ZIP differs from the reviewed V1 revision')
+                '7103dd376edb8df58a026413aadbae360788cb456ac2b2dcc4251ea64c17eda0',
+                'The historical ZIP differs from the verified research sample')
     with zipfile.ZipFile(path) as z:
         sums = z.read('SHA256SUMS.txt').decode('utf8').splitlines()
         names = {n for n in z.namelist()}

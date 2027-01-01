@@ -1,0 +1,359 @@
+table,position,column,type,section,meaning,available,missing,comparison_group,group_rows,group_missing
+psx,1,symbol,VARCHAR,Security and date,Trading symbol. A symbol can change or refer to different securities over time.,3614857,0,All rows,3614857,0
+psx,2,trading_date,DATE,Security and date,Exchange session in Pakistan.,3614857,0,All rows,3614857,0
+psx,3,open,DOUBLE,Prices and volume,Opening price in PKR. Blank if the opening is unavailable or no volume was recorded.,1580789,2034068,Traded dates,2059692,478903
+psx,4,high,DOUBLE,Prices and volume,Highest traded price in PKR for the day.,2053376,1561481,Traded dates,2059692,6316
+psx,5,low,DOUBLE,Prices and volume,Lowest traded price in PKR for the day.,2053376,1561481,Traded dates,2059692,6316
+psx,6,close,DOUBLE,Prices and volume,Closing price in PKR. A closing valuation can lie outside the traded range and can also appear on an inactive date.,3567412,47445,Traded dates,2059692,27
+psx,7,volume,BIGINT,Prices and volume,"Quantity traded, usually in shares. Zero denotes no recorded volume.",3614857,0,All rows,3614857,0
+psx,8,reference_price,DOUBLE,Prices and volume,Price in PKR against which the date’s change is measured.,1782247,1832610,Traded dates,2059692,896755
+psx,9,weighted_average,DOUBLE,Prices and volume,Weighted average price in PKR printed in the exchange report.,1051191,2563666,Traded dates,2059692,1008501
+psx,10,provider_average_price,DOUBLE,Prices and volume,Average price in PKR supplied by the data provider. The exchange may publish a different weighted price.,1958635,1656222,Traded dates,2059692,101057
+psx,11,previous_traded_date,DATE,Holding returns,Date of the prior eligible trade.,1083058,2531799,Traded dates,2059692,976634
+psx,12,return_sessions,INTEGER,Holding returns,"Number of exchange sessions in the holding interval, excluding the purchase date and including the sale date.",1083058,2531799,Traded dates,2059692,976634
+psx,13,gross_return,DOUBLE,Holding returns,"Fractional holding return after reviewed entitlements, before fees or taxes. A value of 0.01 means 1%.",1083058,2531799,Traded dates,2059692,976634
+psx,14,segment_start,DATE,Adjusted prices,First positive-volume date in the adjustment segment.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,15,basis_date,DATE,Adjusted prices,Final eligible trade in the segment whose share units apply to adjusted prices.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,16,open_share_adjusted,DOUBLE,Adjusted prices,Open in PKR adjusted for unit changes excluding paid subscriptions within the stated segment.,1075661,2539196,Eligible adjusted rows,1083889,8228
+psx,17,high_share_adjusted,DOUBLE,Adjusted prices,High in PKR adjusted for unit changes excluding paid subscriptions within the stated segment.,1082511,2532346,Eligible adjusted rows,1083889,1378
+psx,18,low_share_adjusted,DOUBLE,Adjusted prices,Low in PKR adjusted for unit changes excluding paid subscriptions within the stated segment.,1082508,2532349,Eligible adjusted rows,1083889,1381
+psx,19,close_share_adjusted,DOUBLE,Adjusted prices,Close in PKR adjusted for unit changes excluding paid subscriptions within the stated segment.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,20,open_capital_adjusted,DOUBLE,Adjusted prices,Open in PKR adjusted for capital changes with the theoretical rights price within the stated segment.,1075661,2539196,Eligible adjusted rows,1083889,8228
+psx,21,high_capital_adjusted,DOUBLE,Adjusted prices,High in PKR adjusted for capital changes with the theoretical rights price within the stated segment.,1082511,2532346,Eligible adjusted rows,1083889,1378
+psx,22,low_capital_adjusted,DOUBLE,Adjusted prices,Low in PKR adjusted for capital changes with the theoretical rights price within the stated segment.,1082508,2532349,Eligible adjusted rows,1083889,1381
+psx,23,close_capital_adjusted,DOUBLE,Adjusted prices,Close in PKR adjusted for capital changes with the theoretical rights price within the stated segment.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,24,open_distribution_adjusted,DOUBLE,Adjusted prices,Open in PKR adjusted for capital changes and distributions within the stated segment.,1075661,2539196,Eligible adjusted rows,1083889,8228
+psx,25,high_distribution_adjusted,DOUBLE,Adjusted prices,High in PKR adjusted for capital changes and distributions within the stated segment.,1082511,2532346,Eligible adjusted rows,1083889,1378
+psx,26,low_distribution_adjusted,DOUBLE,Adjusted prices,Low in PKR adjusted for capital changes and distributions within the stated segment.,1082508,2532349,Eligible adjusted rows,1083889,1381
+psx,27,close_distribution_adjusted,DOUBLE,Adjusted prices,Close in PKR adjusted for capital changes and distributions within the stated segment.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,28,adjusted_volume,DOUBLE,Adjusted prices,Quantity expressed on the segment’s ending share basis.,1083889,2530968,Eligible adjusted rows,1083889,0
+psx,29,last_cum_trade_date,DATE,Corporate actions,Most recent earlier observed trade with a valid close. It can precede the reference mark.,4291,3610566,Supported actions,4292,1
+psx,30,event_id,VARCHAR,Corporate actions,Identifier of the corporate action effective on this trading date.,4292,3610565,Supported actions,4292,0
+psx,31,action_class,VARCHAR,Corporate actions,Financial event or combination of events.,4292,3610565,Supported actions,4292,0
+psx,32,pre_action_price,DOUBLE,Corporate actions,Pre-event reference in PKR used for the factor.,4292,3610565,Supported actions,4292,0
+psx,33,share_multiplier,DOUBLE,Corporate actions,"Shares after the action per old share, including assumed subscription in the theoretical reference.",4292,3610565,Supported actions,4292,0
+psx,34,cash_per_old_share,DOUBLE,Corporate actions,Gross cash entitlement in PKR per share held before the action.,4292,3610565,Supported actions,4292,0
+psx,35,rights_per_old_share,DOUBLE,Corporate actions,New rights per old share.,4292,3610565,Supported actions,4292,0
+psx,36,subscription_price,DOUBLE,Corporate actions,"PKR per subscribed share, only for rights.",99,3614758,Rights actions,99,0
+psx,37,capital_reference,DOUBLE,Corporate actions,Theoretical PKR reference after capital changes only.,4292,3610565,Supported actions,4292,0
+psx,38,distribution_reference,DOUBLE,Corporate actions,Theoretical PKR reference including distributions.,4292,3610565,Supported actions,4292,0
+psx,39,capital_factor,DOUBLE,Corporate actions,Multiplier from the capital reference divided by the pre-event price.,4292,3610565,Supported actions,4292,0
+psx,40,distribution_factor,DOUBLE,Corporate actions,Price multiplier that also accounts for the distribution.,4292,3610565,Supported actions,4292,0
+psx,41,volume_factor,DOUBLE,Corporate actions,New units per old unit excluding paid rights.,4292,3610565,Supported actions,4292,0
+psx,42,pre_action_price_date,DATE,Corporate actions,Day of the original cum-price input. An inactive mark can later be restated.,4292,3610565,Supported actions,4292,0
+psx,43,return_1,DOUBLE,Technical indicators,Fractional change in the closing price since the preceding session within a continuous quotation series.,3501328,113529,Traded dates,2059692,12968
+psx,44,log_return_1,DOUBLE,Technical indicators,Natural log of the closing price divided by the previous close. Blank at the start of a series.,3501328,113529,Traded dates,2059692,12968
+psx,45,log_return_5,DOUBLE,Technical indicators,Natural log of the closing price divided by the close 5 observations earlier. Blank until the series has enough observations.,3312708,302149,Traded dates,2059692,103211
+psx,46,log_return_20,DOUBLE,Technical indicators,Natural log of the closing price divided by the close 20 observations earlier. Blank until the series has enough observations.,2854839,760018,Traded dates,2059692,344863
+psx,47,log_return_60,DOUBLE,Technical indicators,Natural log of the closing price divided by the close 60 observations earlier. Blank until the series has enough observations.,2184682,1430175,Traded dates,2059692,737034
+psx,48,sma_gap_5,DOUBLE,Technical indicators,"Closing price divided by the average of the last 5 closes, minus one. Blank until the series has enough observations.",3354443,260414,Traded dates,2059692,82793
+psx,49,sma_gap_20,DOUBLE,Technical indicators,"Closing price divided by the average of the last 20 closes, minus one. Blank until the series has enough observations.",2879039,735818,Traded dates,2059692,331542
+psx,50,sma_gap_60,DOUBLE,Technical indicators,"Closing price divided by the average of the last 60 closes, minus one. Blank until the series has enough observations.",2197073,1417784,Traded dates,2059692,729278
+psx,51,ema_gap_ratio,DOUBLE,Technical indicators,"The 12-period exponential moving average divided by the 26-period average, minus one. Blank until the series has enough observations.",2742057,872800,Traded dates,2059692,407657
+psx,52,macd,DOUBLE,Technical indicators,Difference between the 12-period and 26-period exponential moving averages of the close. Blank until the series has enough observations.,2742057,872800,Traded dates,2059692,407657
+psx,53,macd_signal_9,DOUBLE,Technical indicators,Exponential moving average of the last nine periods of the MACD trend indicator. Blank until the series has enough observations.,2584808,1030049,Traded dates,2059692,497100
+psx,54,rsi_14,DOUBLE,Technical indicators,"Relative strength index from 0 to 100, comparing recent gains and losses over 14 periods. Blank until the series has enough observations.",3010483,604374,Traded dates,2059692,260024
+psx,55,stochastic_k_14,DOUBLE,Technical indicators,"Closing price as a percentage of the way from the lowest low to the highest high over 14 periods. On a day without a trade, the high and low count as equal to the close. Blank when the highest high equals the lowest low.",2028176,1586681,Traded dates,2059692,446217
+psx,56,stochastic_d_3,DOUBLE,Technical indicators,Average of the last three stochastic K readings. Blank when one of the three is blank.,1947226,1667631,Traded dates,2059692,499755
+psx,57,adx_14,DOUBLE,Technical indicators,"Average directional index over 14 periods. Higher values indicate stronger trends in either direction. On a day without a trade, the high and low count as equal to the close.",2295228,1319629,Traded dates,2059692,477933
+psx,58,volatility_20,DOUBLE,Technical indicators,Sample standard deviation of the last 20 log returns. Blank until the series has enough observations.,2854839,760018,Traded dates,2059692,344863
+psx,59,downside_volatility_20,DOUBLE,Technical indicators,Root mean square of the last 20 log returns after replacing gains with zero. Blank until the series has enough observations.,2854839,760018,Traded dates,2059692,344863
+psx,60,return_skew_60,DOUBLE,Technical indicators,Asymmetry of the last 60 returns. Positive values indicate a longer tail of gains. Blank until the series has enough observations. Also blank when all 60 returns are equal.,1715842,1899015,Traded dates,2059692,738078
+psx,61,excess_kurtosis_60,DOUBLE,Technical indicators,"How extreme the last 60 returns were compared with a normal distribution, which has a value of zero. Blank until the series has enough observations. Also blank when all 60 returns are equal.",1715842,1899015,Traded dates,2059692,738078
+psx,62,drawdown_60,DOUBLE,Technical indicators,"Closing price divided by the highest close in the last 60 observations, minus one. Blank until the series has enough observations.",2197073,1417784,Traded dates,2059692,729278
+psx,63,true_range,DOUBLE,Technical indicators,"Largest of the high minus low and the distances from the previous close to today’s high and low. On a day without a trade, the high and low count as equal to the close. Blank when a traded day has no high or low.",3495136,119721,Traded dates,2059692,19160
+psx,64,average_true_range_14,DOUBLE,Technical indicators,"Average trading range using Wilder’s smoothing over 14 observations. On a day without a trade, the high and low count as equal to the close.",2962231,652626,Traded dates,2059692,289774
+psx,65,parkinson_volatility_20,DOUBLE,Technical indicators,Volatility estimated from highs and lows over 20 periods using Parkinson’s method. Blank when one of the 20 days had no trade.,1066558,2548299,Traded dates,2059692,993134
+psx,66,garman_klass_volatility_20,DOUBLE,Technical indicators,"Volatility estimated from opening, high, low and closing prices over 20 periods using the Garman–Klass method. Blank when one of the 20 days had no trade or when the open lies outside the day’s range.",740484,2874373,Traded dates,2059692,1319208
+psx,67,close_position,DOUBLE,Technical indicators,"Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high.",1712722,1902135,Traded dates,2059692,346970
+psx,68,zero_volume_share_20,DOUBLE,Technical indicators,Fraction of the last 20 observations with zero reported volume. Blank until the series has enough observations.,3547830,67027,Traded dates,2059692,25604
+psx,69,unchanged_share_20,DOUBLE,Technical indicators,Fraction of the last 20 closes equal to the preceding close. Blank until the series has enough observations.,2854839,760018,Traded dates,2059692,344863
+psx,70,weekday,TINYINT,Calendar,Day of the week from 1 for Monday to 7 for Sunday.,3614857,0,All rows,3614857,0
+psx,71,month,TINYINT,Calendar,Calendar month from 1 for January to 12 for December.,3614857,0,All rows,3614857,0
+psx,72,estimated_open,DOUBLE,Opening estimates,Estimated opening price in PKR for selected traded dates where the opening is unavailable.,217352,3397505,All rows,3614857,3397505
+psx,73,estimated_high,DOUBLE,Opening estimates,Estimated high in PKR on a date with one recorded unit of volume.,209,3614648,All rows,3614857,3614648
+psx,74,estimated_low,DOUBLE,Opening estimates,Estimated low in PKR on a date with one recorded unit of volume.,209,3614648,All rows,3614857,3614648
+psx,75,early_median_open,DOUBLE,Early extrapolation,Model median in PKR for 1998 to 2001. The training sample comes from a later period.,63265,3551592,All rows,3614857,3551592
+psx,76,open_p10,DOUBLE,Opening estimates,10th percentile of the conditional opening in PKR. Use with early_median_open for 1998–2001 and estimated_open for the later model.,129790,3485067,All rows,3614857,3485067
+psx,77,open_p90,DOUBLE,Opening estimates,90th percentile of the conditional opening in PKR. Use with early_median_open for 1998–2001 and estimated_open for the later model.,129790,3485067,All rows,3614857,3485067
+psx,78,training_rows,BIGINT,Opening estimates,Number of 2014–2018 examples in the selected estimation group. Use with early_median_open for 1998–2001 and estimated_open for the later model.,129790,3485067,All rows,3614857,3485067
+psx,79,estimated_upper_limit,DOUBLE,Estimated limits,Estimated upper price bound in PKR from the historical schedule.,1686582,1928275,Estimated bounds,1686582,0
+psx,80,estimated_lower_limit,DOUBLE,Estimated limits,Estimated lower price bound in PKR from the historical schedule. The calculation requires a positive lower bound.,1686582,1928275,Estimated bounds,1686582,0
+psx,81,up_limit_ratio,DOUBLE,Estimated limits,Upper limit as a fraction of the reference price before minimum moves and rounding.,1686582,1928275,Estimated bounds,1686582,0
+psx,82,down_limit_ratio,DOUBLE,Estimated limits,Lower limit as a fraction of the reference price before minimum moves and rounding.,1686582,1928275,Estimated bounds,1686582,0
+psx,83,estimated_turnover,DOUBLE,Turnover estimates,"Closing price times reported volume. This estimates the value traded. It is 0 on a day without a trade, even when the close is missing.",3614830,27,All rows,3614857,27
+psx,84,average_turnover_20,DOUBLE,Turnover estimates,Average of closing price times volume over 20 observations. Days without a trade count as 0. Blank when a close is missing on one of the 20 days.,2879039,735818,All rows,3614857,735818
+psx,85,amihud_illiquidity_20,DOUBLE,Turnover estimates,Average absolute return per unit of estimated turnover over the traded days among the last 20 observations. Higher values suggest less liquidity. Blank with fewer than 10 traded days.,1758712,1856145,All rows,3614857,1856145
+psx,86,conditional_previous_traded_date,DATE,Conditional returns,Date of the prior eligible trade.,193,3614664,Conditional intervals,193,0
+psx,87,conditional_gross_return,DOUBLE,Conditional returns,"Fractional holding return after reviewed entitlements, before fees or taxes. A value of 0.01 means 1%.",193,3614664,Conditional intervals,193,0
+psx,88,conditional_last_cum_trade_date,DATE,Conditional actions,Most recent earlier observed trade with a valid close. It can precede the reference mark.,278,3614579,Conditional actions,278,0
+psx,89,conditional_event_id,VARCHAR,Conditional actions,Event identifier used in the factor records.,278,3614579,Conditional actions,278,0
+psx,90,conditional_action_class,VARCHAR,Conditional actions,Financial event or combination of events.,278,3614579,Conditional actions,278,0
+psx,91,conditional_pre_action_price,DOUBLE,Conditional actions,Pre-event reference in PKR used for the factor.,278,3614579,Conditional actions,278,0
+psx,92,conditional_share_multiplier,DOUBLE,Conditional actions,"Shares after the action per old share, including assumed subscription in the theoretical reference.",278,3614579,Conditional actions,278,0
+psx,93,conditional_cash_per_old_share,DOUBLE,Conditional actions,Gross cash per original share in PKR. In a conditional event it can be a cash equivalent.,278,3614579,Conditional actions,278,0
+psx,94,conditional_rights_per_old_share,DOUBLE,Conditional actions,New rights per old share.,278,3614579,Conditional actions,278,0
+psx,95,conditional_subscription_price,DOUBLE,Conditional actions,"PKR per subscribed share, only for rights.",80,3614777,Conditional actions,278,198
+psx,96,conditional_capital_reference,DOUBLE,Conditional actions,Theoretical PKR reference after capital changes only.,278,3614579,Conditional actions,278,0
+psx,97,conditional_distribution_reference,DOUBLE,Conditional actions,Theoretical PKR reference including distributions.,278,3614579,Conditional actions,278,0
+psx,98,conditional_capital_factor,DOUBLE,Conditional actions,Multiplier from the capital reference divided by the pre-event price.,278,3614579,Conditional actions,278,0
+psx,99,conditional_distribution_factor,DOUBLE,Conditional actions,Price multiplier that also accounts for the distribution.,278,3614579,Conditional actions,278,0
+psx,100,conditional_volume_factor,DOUBLE,Conditional actions,New units per old unit excluding paid rights.,278,3614579,Conditional actions,278,0
+psx,101,conditional_pre_action_price_date,DATE,Conditional actions,Day of the original cum-price input. An inactive mark can later be restated.,278,3614579,Conditional actions,278,0
+psx,102,reported_open,DOUBLE,Provider fields,Opening field from the provider on an inactive date or where the opening price lacks sufficient support. It can contain the reference price.,1976821,1638036,All rows,3614857,1638036
+psx,103,reported_high,DOUBLE,Provider fields,Provider high on an inactive date or where the exchange reports greater precision.,1500789,2114068,All rows,3614857,2114068
+psx,104,reported_low,DOUBLE,Provider fields,Provider low on an inactive date.,1500788,2114069,Zero-volume dates,1555165,54377
+psx,105,archive_open,DOUBLE,Archive readings,Opening price in PKR from one historical archive on a traded date where open is unavailable.,173600,3441257,Traded dates,2059692,1886092
+psx,106,archive_low,DOUBLE,Archive readings,Low in PKR from one historical archive where the daily low is unavailable.,1,3614856,Traded dates,2059692,2059691
+psx,107,exchange_symbol,VARCHAR,Exchange report details,Exchange code in the matched daily market report or quotation sheet. This can differ from the series symbol after a ticker change.,1167853,2447004,All rows,3614857,2447004
+psx,108,exchange_volume,BIGINT,Exchange report details,Quantity in the daily exchange summary where it differs from volume. Do not add the two readings.,332,3614525,Traded dates,2059692,2059360
+psx,109,average_page,INTEGER,Exchange report details,Page of the daily quotation sheet for selected weighted prices. Match by trading date and exchange code.,41970,3572887,Traded dates,2059692,2017722
+psx,110,printed_name,VARCHAR,Exchange report details,Security name or abbreviation as printed in the exchange market summary. The spelling can vary by date.,1167572,2447285,All rows,3614857,2447285
+psx,111,sector_code,VARCHAR,Exchange report details,Sector code as printed in the exchange market summary. Keep leading zeros.,1167568,2447289,All rows,3614857,2447289
+psx_sessions,1,trading_date,DATE,Trading calendar,Exchange session in Pakistan.,6984,0,All rows,6984,0
+psx_announcements,1,company_name,VARCHAR,Notice,Issuer name printed in the financial notice.,1252,0,All rows,1252,0
+psx_announcements,2,symbol,VARCHAR,Notice,Trading symbol. A symbol can change or refer to different securities over time.,1244,8,All rows,1252,8
+psx_announcements,3,announced_at,TIMESTAMP,Notice,Date and time of the announcement in Pakistan Standard Time. Annual reports may appear later.,1252,0,All rows,1252,0
+psx_announcements,4,period_end,DATE,Notice,End date of the reporting period.,1108,144,All rows,1252,144
+psx_announcements,5,period,VARCHAR,Notice,"YR is full year, HYR half year, IQ first quarter and IIIQ nine months.",1108,144,All rows,1252,144
+psx_announcements,6,statement_basis,VARCHAR,Notice,"CS is consolidated, UCS unconsolidated. Blank means the basis was not established.",489,763,All rows,1252,763
+psx_announcements,7,entitlement,VARCHAR,Notice,"Published entitlement expression, including payout type and rate when supplied.",211,1041,All rows,1252,1041
+psx_announcements,8,meeting_date,DATE,Notice,Scheduled meeting date.,339,913,All rows,1252,913
+psx_announcements,9,meeting_type,VARCHAR,Notice,"Explicit meeting designation in the announcement, if given.",113,1139,All rows,1252,1139
+psx_announcements,10,book_closure_start,DATE,Notice,First day of the closure.,433,819,All rows,1252,819
+psx_announcements,11,book_closure_end,DATE,Notice,Last day of the closure.,433,819,All rows,1252,819
+psx_announcements,12,profit_before_tax,DOUBLE,Results,Pre-income-tax result in PKR millions. Losses are negative.,1104,148,Financial results,1106,2
+psx_announcements,13,profit_after_tax,DOUBLE,Results,After-tax result in PKR millions. Losses are negative.,1104,148,Financial results,1106,2
+psx_announcements,14,earnings_per_share,DOUBLE,Results,PKR per ordinary share. Blank when the notice provides no applicable figure.,1105,147,Financial results,1106,1
+psx_announcements,15,annual_statement_basis,VARCHAR,Later annual figures,"Later annual statement. CS is consolidated, UCS unconsolidated. Blank means the basis was not established.",1,1251,Annual supplements,2,1
+psx_announcements,16,annual_profit_before_tax,DOUBLE,Later annual figures,Later annual statement. Pre-income-tax result in PKR millions. Losses are negative.,2,1250,Annual supplements,2,0
+psx_announcements,17,annual_profit_after_tax,DOUBLE,Later annual figures,Later annual statement. After-tax result in PKR millions. Losses are negative.,2,1250,Annual supplements,2,0
+psx_announcements,18,annual_earnings_per_share,DOUBLE,Later annual figures,Later annual statement. PKR per ordinary share. Blank when the notice provides no applicable figure.,2,1250,Annual supplements,2,0
+psx_issuer_securities,1,company_name,VARCHAR,Issuers and securities,Company or financial instrument name.,501,0,All rows,501,0
+psx_issuer_securities,2,symbol,VARCHAR,Issuers and securities,Trading symbol. A symbol can change or refer to different securities over time.,501,0,All rows,501,0
+psx_book_closures,1,company_name,VARCHAR,Book closures,Company or financial instrument name.,330,0,All rows,330,0
+psx_book_closures,2,symbol,VARCHAR,Book closures,Trading symbol. A symbol can change or refer to different securities over time.,329,1,All rows,330,1
+psx_book_closures,3,book_closure_start,DATE,Book closures,First day of the closure.,330,0,All rows,330,0
+psx_book_closures,4,book_closure_end,DATE,Book closures,Last day of the closure.,330,0,All rows,330,0
+psx_book_closures,5,first_quotation,DATE,Book closures,First observed sheet in this notice group. This is not a public-availability guarantee.,330,0,All rows,330,0
+psx_book_closures,6,last_quotation,DATE,Book closures,Last observed sheet in this notice group.,330,0,All rows,330,0
+psx_meetings,1,company_name,VARCHAR,Company meetings,Company or financial instrument name.,259,0,All rows,259,0
+psx_meetings,2,symbol,VARCHAR,Company meetings,Trading symbol. A symbol can change or refer to different securities over time.,259,0,All rows,259,0
+psx_meetings,3,meeting_date,DATE,Company meetings,Scheduled meeting date.,259,0,All rows,259,0
+psx_meetings,4,meeting_time,TIME,Company meetings,Local time of the meeting in Pakistan.,259,0,All rows,259,0
+psx_meetings,5,location,VARCHAR,Company meetings,Meeting location when specified.,258,1,All rows,259,1
+psx_meetings,6,first_quotation,DATE,Company meetings,First observed sheet in this notice group. This is not a public-availability guarantee.,259,0,All rows,259,0
+psx_meetings,7,last_quotation,DATE,Company meetings,Last observed sheet in this notice group.,259,0,All rows,259,0
+psx_entitlements,1,company_name,VARCHAR,Shareholder entitlements,Company or financial instrument name.,162,0,All rows,162,0
+psx_entitlements,2,symbol,VARCHAR,Shareholder entitlements,Trading symbol. A symbol can change or refer to different securities over time.,162,0,All rows,162,0
+psx_entitlements,3,book_closure_start,DATE,Shareholder entitlements,First day of the closure.,162,0,All rows,162,0
+psx_entitlements,4,book_closure_end,DATE,Shareholder entitlements,Last day of the closure.,162,0,All rows,162,0
+psx_entitlements,5,ex_price_date,DATE,Shareholder entitlements,"Published ex-price date for the entitlement, where established.",162,0,All rows,162,0
+psx_entitlements,6,entitlement,VARCHAR,Shareholder entitlements,Entitlement or term type.,162,0,All rows,162,0
+psx_entitlements,7,amount,DOUBLE,Shareholder entitlements,Positive stated number in the associated unit.,162,0,All rows,162,0
+psx_entitlements,8,unit,VARCHAR,Shareholder entitlements,Unit of the stated amount. Percentages are percentage points.,162,0,All rows,162,0
+psx_entitlements,9,first_quotation,DATE,Shareholder entitlements,First observed sheet in this notice group. This is not a public-availability guarantee.,162,0,All rows,162,0
+psx_entitlements,10,last_quotation,DATE,Shareholder entitlements,Last observed sheet in this notice group.,162,0,All rows,162,0
+psx_listings,1,symbol,VARCHAR,Listings,Trading symbol. A symbol can change or refer to different securities over time.,83,0,All rows,83,0
+psx_listings,2,listing_date,DATE,Listings,Listing date where available.,83,0,All rows,83,0
+psx_listings,3,company_name,VARCHAR,Listings,Company name as printed in the report.,83,0,All rows,83,0
+psx_listings,4,category,VARCHAR,Listings,Listing category in the archive.,83,0,All rows,83,0
+psx_payouts,1,symbol,VARCHAR,Payout announcements,Trading symbol. A symbol can change or refer to different securities over time.,587,0,All rows,587,0
+psx_payouts,2,announcement_time,TIMESTAMP WITH TIME ZONE,Payout announcements,"Timestamp of the announcement, stored as a UTC instant. Convert to Asia/Karachi for local time.",587,0,All rows,587,0
+psx_payouts,3,company_name,VARCHAR,Payout announcements,Company or fund in the announcement. Spacing in the name of UBL Pakistan Enterprise ETF follows its other notices.,587,0,All rows,587,0
+psx_payouts,4,book_closure_start,DATE,Payout announcements,First day the company closes its shareholder register.,565,22,All rows,587,22
+psx_payouts,5,book_closure_end,DATE,Payout announcements,Last day of the book closure.,565,22,All rows,587,22
+psx_payouts,6,payout,VARCHAR,Payout announcements,"Payout terms as printed, including any percentage and payment stage.",587,0,All rows,587,0
+psx_payouts,7,sector,VARCHAR,Payout announcements,Industry sector named in the payout announcement.,587,0,All rows,587,0
+psx_other_quotes,1,symbol,VARCHAR,Other quotations,Trading symbol. A symbol can change or refer to different securities over time.,5534,0,All rows,5534,0
+psx_other_quotes,2,trading_date,DATE,Other quotations,Exchange session in Pakistan.,5534,0,All rows,5534,0
+psx_other_quotes,3,category,VARCHAR,Other quotations,"Listing period, possible repetition or uncertainty about price units.",5534,0,All rows,5534,0
+psx_other_quotes,4,open,DOUBLE,Other quotations,Opening price under the reported security code on a positive-volume date.,832,4702,All rows,5534,4702
+psx_other_quotes,5,high,DOUBLE,Other quotations,Reported high in PKR.,5251,283,All rows,5534,283
+psx_other_quotes,6,low,DOUBLE,Other quotations,Reported low in PKR.,5251,283,All rows,5534,283
+psx_other_quotes,7,close,DOUBLE,Other quotations,Closing price in PKR. The official close can fall outside the traded range.,5267,267,All rows,5534,267
+psx_other_quotes,8,volume,BIGINT,Other quotations,Reported quantity traded. For shares the unit is one share.,5534,0,All rows,5534,0
+psx_other_quotes,9,provider_average_price,DOUBLE,Other quotations,Average in the provider record. Separate from the daily exchange weighted price.,817,4717,All rows,5534,4717
+psx_other_quotes,10,reported_open,DOUBLE,Other quotations,"Opening field in PKR as supplied by the provider, including inactive dates.",5266,268,All rows,5534,268
+index_levels,1,provider,VARCHAR,Index levels,KHistocks or SCS. Use this part of the key when selecting a single time series.,60325,0,All rows,60325,0
+index_levels,2,index_code,VARCHAR,Index levels,Short code for the index.,60325,0,All rows,60325,0
+index_levels,3,observation_date,DATE,Index levels,Date shown for the index reading.,60325,0,All rows,60325,0
+index_levels,4,index_name,VARCHAR,Index levels,Name of the index as published.,60325,0,All rows,60325,0
+index_levels,5,open,DOUBLE,Index levels,Reported positive opening level in points. It can fall outside the reported range.,60317,8,All rows,60325,8
+index_levels,6,high,DOUBLE,Index levels,Reported high in points when the range contains the close.,60196,129,All rows,60325,129
+index_levels,7,low,DOUBLE,Index levels,Reported low in points when the range contains the close.,60196,129,All rows,60325,129
+index_levels,8,close,DOUBLE,Index levels,Positive closing index level in points.,60325,0,All rows,60325,0
+index_levels,9,turnover,DOUBLE,Index levels,Turnover in the publisher’s units.,38114,22211,All rows,60325,22211
+index_levels,10,market_cap,DOUBLE,Index levels,Combined market value in the publisher’s units.,38114,22211,All rows,60325,22211
+index_levels,11,traded_value,DOUBLE,Index levels,Value traded in the publisher’s units.,38113,22212,All rows,60325,22212
+index_levels,12,activity,DOUBLE,Index levels,Activity figure printed with the index. Its unit may vary.,19506,40819,All rows,60325,40819
+index_levels,13,change_points,DOUBLE,Index levels,Published change in index points.,19506,40819,All rows,60325,40819
+index_members,1,record_id,INTEGER,Index constituents,Identifier of the constituent entry in an index report.,2346885,0,All rows,2346885,0
+index_members,2,snapshot_date,DATE,Index constituents,Date of the index membership report. Membership may change between reports.,2346885,0,All rows,2346885,0
+index_members,3,index_name,VARCHAR,Index constituents,Name of the index as published.,2346885,0,All rows,2346885,0
+index_members,4,isin,VARCHAR,Index constituents,Printed identifier in uppercase where the 12-character format is plausible. It can be shared by different instruments.,2346881,4,All rows,2346885,4
+index_members,5,symbol,VARCHAR,Index constituents,Trading symbol. A symbol can change or refer to different securities over time.,2346885,0,All rows,2346885,0
+index_members,6,company_name,VARCHAR,Index constituents,Company name as printed in the report.,2346885,0,All rows,2346885,0
+index_members,7,price,DOUBLE,Index constituents,Reported positive price in PKR. A missing or zero quote is blank.,2346506,379,All rows,2346885,379
+index_members,8,index_weight_percent,DOUBLE,Index constituents,Percentage weight as reported. Values outside 0–100 are blank. Zero weights can occur in an entire report.,2346781,104,All rows,2346885,104
+index_members,9,free_float_shares,BIGINT,Index constituents,Shares available for public trading.,2339686,7199,All rows,2346885,7199
+index_members,10,free_float_market_cap,DOUBLE,Index constituents,Market value of those publicly traded shares.,2339621,7264,All rows,2346885,7264
+index_members,11,ordinary_shares,BIGINT,Index constituents,Total ordinary shares shown in the report.,2343196,3689,All rows,2346885,3689
+index_members,12,ordinary_shares_market_cap,DOUBLE,Index constituents,Market value of the ordinary shares.,2343196,3689,All rows,2346885,3689
+index_members,13,volume,BIGINT,Index constituents,Trading volume on the index sheet.,2346885,0,All rows,2346885,0
+index_summary,1,index_name,VARCHAR,Index composition,Name of the index as published.,26674,0,All rows,26674,0
+index_summary,2,snapshot_date,DATE,Index composition,Date of the index membership report. Membership may change between reports.,26674,0,All rows,26674,0
+index_summary,3,constituent_count,INTEGER,Index composition,Number of member rows counted in this report.,26674,0,All rows,26674,0
+index_summary,4,total_weight_percent,DOUBLE,Index composition,Sum of all reported weights in percent.,26674,0,All rows,26674,0
+index_summary,5,weight_concentration,DOUBLE,Index composition,Sum of squared weights after dividing each by the total. Higher values mean fewer companies dominate the index.,26674,0,All rows,26674,0
+index_summary,6,effective_members,DOUBLE,Index composition,One divided by weight concentration. This gives the size of an equally weighted index with the same concentration.,26674,0,All rows,26674,0
+index_summary,7,largest_weight_percent,DOUBLE,Index composition,Weight of the largest member in percent.,26674,0,All rows,26674,0
+index_summary,8,top_five_weight_percent,DOUBLE,Index composition,Combined weight of the five largest members in percent. For an index with fewer than five members this is the total weight.,26674,0,All rows,26674,0
+index_summary,9,total_free_float_value,DOUBLE,Index composition,Combined market value of freely traded shares for members with a published value.,26674,0,All rows,26674,0
+kibor,1,observation_date,DATE,Karachi interbank offered rates,Date printed on the KIBOR report.,45052,0,All rows,45052,0
+kibor,2,tenor_quantity,INTEGER,Karachi interbank offered rates,Length of the borrowing period in the units shown in tenor_unit.,45052,0,All rows,45052,0
+kibor,3,tenor_unit,VARCHAR,Karachi interbank offered rates,"Unit of the borrowing period, such as a week, month or year.",45052,0,All rows,45052,0
+kibor,4,bid,"DECIMAL(18,8)",Karachi interbank offered rates,"Rate at which banks bid to borrow for this term, as published.",45052,0,All rows,45052,0
+kibor,5,offer,"DECIMAL(18,8)",Karachi interbank offered rates,"Rate at which banks offer to lend for this term, as published.",45052,0,All rows,45052,0
+kibor,6,midpoint,DOUBLE,Karachi interbank offered rates,Arithmetic mean of the bid and offer in the printed units.,45052,0,All rows,45052,0
+kibor,7,bid_offer_spread,DOUBLE,Karachi interbank offered rates,Offer less bid in the printed units.,45052,0,All rows,45052,0
+pmex,1,quote_id,INTEGER,Observation,Unique identifier of this contract quotation.,646412,0,All rows,646412,0
+pmex,2,posted_date,DATE,Observation,Date PMEX posted the report. Trading may have taken place on another date.,646412,0,All rows,646412,0
+pmex,3,contract_code,VARCHAR,Observation,Contract code as printed. The exchange can reuse the same code for different expiry dates.,646412,0,All rows,646412,0
+pmex,4,open,"DECIMAL(38,12)",Observation,Reported open in the contract’s price units. An all-zero inactive price block is blank.,504857,141555,All rows,646412,141555
+pmex,5,high,"DECIMAL(38,12)",Observation,Reported high in the contract’s price units. An all-zero inactive price block is blank.,504857,141555,All rows,646412,141555
+pmex,6,low,"DECIMAL(38,12)",Observation,Reported low in the contract’s price units. An all-zero inactive price block is blank.,504857,141555,All rows,646412,141555
+pmex,7,close,"DECIMAL(38,12)",Observation,Reported close in the contract’s price units. An all-zero inactive price block is blank.,504856,141556,All rows,646412,141556
+pmex,8,traded_volume,"DECIMAL(38,12)",Observation,Number of units traded as reported. A blank means volume is unknown.,646365,47,All rows,646412,47
+pmex,9,settlement_price,"DECIMAL(38,12)",Observation,Reported settlement price in the contract’s quoted units.,646412,0,All rows,646412,0
+pmex,10,conversion_rate,"DECIMAL(38,12)",Observation,Conversion figure reported for this contract. Check the contract terms for units.,604576,41836,All rows,646412,41836
+pmex,11,log_return_1,DOUBLE,Indicators,"Natural log of the closing price divided by the previous close. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open, which is the previous settlement of that contract. It covers one settlement step. Traded rows of such codes are blank. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction.",407836,238576,All rows,646412,238576
+pmex,12,log_return_5,DOUBLE,Indicators,Natural log of the closing price divided by the close 5 observations earlier.,123054,523358,All rows,646412,523358
+pmex,13,log_return_20,DOUBLE,Indicators,Natural log of the closing price divided by the close 20 observations earlier.,59564,586848,All rows,646412,586848
+pmex,14,volatility_20,DOUBLE,Indicators,Sample standard deviation of the last 20 log returns.,59564,586848,All rows,646412,586848
+pmex,15,true_range,DOUBLE,Indicators,"Largest of the high minus low and the distances from the previous close to today’s high and low. Up to 24 October 2020, an untraded row of a code with several quotes on one date uses its own open as the previous close. Thirteen of these untraded rows are blank because a faulty source price gives a log change above 0.5 in either direction.",407875,238537,All rows,646412,238537
+pmex,16,average_true_range_14,DOUBLE,Indicators,Average trading range using Wilder’s smoothing over 14 observations.,83817,562595,All rows,646412,562595
+pmex,17,close_position,DOUBLE,Indicators,"Where the close falls in the high to low range. A value of −1 means the low, 0 the midpoint and 1 the high.",435498,210914,All rows,646412,210914
+pmex,18,log_volume,DOUBLE,Indicators,Natural log of one plus reported trading volume.,646365,47,All rows,646412,47
+pmex,19,no_trade_share_20,DOUBLE,Indicators,Fraction of the last 20 observations without a trade. It is blank when the trading status of any of them is unknown.,163787,482625,All rows,646412,482625
+pmex,20,settlement_gap_ratio,DOUBLE,Indicators,"Settlement price divided by the closing price, minus one.",498527,147885,All rows,646412,147885
+psx_futures,1,record_id,INTEGER,Observation,Identifier of the contract observation in a futures report.,347306,0,All rows,347306,0
+psx_futures,2,request_date,DATE,Observation,Date the futures report was requested. It may differ from the trading date.,347306,0,All rows,347306,0
+psx_futures,3,contract_code,VARCHAR,Observation,Contract code including the expiry suffix where available.,347306,0,All rows,347306,0
+psx_futures,4,category,VARCHAR,Observation,Category printed beside the futures code.,242411,104895,All rows,347306,104895
+psx_futures,5,open_interest_contracts,BIGINT,Observation,"Number of contracts still open. For weekly reports up to April 2008 this is the count for the day of the report. Before 26 September 2005 the reports print shares, which are divided by 500.",347089,217,All rows,347306,217
+psx_futures,6,open_interest_volume,BIGINT,Observation,Number of shares represented by the open positions. For weekly reports from 26 September 2005 to April 2008 this is the contract count multiplied by 500.,347089,217,All rows,347306,217
+psx_futures,7,open_interest_value,BIGINT,Observation,Value of the open positions in the report’s units. For weekly reports this is the amount for the day of the report.,347031,275,All rows,347306,275
+psx_futures,8,free_float_volume,BIGINT,Observation,Number of shares available for public trading as reported.,324284,23022,All rows,347306,23022
+psx_futures,9,free_float_percent,DOUBLE,Observation,Percentage of the free float shown in the report.,324199,23107,All rows,347306,23107
+psx_futures,10,log_contracts,DOUBLE,Indicators,Natural log of one plus the number of open contracts.,347089,217,All rows,347306,217
+psx_futures,11,contract_change,DOUBLE,Indicators,"Open contracts minus the count for this code on the previous available report. It is blank when the code is not on that report, or when more than one trading day between the two has no report. It is also blank for WTL-SEP on 5 September 2018, because it is not settled whether the repeated rows of 27 August to 4 September are one position or two.",333385,13921,All rows,347306,13921
+psx_futures,12,contract_change_ratio,DOUBLE,Indicators,Change in open contracts divided by the count on the previous available report. It is blank when that count is zero or when contract_change is blank.,329284,18022,All rows,347306,18022
+psx_futures,13,log_volume,DOUBLE,Indicators,Natural log of one plus open interest volume.,347089,217,All rows,347306,217
+psx_futures,14,log_value,DOUBLE,Indicators,Natural log of one plus the value of open positions.,347031,275,All rows,347306,275
+psx_futures,15,volume_per_contract,DOUBLE,Indicators,Open interest volume divided by the number of open contracts.,342844,4462,All rows,347306,4462
+psx_futures,16,contract_rank,DOUBLE,Indicators,"Rank by open contracts within the report, from 0 for lowest to 1 for highest. Ties share a rank. Rows without a count are left out. A repeated row counts once, except in the seven WTL-SEP pairs of 27 August to 4 September 2018, where both rows count.",347089,217,All rows,347306,217
+psx_index_futures,1,contract_code,VARCHAR,KSE-30 index futures prices,Exchange code for a KSE-30 contract. The suffix identifies the delivery month.,37,0,All rows,37,0
+psx_index_futures,2,trading_date,DATE,KSE-30 index futures prices,Exchange session in Pakistan.,37,0,All rows,37,0
+psx_index_futures,3,open,DOUBLE,KSE-30 index futures prices,Opening price on a traded date in index points.,37,0,All rows,37,0
+psx_index_futures,4,high,DOUBLE,KSE-30 index futures prices,Daily high in index points.,37,0,All rows,37,0
+psx_index_futures,5,low,DOUBLE,KSE-30 index futures prices,Daily low in index points.,37,0,All rows,37,0
+psx_index_futures,6,close,DOUBLE,KSE-30 index futures prices,Closing price or daily mark in index points.,37,0,All rows,37,0
+psx_index_futures,7,volume,BIGINT,KSE-30 index futures prices,Contracts traded.,37,0,All rows,37,0
+psx_index_futures,8,reference_price,DOUBLE,KSE-30 index futures prices,Reference price in index points.,37,0,All rows,37,0
+psx_index_futures,9,printed_name,VARCHAR,KSE-30 index futures prices,Instrument name or abbreviation in the market summary.,37,0,All rows,37,0
+psx_index_futures,10,sector_code,VARCHAR,KSE-30 index futures prices,Sector code printed by the exchange. Preserve leading zeros.,37,0,All rows,37,0
+psx_debt,1,symbol,VARCHAR,PSX debt quotations,Security code on the debt market.,17077,0,All rows,17077,0
+psx_debt,2,trading_date,DATE,PSX debt quotations,Exchange session in Pakistan.,17077,0,All rows,17077,0
+psx_debt,3,category,VARCHAR,PSX debt quotations,Instrument type where identified. Debt is the broad category where a more specific type was unavailable.,17077,0,All rows,17077,0
+psx_debt,4,open,DOUBLE,PSX debt quotations,Opening price on a traded date in the instrument’s quoted price units.,62,17015,All rows,17077,17015
+psx_debt,5,high,DOUBLE,PSX debt quotations,Daily high in the instrument’s quoted price units.,16975,102,All rows,17077,102
+psx_debt,6,low,DOUBLE,PSX debt quotations,Daily low in the instrument’s quoted price units.,16975,102,All rows,17077,102
+psx_debt,7,close,DOUBLE,PSX debt quotations,Closing price or daily mark in the instrument’s quoted price units.,17002,75,All rows,17077,75
+psx_debt,8,volume,BIGINT,PSX debt quotations,Quantity as reported for the instrument. Government debt may be quoted in face amount.,17077,0,All rows,17077,0
+psx_debt,9,provider_average_price,DOUBLE,PSX debt quotations,Average price supplied by the provider in the quoted units.,7,17070,All rows,17077,17070
+psx_debt,10,reported_open,DOUBLE,PSX debt quotations,Provider opening field in the quoted units. It may represent a valuation mark.,16907,170,All rows,17077,170
+psx_debt,11,printed_name,VARCHAR,PSX debt quotations,Instrument name or abbreviation in the market summary.,71,17006,All rows,17077,17006
+psx_debt,12,sector_code,VARCHAR,PSX debt quotations,Sector code printed by the exchange. Preserve leading zeros.,70,17007,All rows,17077,17007
+psx_debt,13,reference_price,DOUBLE,PSX debt quotations,Reference price in the instrument’s quoted price units.,71,17006,All rows,17077,17006
+sbp_bill_auctions,1,observation_id,VARCHAR,Treasury bill auctions,Identifier of this auction observation.,734,0,All rows,734,0
+sbp_bill_auctions,2,event_id,VARCHAR,Treasury bill auctions,Auction identifier shared by observations for the same event.,734,0,All rows,734,0
+sbp_bill_auctions,3,auction_date,DATE,Treasury bill auctions,"Date of the linked auction, using the reviewed event date.",734,0,All rows,734,0
+sbp_bill_auctions,4,auction_number,BIGINT,Treasury bill auctions,Treasury bill auction number.,734,0,All rows,734,0
+sbp_bill_auctions,5,proceeds_pkr_m,DOUBLE,Treasury bill auctions,Cash raised as shown in the auction report. 0 means that every bid was rejected. Amounts are in millions of Pakistani rupees.,734,0,All rows,734,0
+sbp_bill_auctions,6,weighted_average_yield_1_month,DOUBLE,Treasury bill auctions,"Weighted average yield for the 1-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.",41,693,All rows,734,693
+sbp_bill_auctions,7,weighted_average_yield_3_month,DOUBLE,Treasury bill auctions,"Weighted average yield for the 3-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.",618,116,All rows,734,116
+sbp_bill_auctions,8,weighted_average_yield_6_month,DOUBLE,Treasury bill auctions,"Weighted average yield for the 6-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.",609,125,All rows,734,125
+sbp_bill_auctions,9,weighted_average_yield_12_month,DOUBLE,Treasury bill auctions,"Weighted average yield for the 12-month term, on the published scale. Blank when no bids were accepted for this term or it was not offered.",552,182,All rows,734,182
+sbp_bill_tenors,1,observation_id,VARCHAR,Treasury bill terms,Identifier of this auction observation.,1005,0,All rows,1005,0
+sbp_bill_tenors,2,event_id,VARCHAR,Treasury bill terms,Auction identifier shared by observations for the same event.,1005,0,All rows,1005,0
+sbp_bill_tenors,3,auction_date,DATE,Treasury bill terms,"Date of the linked auction, using the reviewed event date.",1005,0,All rows,1005,0
+sbp_bill_tenors,4,auction_number,BIGINT,Treasury bill terms,Treasury bill auction number.,1005,0,All rows,1005,0
+sbp_bill_tenors,5,isin,VARCHAR,Treasury bill terms,International Securities Identification Number printed in the report.,992,13,All rows,1005,13
+sbp_bill_tenors,6,issue_date,DATE,Treasury bill terms,Date the government issued the security.,1005,0,All rows,1005,0
+sbp_bill_tenors,7,settlement_date,DATE,Treasury bill terms,"Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date.",1005,0,All rows,1005,0
+sbp_bill_tenors,8,maturity_date,DATE,Treasury bill terms,Date on which the bill is redeemed.,1005,0,All rows,1005,0
+sbp_bill_tenors,9,term_label,VARCHAR,Treasury bill terms,"Borrowing term as printed, including the original unit.",1005,0,All rows,1005,0
+sbp_bill_tenors,10,cutoff_price,DOUBLE,Treasury bill terms,Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.,881,124,All rows,1005,124
+sbp_bill_tenors,11,cutoff_yield,DOUBLE,Treasury bill terms,"Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it.",881,124,All rows,1005,124
+sbp_bill_tenors,12,weighted_average_yield,DOUBLE,Treasury bill terms,"Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.",881,124,All rows,1005,124
+sbp_bill_tenors,13,noncompetitive_price,DOUBLE,Treasury bill terms,"Price applied to noncompetitive bids. Blank when no noncompetitive bids were accepted, and for all bonds.",877,128,All rows,1005,128
+sbp_bill_tenors,14,offered_competitive_face_pkr_m,DOUBLE,Treasury bill terms,Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,15,offered_competitive_proceeds_pkr_m,DOUBLE,Treasury bill terms,Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.,1004,1,All rows,1005,1
+sbp_bill_tenors,16,offered_noncompetitive_face_pkr_m,DOUBLE,Treasury bill terms,Face value of submitted noncompetitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,17,accepted_competitive_face_pkr_m,DOUBLE,Treasury bill terms,Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,18,accepted_competitive_proceeds_pkr_m,DOUBLE,Treasury bill terms,Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,19,accepted_noncompetitive_face_pkr_m,DOUBLE,Treasury bill terms,Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,20,accepted_noncompetitive_proceeds_pkr_m,DOUBLE,Treasury bill terms,Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,21,target_pkr_m,DOUBLE,Treasury bill terms,Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.,1005,0,All rows,1005,0
+sbp_bill_tenors,22,target_scope,VARCHAR,Treasury bill terms,Whether the target covers one term or all terms together. Count a shared target only once.,1005,0,All rows,1005,0
+sbp_bonds,1,observation_id,VARCHAR,Security report,Identifier of this auction observation.,127,0,All rows,127,0
+sbp_bonds,2,event_id,VARCHAR,Security report,Auction identifier shared by observations for the same event.,127,0,All rows,127,0
+sbp_bonds,3,auction_date,DATE,Security report,"Date of the linked auction, using the reviewed event date.",127,0,All rows,127,0
+sbp_bonds,4,isin,VARCHAR,Security report,International Securities Identification Number printed in the report.,127,0,All rows,127,0
+sbp_bonds,5,issue_date,DATE,Security report,Date the government issued the security.,127,0,All rows,127,0
+sbp_bonds,6,settlement_date,DATE,Security report,"Date the buyer pays for the securities. For Treasury bills this is the issue date, because the report has no separate settlement date.",127,0,All rows,127,0
+sbp_bonds,7,maturity_date,DATE,Security report,Date of the final repayment of principal.,127,0,All rows,127,0
+sbp_bonds,8,tenor_months,BIGINT,Security report,"Time to maturity in months, where the report gives a monthly term.",127,0,All rows,127,0
+sbp_bonds,9,auction_type,VARCHAR,Security report,Whether the auction offers a new security or reopens an existing one.,127,0,All rows,127,0
+sbp_bonds,10,coupon_structure,VARCHAR,Security report,"How interest is paid, such as a fixed coupon or no coupon.",127,0,All rows,127,0
+sbp_bonds,11,coupon_rate,DOUBLE,Security report,"Interest rate stated on the security, on the published scale.",127,0,All rows,127,0
+sbp_bonds,12,cutoff_price,DOUBLE,Security report,Price at the boundary between accepted and rejected bids. Blank when no bids were accepted. Older bond reports do not give it.,107,20,All rows,127,20
+sbp_bonds,13,cutoff_yield,DOUBLE,Security report,"Yield at the auction cutoff, on the published scale. Blank when no bids were accepted. Older bond reports do not give it.",107,20,All rows,127,20
+sbp_bonds,14,weighted_average_yield,DOUBLE,Security report,"Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.",107,20,All rows,127,20
+sbp_bonds,15,offered_competitive_face_pkr_m,DOUBLE,Security report,Face value of submitted competitive bids. 0 means that none were received. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,16,offered_competitive_proceeds_pkr_m,DOUBLE,Security report,Cash value of submitted competitive bids. 0 means that none were received. The report gives no cash value for the 12-month bill of 6 December 2017. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,17,target_pkr_m,DOUBLE,Security report,Amount the government aimed to raise. Check whether the target covers all terms. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,18,accepted_competitive_face_pkr_m,DOUBLE,Security report,Face value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,19,accepted_competitive_proceeds_pkr_m,DOUBLE,Security report,Cash value of accepted competitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,20,accepted_noncompetitive_face_pkr_m,DOUBLE,Security report,Face value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,21,accepted_noncompetitive_proceeds_pkr_m,DOUBLE,Security report,Cash value of accepted noncompetitive bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,22,short_sale_accepted_face_pkr_m,DOUBLE,Security report,Face value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,23,short_sale_accepted_proceeds_pkr_m,DOUBLE,Security report,Cash value of accepted short sales. 0 means none. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,24,total_accepted_face_pkr_m,DOUBLE,Security report,Total face value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,25,total_accepted_proceeds_pkr_m,DOUBLE,Security report,Total cash value of accepted bids. 0 means that none were accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_bonds,26,tenor_observation_id,VARCHAR,Tenor report,Identifier in the auction results by maturity.,127,0,All rows,127,0
+sbp_bonds,27,tenor_weighted_average_yield,DOUBLE,Tenor report,"Maturity report. Average yield weighted by the amount accepted, on the published scale. Blank when no bids were accepted.",107,20,All rows,127,20
+sbp_bonds,28,tenor_accepted_face_pkr_m,DOUBLE,Tenor report,Maturity report. Face value accepted for the reported entry. 0 means that nothing was accepted. Amounts are in millions of Pakistani rupees.,127,0,All rows,127,0
+sbp_macro,1,series_row_id,INTEGER,Observation,Unique identifier of this series observation.,9897,0,All rows,9897,0
+sbp_macro,2,series_id,VARCHAR,Observation,Code for the economic series. The method or frequency may change over time.,9897,0,All rows,9897,0
+sbp_macro,3,definition_id,VARCHAR,Observation,"Measurement definition for this series, including its unit, scale and frequency.",9897,0,All rows,9897,0
+sbp_macro,4,period_start,DATE,Observation,First date covered by this observation.,9897,0,All rows,9897,0
+sbp_macro,5,period_end_exclusive,DATE,Observation,First date after the period covered by this observation.,9897,0,All rows,9897,0
+sbp_macro,6,frequency,VARCHAR,Observation,How often the series reports a value.,9897,0,All rows,9897,0
+sbp_macro,7,unit,VARCHAR,Observation,"Unit of measurement before applying the scale, such as PKR or USD.",9897,0,All rows,9897,0
+sbp_macro,8,scale_exponent,INTEGER,Observation,"Multiply the reported value by 10 raised to this power. For example, 6 means millions.",9897,0,All rows,9897,0
+sbp_macro,9,value,"DECIMAL(38,12)",Observation,Figure for this period. Read it with the unit and scale exponent.,9897,0,All rows,9897,0
+sbp_macro,10,days_since_previous,INTEGER,Indicators,Calendar days since the preceding observation in the same series. Blank where a series starts or restarts.,9868,29,All rows,9897,29
+sbp_macro,11,value_change,DOUBLE,Indicators,Current value minus the previous value. Blank where a series starts or restarts.,9868,29,All rows,9897,29
+sbp_macro,12,change_ratio,DOUBLE,Indicators,Change divided by the previous value. A value of 0.05 means a 5% rise. Blank when the previous value is zero or negative. Use value_change there.,9742,155,All rows,9897,155
+sbp_macro,13,z_score_12,DOUBLE,Indicators,Distance from the 12-observation average in standard deviations. The window does not cross a restart of the series.,9604,293,All rows,9897,293
+sbp_macro,14,standard_deviation_12,DOUBLE,Indicators,Sample standard deviation of the latest 12 values. The window does not cross a restart of the series.,9604,293,All rows,9897,293
+sbp_macro_releases,1,series_id,VARCHAR,Monthly statistical bulletins,Code for the economic series. The method or frequency may change over time.,3564,0,All rows,3564,0
+sbp_macro_releases,2,period_start,DATE,Monthly statistical bulletins,First date covered by this observation.,3564,0,All rows,3564,0
+sbp_macro_releases,3,period_end_exclusive,DATE,Monthly statistical bulletins,First date after the period covered by this observation.,3564,0,All rows,3564,0
+sbp_macro_releases,4,issue_date,DATE,Monthly statistical bulletins,Date listed for this bulletin. It may differ from the publication date.,3564,0,All rows,3564,0
+sbp_macro_releases,5,unit,VARCHAR,Monthly statistical bulletins,"Unit of measurement before applying the scale, such as PKR or USD.",3564,0,All rows,3564,0
+sbp_macro_releases,6,scale_exponent,BIGINT,Monthly statistical bulletins,"Multiply the reported value by 10 raised to this power. For example, 6 means millions.",3564,0,All rows,3564,0
+sbp_macro_releases,7,value,"DECIMAL(38,12)",Monthly statistical bulletins,Figure for this period. Read it with the unit and scale exponent.,3564,0,All rows,3564,0
+sbp_macro_releases,8,previous_value,"DECIMAL(38,12)",Monthly statistical bulletins,Value in the previous available bulletin for this same period. It equals the current value when the figure did not change. Blank for the first report.,3107,457,All rows,3564,457

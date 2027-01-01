@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "Cite PakMarkets V1, the table ID and the original provider."
+message: "Cite PakMarkets V1, the table and the original provider."
 title: "PakMarkets"
+type: dataset
 authors:
   - family-names: "Ali"
     given-names: "Muhammad Zulfiqar"
 version: "V1"
-date-released: 2027-01-01
+date-released: 2027-01-02
 url: "https://github.com/zulfkicar/pakmarkets/releases/tag/V1"
-abstract: "Pakistan financial data through September 2026. V1 revision 2026-12-30, published 2027-01-01 with 28 Parquet data tables and a 75-table full archive. SHA-256 of SHA256SUMS.txt is c71bc1cf4fefaf2e9697f339a3b9647baaa7ed41f246f8a329571a4ee3db5feb."
+repository-code: "https://github.com/zulfkicar/pakmarkets"
+abstract: "Pakistan financial data with 23 Parquet tables. The PSX observations span June 1998 to September 2026. SHA-256 of SHA256SUMS.txt is 5c319450088bb12ce0ce3adec18b6af2e5a29310b6470ab789b634d16236ffa0."

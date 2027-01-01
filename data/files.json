@@ -1,12 +1,13 @@
 [
   {
-    "id": "psx_daily",
-    "title": "Daily share prices",
-    "group": "Stocks",
-    "name": "psx_daily.parquet",
-    "rows": 3629228,
-    "bytes": 42737641,
-    "sha256": "472a380358e196b357f14bba045971ca260876272f3e6d9b71a97cd6c86d35d7",
+    "id": "psx",
+    "name": "psx.parquet",
+    "path": "psx.parquet",
+    "sha256": "332340b2105bb6445c22036730f89bb34126ed2bb56a011e9271d04c83a1e064",
+    "bytes": 518978855,
+    "title": "PSX daily market data",
+    "group": "Daily market",
+    "rows": 3614857,
     "keys": [
       "symbol",
       "trading_date"
@@ -19,80 +20,14 @@
       "low": "DOUBLE",
       "close": "DOUBLE",
       "volume": "BIGINT",
-      "average_price": "DOUBLE"
-    },
-    "sources": [
-      "core.psx_daily_quotations",
-      "corrections.psx_source_corrections"
-    ],
-    "description": "Daily prices and volume for 723 codes, including dates without trades. The 681 reviewed edits apply across this file and the separate reference prices. Missing prices and known placeholders are blank. A flat range may reflect a carried close. Averages require a positive price and volume."
-  },
-  {
-    "id": "psx_trades",
-    "title": "Traded shares with complete prices",
-    "group": "Stocks",
-    "name": "psx_trades.parquet",
-    "rows": 1703557,
-    "bytes": 23473483,
-    "sha256": "8bcfffa3dd682fb05e7a803d6565f2b8b2d3001cfebb51e2b6bc8e51702a0552",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "trading_date": "DATE",
-      "open": "DOUBLE",
-      "high": "DOUBLE",
-      "low": "DOUBLE",
-      "close": "DOUBLE",
-      "volume": "BIGINT"
-    },
-    "sources": [
-      "core.psx_daily_quotations",
-      "corrections.psx_source_corrections"
-    ],
-    "description": "Daily open, high, low, close and positive volume for 696 codes. Both the open and the close must lie inside a positive range. This excludes real trades with incomplete or inconsistent prices, especially in early reports."
-  },
-  {
-    "id": "psx_references",
-    "title": "Reported reference prices",
-    "group": "Stocks",
-    "name": "psx_references.parquet",
-    "rows": 1778040,
-    "bytes": 3903742,
-    "sha256": "d7af91b91a7d1d9ece6fa8155962cd083325e70a6e135a8b54c7a7dd4601de16",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "trading_date": "DATE",
-      "reference_price": "DOUBLE"
-    },
-    "sources": [
-      "core.psx_daily_quotations",
-      "corrections.psx_source_corrections"
-    ],
-    "description": "Positive references from the provider and PSX closing summaries, including 1,517 recovered for 4–8 November 2013. Excludes inferences from openings, previous closes and inactive rates."
-  },
-  {
-    "id": "psx_adjusted",
-    "title": "Adjusted share prices",
-    "group": "Stocks",
-    "name": "psx_adjusted.parquet",
-    "rows": 1362831,
-    "bytes": 50697498,
-    "sha256": "0d0022c024d751a5d101fe45e72dcb4acb71c25a86358efde93f967530249bd9",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "trading_date": "DATE",
-      "adjustment_segment": "VARCHAR",
+      "reference_price": "DOUBLE",
+      "weighted_average": "DOUBLE",
+      "provider_average_price": "DOUBLE",
+      "previous_traded_date": "DATE",
+      "return_sessions": "INTEGER",
+      "gross_return": "DOUBLE",
+      "segment_start": "DATE",
+      "basis_date": "DATE",
       "open_share_adjusted": "DOUBLE",
       "high_share_adjusted": "DOUBLE",
       "low_share_adjusted": "DOUBLE",
@@ -105,51 +40,21 @@
       "high_distribution_adjusted": "DOUBLE",
       "low_distribution_adjusted": "DOUBLE",
       "close_distribution_adjusted": "DOUBLE",
-      "adjusted_volume": "DOUBLE"
-    },
-    "sources": [
-      "prices.adjusted_history"
-    ],
-    "description": "Screened prices for 454 codes from 11 November 2013. Choose share, capital or distribution adjustment and compare levels within one adjustment segment. These prices follow the original V1 return calculation. Use the returns table to measure holding gains."
-  },
-  {
-    "id": "psx_returns",
-    "title": "Returns between trades",
-    "group": "Stocks",
-    "name": "psx_returns.parquet",
-    "rows": 1083238,
-    "bytes": 7190804,
-    "sha256": "255020cf1ece187faa56438814f551a02c081490d02c209bae973a2b78911af4",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "previous_traded_date": "DATE",
-      "trading_date": "DATE",
-      "gross_return": "DOUBLE"
-    },
-    "sources": [
-      "prices.adjusted_history"
-    ],
-    "description": "Gross holding returns as fractions, including reviewed entitlements. Each interval uses the full V1 conservative return. It passes the reported-reference screen and crosses no unresolved notice. Both dates matter. A gap can span several months."
-  },
-  {
-    "id": "psx_indicators",
-    "title": "Share indicators",
-    "group": "Stocks",
-    "name": "psx_indicators.parquet",
-    "rows": 3629228,
-    "bytes": 387881696,
-    "sha256": "d940faa40678d7162b751ee80e1f4f8384e5808d2a260271e4e31e53c4d97a61",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "trading_date": "DATE",
+      "adjusted_volume": "DOUBLE",
+      "last_cum_trade_date": "DATE",
+      "event_id": "VARCHAR",
+      "action_class": "VARCHAR",
+      "pre_action_price": "DOUBLE",
+      "share_multiplier": "DOUBLE",
+      "cash_per_old_share": "DOUBLE",
+      "rights_per_old_share": "DOUBLE",
+      "subscription_price": "DOUBLE",
+      "capital_reference": "DOUBLE",
+      "distribution_reference": "DOUBLE",
+      "capital_factor": "DOUBLE",
+      "distribution_factor": "DOUBLE",
+      "volume_factor": "DOUBLE",
+      "pre_action_price_date": "DATE",
       "return_1": "DOUBLE",
       "log_return_1": "DOUBLE",
       "log_return_5": "DOUBLE",
@@ -175,84 +80,67 @@
       "parkinson_volatility_20": "DOUBLE",
       "garman_klass_volatility_20": "DOUBLE",
       "close_position": "DOUBLE",
+      "zero_volume_share_20": "DOUBLE",
+      "unchanged_share_20": "DOUBLE",
+      "weekday": "TINYINT",
+      "month": "TINYINT",
+      "estimated_open": "DOUBLE",
+      "estimated_high": "DOUBLE",
+      "estimated_low": "DOUBLE",
+      "early_median_open": "DOUBLE",
+      "open_p10": "DOUBLE",
+      "open_p90": "DOUBLE",
+      "training_rows": "BIGINT",
+      "estimated_upper_limit": "DOUBLE",
+      "estimated_lower_limit": "DOUBLE",
+      "up_limit_ratio": "DOUBLE",
+      "down_limit_ratio": "DOUBLE",
       "estimated_turnover": "DOUBLE",
       "average_turnover_20": "DOUBLE",
       "amihud_illiquidity_20": "DOUBLE",
-      "zero_volume_share_20": "DOUBLE",
-      "unchanged_share_20": "DOUBLE",
-      "weekday": "DOUBLE",
-      "month": "DOUBLE"
+      "conditional_previous_traded_date": "DATE",
+      "conditional_gross_return": "DOUBLE",
+      "conditional_last_cum_trade_date": "DATE",
+      "conditional_event_id": "VARCHAR",
+      "conditional_action_class": "VARCHAR",
+      "conditional_pre_action_price": "DOUBLE",
+      "conditional_share_multiplier": "DOUBLE",
+      "conditional_cash_per_old_share": "DOUBLE",
+      "conditional_rights_per_old_share": "DOUBLE",
+      "conditional_subscription_price": "DOUBLE",
+      "conditional_capital_reference": "DOUBLE",
+      "conditional_distribution_reference": "DOUBLE",
+      "conditional_capital_factor": "DOUBLE",
+      "conditional_distribution_factor": "DOUBLE",
+      "conditional_volume_factor": "DOUBLE",
+      "conditional_pre_action_price_date": "DATE",
+      "reported_open": "DOUBLE",
+      "reported_high": "DOUBLE",
+      "reported_low": "DOUBLE",
+      "archive_open": "DOUBLE",
+      "archive_low": "DOUBLE",
+      "exchange_symbol": "VARCHAR",
+      "exchange_volume": "BIGINT",
+      "average_page": "INTEGER",
+      "printed_name": "VARCHAR",
+      "sector_code": "VARCHAR"
     },
     "sources": [
-      "strict.psx_raw_feature_v1",
-      "corrections.psx_corrected_features"
-    ],
-    "description": "Thirty indicators plus weekday and month. The 78 corrected codes use their full recalculated histories. Calculations use the V1 inputs before display blanks are applied. Short histories, invalid ranges and undefined ratios leave gaps."
-  },
-  {
-    "id": "psx_actions",
-    "title": "Corporate action factors",
-    "group": "Stocks",
-    "name": "psx_actions.parquet",
-    "rows": 4570,
-    "bytes": 107774,
-    "sha256": "a0b6a745da7048d15a6999c8753019b328f9ef340a0dd2dc1a4487939eeead6f",
-    "keys": [
-      "event_id"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "effective_date": "DATE",
-      "event_id": "VARCHAR",
-      "action_class": "VARCHAR",
-      "capital_reference": "DOUBLE",
-      "distribution_reference": "DOUBLE",
-      "capital_factor": "DOUBLE",
-      "distribution_factor": "DOUBLE",
-      "volume_factor": "DOUBLE"
-    },
-    "sources": [
-      "prices.event_factors",
-      "prices.action_examples"
-    ],
-    "description": "One row per reviewed event with its effective date, type and price and volume multipliers. Decimal factors are stored as double-precision numbers. Use the full archive for the original decimal strings and supporting documents."
-  },
-  {
-    "id": "psx_estimated_limits",
-    "title": "Estimated price limits",
-    "group": "Stocks",
-    "name": "psx_estimated_limits.parquet",
-    "rows": 1682913,
-    "bytes": 10354244,
-    "sha256": "252f725b640a03db5e8fdab57728b6dda2c17ccd45ef25cc4e84695412741ace",
-    "keys": [
-      "symbol",
-      "trading_date"
-    ],
-    "columns": {
-      "symbol": "VARCHAR",
-      "trading_date": "DATE",
-      "reference_price": "DOUBLE",
-      "upper_limit": "DOUBLE",
-      "lower_limit": "DOUBLE",
-      "up_limit_ratio": "DOUBLE",
-      "down_limit_ratio": "DOUBLE"
-    },
-    "sources": [
-      "diagnostic.psx_price_limit_observation_v1",
-      "core.psx_daily_quotations",
-      "corrections.psx_source_corrections"
-    ],
-    "description": "Modelled bands with a matching reported reference and a positive lower bound. The reference must lie inside the band. Minimum moves in this subset are PKR 1 each way and the tick is PKR 0.01. See the separate guide for all 17 regimes and the earlier estimates."
+      "PSX",
+      "KHistocks / Business Recorder",
+      "Issuer records",
+      "Historical price archives"
+    ]
   },
   {
     "id": "psx_sessions",
-    "title": "Trading dates",
-    "group": "Stocks",
     "name": "psx_sessions.parquet",
-    "rows": 6984,
-    "bytes": 16599,
+    "path": "calendar/psx_sessions.parquet",
     "sha256": "723d03959acb30ab2e0ec1c8faa4002b6f8046ff19cc9fb208c80de13a354105",
+    "bytes": 16599,
+    "title": "Trading calendar",
+    "group": "Calendar",
+    "rows": 6984,
     "keys": [
       "trading_date"
     ],
@@ -260,18 +148,164 @@
       "trading_date": "DATE"
     },
     "sources": [
-      "core.psx_session_calendar"
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_announcements",
+    "name": "psx_announcements.parquet",
+    "path": "companies/psx_announcements.parquet",
+    "sha256": "fb573885ecf1fba7e11a0b64a991714b12cdcdc4d7c2fd3f654ca5affb0af803",
+    "bytes": 39033,
+    "title": "Company announcements and earnings",
+    "group": "Companies",
+    "rows": 1252,
+    "keys": [
+      "company_name",
+      "announced_at"
     ],
-    "description": "Session dates from the V1 calendar, including seven dates traded despite a listed holiday and four sessions missing from the quotation archive. A session need not contain a quotation for any particular stock."
+    "columns": {
+      "company_name": "VARCHAR",
+      "symbol": "VARCHAR",
+      "announced_at": "TIMESTAMP",
+      "period_end": "DATE",
+      "period": "VARCHAR",
+      "statement_basis": "VARCHAR",
+      "entitlement": "VARCHAR",
+      "meeting_date": "DATE",
+      "meeting_type": "VARCHAR",
+      "book_closure_start": "DATE",
+      "book_closure_end": "DATE",
+      "profit_before_tax": "DOUBLE",
+      "profit_after_tax": "DOUBLE",
+      "earnings_per_share": "DOUBLE",
+      "annual_statement_basis": "VARCHAR",
+      "annual_profit_before_tax": "DOUBLE",
+      "annual_profit_after_tax": "DOUBLE",
+      "annual_earnings_per_share": "DOUBLE"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_issuer_securities",
+    "name": "psx_issuer_securities.parquet",
+    "path": "companies/psx_issuer_securities.parquet",
+    "sha256": "e94ac3283bea466a631d6efe7ef2d7f4d101ed51793ce703376071571be714f3",
+    "bytes": 8695,
+    "title": "Issuers and securities",
+    "group": "Companies",
+    "rows": 501,
+    "keys": [
+      "company_name",
+      "symbol"
+    ],
+    "columns": {
+      "company_name": "VARCHAR",
+      "symbol": "VARCHAR"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_book_closures",
+    "name": "psx_book_closures.parquet",
+    "path": "companies/psx_book_closures.parquet",
+    "sha256": "5060c1f7b8f64e249db76227019c9df92028c6d5e6d7f98ba405f1542989df5c",
+    "bytes": 8605,
+    "title": "Book closures",
+    "group": "Companies",
+    "rows": 330,
+    "keys": [
+      "company_name",
+      "book_closure_start",
+      "book_closure_end"
+    ],
+    "columns": {
+      "company_name": "VARCHAR",
+      "symbol": "VARCHAR",
+      "book_closure_start": "DATE",
+      "book_closure_end": "DATE",
+      "first_quotation": "DATE",
+      "last_quotation": "DATE"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_meetings",
+    "name": "psx_meetings.parquet",
+    "path": "companies/psx_meetings.parquet",
+    "sha256": "b9f2e0412275981bebb98a241cfaf75709129555b5768186b8325e07f4d6e7a7",
+    "bytes": 7724,
+    "title": "Company meetings",
+    "group": "Companies",
+    "rows": 259,
+    "keys": [
+      "company_name",
+      "meeting_date",
+      "meeting_time",
+      "location"
+    ],
+    "columns": {
+      "company_name": "VARCHAR",
+      "symbol": "VARCHAR",
+      "meeting_date": "DATE",
+      "meeting_time": "TIME",
+      "location": "VARCHAR",
+      "first_quotation": "DATE",
+      "last_quotation": "DATE"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_entitlements",
+    "name": "psx_entitlements.parquet",
+    "path": "companies/psx_entitlements.parquet",
+    "sha256": "9ca414b20d3f49a415f0ac204ce34fe7079babe71afa142eda1296b452b2eded",
+    "bytes": 7266,
+    "title": "Shareholder entitlements",
+    "group": "Companies",
+    "rows": 162,
+    "keys": [
+      "company_name",
+      "book_closure_start",
+      "book_closure_end",
+      "ex_price_date",
+      "entitlement",
+      "amount",
+      "unit"
+    ],
+    "columns": {
+      "company_name": "VARCHAR",
+      "symbol": "VARCHAR",
+      "book_closure_start": "DATE",
+      "book_closure_end": "DATE",
+      "ex_price_date": "DATE",
+      "entitlement": "VARCHAR",
+      "amount": "DOUBLE",
+      "unit": "VARCHAR",
+      "first_quotation": "DATE",
+      "last_quotation": "DATE"
+    },
+    "sources": [
+      "PSX"
+    ]
   },
   {
     "id": "psx_listings",
-    "title": "Dated listings with stock codes",
-    "group": "Stocks",
     "name": "psx_listings.parquet",
-    "rows": 83,
-    "bytes": 2694,
+    "path": "companies/psx_listings.parquet",
     "sha256": "5491d141705a1335af8f2d5b6edf9ecf75e7fac7f984d41395457823da44ee43",
+    "bytes": 2694,
+    "title": "Listings",
+    "group": "Companies",
+    "rows": 83,
     "keys": [
       "symbol",
       "listing_date"
@@ -283,18 +317,18 @@
       "category": "VARCHAR"
     },
     "sources": [
-      "core.psx_listing_record"
-    ],
-    "description": "Listings with both a code and an exact day. Many older entries have no symbol. The full register includes all 501 records, including debt issues."
+      "PSX"
+    ]
   },
   {
     "id": "psx_payouts",
-    "title": "Payout announcements",
-    "group": "Stocks",
     "name": "psx_payouts.parquet",
-    "rows": 587,
-    "bytes": 13379,
+    "path": "companies/psx_payouts.parquet",
     "sha256": "500ea6545b8321a9b044a57cb737f83b77cbc94ad4ae8548dce689dcd92a58ea",
+    "bytes": 13379,
+    "title": "Payout announcements",
+    "group": "Companies",
+    "rows": 587,
     "keys": [
       "symbol",
       "announcement_time",
@@ -310,23 +344,55 @@
       "sector": "VARCHAR"
     },
     "sources": [
-      "core.psx_payout_event"
-    ],
-    "description": "Payout terms as printed, with company, sector and closure dates. Announcement times are instants stored in UTC. Convert to Asia/Karachi to read the local time. Several notices can concern one payment."
+      "PSX"
+    ]
   },
   {
-    "id": "index_levels_khistocks",
-    "title": "KHistocks index levels",
-    "group": "Indices",
-    "name": "index_levels_khistocks.parquet",
-    "rows": 40819,
-    "bytes": 1238847,
-    "sha256": "d3e215372777b2b18c2c77ba089a4da8240d2eb6f82569b9e46b6740a0c32759",
+    "id": "psx_other_quotes",
+    "name": "psx_other_quotes.parquet",
+    "path": "supplementary/psx_other_quotes.parquet",
+    "sha256": "afbc3b7a94b368302e83f470fcdcc19e5b2d3f0134c0605f8acab5c2182ceb5c",
+    "bytes": 34520,
+    "title": "Other quotations",
+    "group": "Supplementary data",
+    "rows": 5534,
     "keys": [
+      "symbol",
+      "trading_date"
+    ],
+    "columns": {
+      "symbol": "VARCHAR",
+      "trading_date": "DATE",
+      "category": "VARCHAR",
+      "open": "DOUBLE",
+      "high": "DOUBLE",
+      "low": "DOUBLE",
+      "close": "DOUBLE",
+      "volume": "BIGINT",
+      "provider_average_price": "DOUBLE",
+      "reported_open": "DOUBLE"
+    },
+    "sources": [
+      "PSX",
+      "KHistocks / Business Recorder"
+    ]
+  },
+  {
+    "id": "index_levels",
+    "name": "index_levels.parquet",
+    "path": "markets/index_levels.parquet",
+    "sha256": "01379b5a50518b5553307e378f671f3e60edd34793e72ebdbfe074256666b63c",
+    "bytes": 1566455,
+    "title": "Index levels",
+    "group": "Other markets",
+    "rows": 60325,
+    "keys": [
+      "provider",
       "index_code",
       "observation_date"
     ],
     "columns": {
+      "provider": "VARCHAR",
       "index_code": "VARCHAR",
       "observation_date": "DATE",
       "index_name": "VARCHAR",
@@ -336,49 +402,24 @@
       "close": "DOUBLE",
       "turnover": "DOUBLE",
       "market_cap": "DOUBLE",
-      "traded_value": "DOUBLE"
-    },
-    "sources": [
-      "indices.khistocks_daily_levels"
-    ],
-    "description": "One positive close per index and date after excluding four off-session rows. Identical repeats collapse. Conflicting dates are omitted. High and low are blank if the close falls outside the range. Turnover is in the source units."
-  },
-  {
-    "id": "index_levels_scs",
-    "title": "SCS Trade index levels",
-    "group": "Indices",
-    "name": "index_levels_scs.parquet",
-    "rows": 19506,
-    "bytes": 455992,
-    "sha256": "b22992cdf6c56ebc39e18037728aed8bc25014d14f787df518ab91f8b0a10012",
-    "keys": [
-      "index_code",
-      "observation_date"
-    ],
-    "columns": {
-      "index_code": "VARCHAR",
-      "observation_date": "DATE",
-      "index_name": "VARCHAR",
-      "open": "DOUBLE",
-      "high": "DOUBLE",
-      "low": "DOUBLE",
-      "close": "DOUBLE",
+      "traded_value": "DOUBLE",
       "activity": "DOUBLE",
       "change_points": "DOUBLE"
     },
     "sources": [
-      "indices.scs_daily_levels"
-    ],
-    "description": "A second provider for four indices. Identical repeats collapse and conflicting dates are omitted. Positive closes are retained. Ranges that exclude the close are blank. Use the levels to compute changes over your chosen interval."
+      "KHistocks",
+      "SCS Trade"
+    ]
   },
   {
     "id": "index_members",
-    "title": "Index constituents",
-    "group": "Indices",
     "name": "index_members.parquet",
-    "rows": 2346885,
-    "bytes": 43820924,
+    "path": "markets/index_members.parquet",
     "sha256": "76a552d2dd5881bcb8032de2ddb90c79e9c8cbce104a5bc71d4d636431c3943d",
+    "bytes": 43820924,
+    "title": "Index constituents",
+    "group": "Other markets",
+    "rows": 2346885,
     "keys": [
       "record_id"
     ],
@@ -398,18 +439,18 @@
       "volume": "BIGINT"
     },
     "sources": [
-      "core.psx_index_constituent_observation"
-    ],
-    "description": "Reported membership, shares, weights and market values. Link by record ID. One ISIN can appear under multiple codes. Four malformed identifiers, zero prices and weights outside 0–100% are blank. A report date need not be a trading session."
+      "PSX"
+    ]
   },
   {
     "id": "index_summary",
-    "title": "Index concentration",
-    "group": "Indices",
     "name": "index_summary.parquet",
-    "rows": 26674,
-    "bytes": 876088,
+    "path": "markets/index_summary.parquet",
     "sha256": "6d90e6ed1194e40a432e9dfadc73f7a808ad20a8855dc394d56bec437f9947fb",
+    "bytes": 876088,
+    "title": "Index composition",
+    "group": "Other markets",
+    "rows": 26674,
     "keys": [
       "index_name",
       "snapshot_date"
@@ -426,132 +467,18 @@
       "total_free_float_value": "DOUBLE"
     },
     "sources": [
-      "strict.psx_index_snapshot_aggregate_feature_v1"
-    ],
-    "description": "Observed snapshots whose reported weights sum to 95–105%. Includes breadth, concentration, the largest weights and total free float value. Empty and conflicting reports are omitted."
-  },
-  {
-    "id": "psx_futures",
-    "title": "Futures open interest",
-    "group": "Futures",
-    "name": "psx_futures.parquet",
-    "rows": 347306,
-    "bytes": 5505469,
-    "sha256": "347d131ee0721f4affa37105b663c9cfb21f063ad47a806dab26df7573668915",
-    "keys": [
-      "record_id"
-    ],
-    "columns": {
-      "record_id": "INTEGER",
-      "request_date": "DATE",
-      "contract_code": "VARCHAR",
-      "category": "VARCHAR",
-      "open_interest_contracts": "BIGINT",
-      "open_interest_volume": "BIGINT",
-      "open_interest_value": "BIGINT",
-      "free_float_volume": "BIGINT",
-      "free_float_percent": "DOUBLE"
-    },
-    "sources": [
-      "core.psx_futures_oi_observation"
-    ],
-    "description": "Restored contract codes, open interest and free float by report date. Different rows can share a code and date. Use record ID to join the indicators. The 2,812 codes can recur over time."
-  },
-  {
-    "id": "psx_futures_indicators",
-    "title": "Futures indicators",
-    "group": "Futures",
-    "name": "psx_futures_indicators.parquet",
-    "rows": 347306,
-    "bytes": 9557392,
-    "sha256": "d5ab864a5e327930f495dbbbc403d6311227cb6571dc1ac187f07a4dfa808ef3",
-    "keys": [
-      "record_id"
-    ],
-    "columns": {
-      "record_id": "INTEGER",
-      "request_date": "DATE",
-      "contract_code": "VARCHAR",
-      "log_contracts": "DOUBLE",
-      "contract_change": "DOUBLE",
-      "contract_change_ratio": "DOUBLE",
-      "log_volume": "DOUBLE",
-      "log_value": "DOUBLE",
-      "volume_per_contract": "DOUBLE",
-      "contract_rank": "DOUBLE"
-    },
-    "sources": [
-      "strict.psx_futures_oi_feature_v1"
-    ],
-    "description": "Changes, logarithms, volume per contract and contract rank by record ID. Changes use the previous available report. Two reports dated on closed days repeat a previous session."
-  },
-  {
-    "id": "pmex_daily",
-    "title": "PMEX quotations",
-    "group": "Commodities",
-    "name": "pmex_daily.parquet",
-    "rows": 646412,
-    "bytes": 12862749,
-    "sha256": "84b2e32938e438092b15f8b6e13eae4b0bd0b3b14f7593a324913e0f0f199459",
-    "keys": [
-      "quote_id"
-    ],
-    "columns": {
-      "quote_id": "INTEGER",
-      "posted_date": "DATE",
-      "contract_code": "VARCHAR",
-      "open": "DECIMAL(38,12)",
-      "high": "DECIMAL(38,12)",
-      "low": "DECIMAL(38,12)",
-      "close": "DECIMAL(38,12)",
-      "traded_volume": "DECIMAL(38,12)",
-      "settlement_price": "DECIMAL(38,12)",
-      "conversion_rate": "DECIMAL(38,12)"
-    },
-    "sources": [
-      "core.pmex_source_post_date_eod"
-    ],
-    "description": "Use quote ID because contracts for different delivery months can share a code and posting date. All-zero inactive price blocks are blank. Other reported values, including unusual lows, remain. Reporting conventions change in late 2020."
-  },
-  {
-    "id": "pmex_indicators",
-    "title": "PMEX indicators",
-    "group": "Commodities",
-    "name": "pmex_indicators.parquet",
-    "rows": 646412,
-    "bytes": 10051144,
-    "sha256": "b530890a491b976a8599c267fe11b559bdcf2a722e5107097c2622e968de109c",
-    "keys": [
-      "quote_id"
-    ],
-    "columns": {
-      "quote_id": "INTEGER",
-      "posted_date": "DATE",
-      "contract_code": "VARCHAR",
-      "log_return_1": "DOUBLE",
-      "log_return_5": "DOUBLE",
-      "log_return_20": "DOUBLE",
-      "volatility_20": "DOUBLE",
-      "true_range": "DOUBLE",
-      "average_true_range_14": "DOUBLE",
-      "close_position": "DOUBLE",
-      "log_volume": "DOUBLE",
-      "no_trade_share_20": "DOUBLE",
-      "settlement_gap_ratio": "DOUBLE"
-    },
-    "sources": [
-      "strict.pmex_reported_string_feature_v1"
-    ],
-    "description": "Returns, volatility, range, volume and settlement measures by quote ID. A repeated code can refer to distinct expiries. On some early inactive rows the one-period return uses the opening price as the prior settlement."
+      "PSX"
+    ]
   },
   {
     "id": "kibor",
-    "title": "KIBOR by term",
-    "group": "Interest rates",
     "name": "kibor.parquet",
-    "rows": 45052,
-    "bytes": 249329,
+    "path": "markets/kibor.parquet",
     "sha256": "259463741b992abb533e78b15f2fcd1368df13a2f3d834672ca60427fa499984",
+    "bytes": 249329,
+    "title": "Karachi interbank offered rates",
+    "group": "Other markets",
+    "rows": 45052,
     "keys": [
       "observation_date",
       "tenor_unit",
@@ -567,41 +494,152 @@
       "bid_offer_spread": "DOUBLE"
     },
     "sources": [
-      "core.sbp_kibor_fixing",
-      "strict.sbp_kibor_row_feature_v1"
-    ],
-    "description": "Bid, offer, midpoint and spread in the scale printed by the provider. One copy per term and date. Eight crossed quotations are excluded and 66 repeated rows are omitted. The full archive retains those source values."
+      "SBP"
+    ]
   },
   {
-    "id": "kibor_spreads",
-    "title": "KIBOR term spreads",
-    "group": "Interest rates",
-    "name": "kibor_spreads.parquet",
-    "rows": 5364,
-    "bytes": 35296,
-    "sha256": "52e532ff97524e89231858f7dfa993bc23bfec44efd34105d2f8ec4e0b45ce61",
+    "id": "pmex",
+    "name": "pmex.parquet",
+    "path": "markets/pmex.parquet",
+    "sha256": "a837f5674f04586334dc668636149c30195fa09f0d0706bb83e1088a7b332584",
+    "bytes": 20712383,
+    "title": "PMEX contracts",
+    "group": "Other markets",
+    "rows": 646412,
     "keys": [
-      "observation_date"
+      "quote_id"
     ],
     "columns": {
-      "observation_date": "DATE",
-      "spread_12m_1m": "DOUBLE",
-      "spread_3m_1w": "DOUBLE"
+      "quote_id": "INTEGER",
+      "posted_date": "DATE",
+      "contract_code": "VARCHAR",
+      "open": "DECIMAL(38,12)",
+      "high": "DECIMAL(38,12)",
+      "low": "DECIMAL(38,12)",
+      "close": "DECIMAL(38,12)",
+      "traded_volume": "DECIMAL(38,12)",
+      "settlement_price": "DECIMAL(38,12)",
+      "conversion_rate": "DECIMAL(38,12)",
+      "log_return_1": "DOUBLE",
+      "log_return_5": "DOUBLE",
+      "log_return_20": "DOUBLE",
+      "volatility_20": "DOUBLE",
+      "true_range": "DOUBLE",
+      "average_true_range_14": "DOUBLE",
+      "close_position": "DOUBLE",
+      "log_volume": "DOUBLE",
+      "no_trade_share_20": "DOUBLE",
+      "settlement_gap_ratio": "DOUBLE"
     },
     "sources": [
-      "core.sbp_kibor_fixing",
-      "strict.sbp_kibor_row_feature_v1"
+      "PMEX"
+    ]
+  },
+  {
+    "id": "psx_futures",
+    "name": "psx_futures.parquet",
+    "path": "markets/psx_futures.parquet",
+    "sha256": "e32c27bc37f10a1f4b8ba0b89a6588ea2d33f7760d14039103600639a0ff04f6",
+    "bytes": 13789400,
+    "title": "PSX futures",
+    "group": "Other markets",
+    "rows": 347306,
+    "keys": [
+      "record_id"
     ],
-    "description": "Differences between midpoints on the same report date. One year counts as 12 months. A spread is blank if a required quote was excluded. The 12-month minus one-month spread is missing on two dates."
+    "columns": {
+      "record_id": "INTEGER",
+      "request_date": "DATE",
+      "contract_code": "VARCHAR",
+      "category": "VARCHAR",
+      "open_interest_contracts": "BIGINT",
+      "open_interest_volume": "BIGINT",
+      "open_interest_value": "BIGINT",
+      "free_float_volume": "BIGINT",
+      "free_float_percent": "DOUBLE",
+      "log_contracts": "DOUBLE",
+      "contract_change": "DOUBLE",
+      "contract_change_ratio": "DOUBLE",
+      "log_volume": "DOUBLE",
+      "log_value": "DOUBLE",
+      "volume_per_contract": "DOUBLE",
+      "contract_rank": "DOUBLE"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_index_futures",
+    "name": "psx_index_futures.parquet",
+    "path": "markets/psx_index_futures.parquet",
+    "sha256": "5a1863b23b523a9c117f333731ff70daf080cbbdd81839c32051669d4c52c385",
+    "bytes": 2628,
+    "title": "KSE-30 index futures prices",
+    "group": "Other markets",
+    "rows": 37,
+    "keys": [
+      "contract_code",
+      "trading_date"
+    ],
+    "columns": {
+      "contract_code": "VARCHAR",
+      "trading_date": "DATE",
+      "open": "DOUBLE",
+      "high": "DOUBLE",
+      "low": "DOUBLE",
+      "close": "DOUBLE",
+      "volume": "BIGINT",
+      "reference_price": "DOUBLE",
+      "printed_name": "VARCHAR",
+      "sector_code": "VARCHAR"
+    },
+    "sources": [
+      "PSX"
+    ]
+  },
+  {
+    "id": "psx_debt",
+    "name": "psx_debt.parquet",
+    "path": "markets/psx_debt.parquet",
+    "sha256": "29285a680e2ead6dd3725503c630c4dd2a24d754d4fe1e4c1efbbb5742a7bf73",
+    "bytes": 22886,
+    "title": "PSX debt quotations",
+    "group": "Other markets",
+    "rows": 17077,
+    "keys": [
+      "symbol",
+      "trading_date"
+    ],
+    "columns": {
+      "symbol": "VARCHAR",
+      "trading_date": "DATE",
+      "category": "VARCHAR",
+      "open": "DOUBLE",
+      "high": "DOUBLE",
+      "low": "DOUBLE",
+      "close": "DOUBLE",
+      "volume": "BIGINT",
+      "provider_average_price": "DOUBLE",
+      "reported_open": "DOUBLE",
+      "printed_name": "VARCHAR",
+      "sector_code": "VARCHAR",
+      "reference_price": "DOUBLE"
+    },
+    "sources": [
+      "PSX",
+      "KHistocks / Business Recorder"
+    ]
   },
   {
     "id": "sbp_bill_auctions",
-    "title": "Treasury bill auctions",
-    "group": "Government debt",
     "name": "sbp_bill_auctions.parquet",
-    "rows": 734,
-    "bytes": 25407,
+    "path": "markets/sbp_bill_auctions.parquet",
     "sha256": "18e7cf21a47d9924f7ed314ec2d979ce7e9640766e385aaed78d25a4a376d9e1",
+    "bytes": 25407,
+    "title": "Treasury bill auctions",
+    "group": "Other markets",
+    "rows": 734,
     "keys": [
       "observation_id"
     ],
@@ -617,18 +655,18 @@
       "weighted_average_yield_12_month": "DOUBLE"
     },
     "sources": [
-      "core.sbp_government_auction_observation"
-    ],
-    "description": "Auction proceeds and weighted average yields by term. Uses verified event dates. Each observation is a summary, so its proceeds should never be added to the detailed results."
+      "SBP"
+    ]
   },
   {
     "id": "sbp_bill_tenors",
-    "title": "Treasury bill results by term",
-    "group": "Government debt",
     "name": "sbp_bill_tenors.parquet",
-    "rows": 1005,
-    "bytes": 81338,
+    "path": "markets/sbp_bill_tenors.parquet",
     "sha256": "3d5b434fa51fcede9b199d4807084b74b6b721ec891832e218a0b1d6c01f25a7",
+    "bytes": 81338,
+    "title": "Treasury bill terms",
+    "group": "Other markets",
+    "rows": 1005,
     "keys": [
       "observation_id"
     ],
@@ -657,18 +695,18 @@
       "target_scope": "VARCHAR"
     },
     "sources": [
-      "core.sbp_government_auction_observation"
-    ],
-    "description": "Amounts, prices and yields for each maturity on a dated auction. A combined target repeats across tenors. Use target scope before adding figures. A rejected bid or the absence of bids can leave a yield blank."
+      "SBP"
+    ]
   },
   {
-    "id": "sbp_bond_securities",
-    "title": "Investment bonds by security",
-    "group": "Government debt",
-    "name": "sbp_bond_securities.parquet",
+    "id": "sbp_bonds",
+    "name": "sbp_bonds.parquet",
+    "path": "markets/sbp_bonds.parquet",
+    "sha256": "e8206c9a37437b345f8efc13a0ad7d19674d08496a71d06e5f8f90dd5104bdab",
+    "bytes": 16998,
+    "title": "Pakistan investment bonds",
+    "group": "Other markets",
     "rows": 127,
-    "bytes": 15453,
-    "sha256": "07fa6e0b0840b24736084910f9eeab07b640cc236fdf12078336a7f718fc2c03",
     "keys": [
       "observation_id"
     ],
@@ -697,48 +735,24 @@
       "short_sale_accepted_face_pkr_m": "DOUBLE",
       "short_sale_accepted_proceeds_pkr_m": "DOUBLE",
       "total_accepted_face_pkr_m": "DOUBLE",
-      "total_accepted_proceeds_pkr_m": "DOUBLE"
+      "total_accepted_proceeds_pkr_m": "DOUBLE",
+      "tenor_observation_id": "VARCHAR",
+      "tenor_weighted_average_yield": "DOUBLE",
+      "tenor_accepted_face_pkr_m": "DOUBLE"
     },
     "sources": [
-      "core.sbp_government_auction_observation"
-    ],
-    "description": "Dated results by security, including issue, settlement and maturity dates, coupon, prices and accepted amounts. This report overlaps the bond term summary. The two sources can disagree."
-  },
-  {
-    "id": "sbp_bond_tenors",
-    "title": "Investment bonds by term",
-    "group": "Government debt",
-    "name": "sbp_bond_tenors.parquet",
-    "rows": 127,
-    "bytes": 4369,
-    "sha256": "b16f0724b996a98e1aa1d0b9f05f862d3901b5baaabc02efd9d0f398674a6bb2",
-    "keys": [
-      "observation_id"
-    ],
-    "columns": {
-      "observation_id": "VARCHAR",
-      "event_id": "VARCHAR",
-      "auction_date": "DATE",
-      "settlement_date": "DATE",
-      "tenor_months": "BIGINT",
-      "coupon_structure": "VARCHAR",
-      "coupon_rate": "DOUBLE",
-      "weighted_average_yield": "DOUBLE",
-      "accepted_face_pkr_m": "DOUBLE"
-    },
-    "sources": [
-      "core.sbp_government_auction_observation"
-    ],
-    "description": "Reported term totals for bond events with established auction dates. Keep these separate from security-level figures. Of 127 paired records, 18 differ on weighted yield and one on accepted face value."
+      "SBP"
+    ]
   },
   {
     "id": "sbp_macro",
-    "title": "Economic observations",
-    "group": "Economy",
     "name": "sbp_macro.parquet",
+    "path": "markets/sbp_macro.parquet",
+    "sha256": "58ad5f346a53b6d901c7bcd515a42664481436c0c34362ad275fe539b69f8ac4",
+    "bytes": 366498,
+    "title": "Economic indicators",
+    "group": "Other markets",
     "rows": 9897,
-    "bytes": 114656,
-    "sha256": "a1c88aca21c0af299f82dadcc7bc8dbd762beb4e8bca532a54f10f78c2c5fed7",
     "keys": [
       "series_row_id"
     ],
@@ -751,30 +765,7 @@
       "frequency": "VARCHAR",
       "unit": "VARCHAR",
       "scale_exponent": "INTEGER",
-      "value": "DECIMAL(38,12)"
-    },
-    "sources": [
-      "core.sbp_macro_observation_snapshot"
-    ],
-    "description": "Reported values by series and period. Keep definition ID when joining across changes in units or frequency. Multiply by ten raised to the scale exponent for base units. Historical values may have been revised."
-  },
-  {
-    "id": "sbp_macro_indicators",
-    "title": "Economic indicators",
-    "group": "Economy",
-    "name": "sbp_macro_indicators.parquet",
-    "rows": 9897,
-    "bytes": 305923,
-    "sha256": "690b3ecdfde2c9bc9ad5df1fb5b4712a4e888317e1d0d3bea89dd4269b79d11b",
-    "keys": [
-      "series_row_id"
-    ],
-    "columns": {
-      "series_row_id": "INTEGER",
-      "series_id": "VARCHAR",
-      "definition_id": "VARCHAR",
-      "period_start": "DATE",
-      "period_end_exclusive": "DATE",
+      "value": "DECIMAL(38,12)",
       "days_since_previous": "INTEGER",
       "value_change": "DOUBLE",
       "change_ratio": "DOUBLE",
@@ -782,18 +773,18 @@
       "standard_deviation_12": "DOUBLE"
     },
     "sources": [
-      "strict.sbp_macro_feature_v1"
-    ],
-    "description": "Changes, growth ratios, trailing standard deviations and standardised values. Join to observations by series row ID. Earlier observations may use different measurement definitions."
+      "SBP"
+    ]
   },
   {
     "id": "sbp_macro_releases",
-    "title": "Monthly bulletin observations",
-    "group": "Economy",
     "name": "sbp_macro_releases.parquet",
-    "rows": 3564,
-    "bytes": 10833,
+    "path": "markets/sbp_macro_releases.parquet",
     "sha256": "35928a9801afcc74aa1cd9059276f11351e5de6f375a23b547701f66e891c657",
+    "bytes": 10833,
+    "title": "Monthly statistical bulletins",
+    "group": "Other markets",
+    "rows": 3564,
     "keys": [
       "series_id",
       "period_start",
@@ -810,8 +801,7 @@
       "previous_value": "DECIMAL(38,12)"
     },
     "sources": [
-      "core.sbp_macro_release_labelled_snapshot"
-    ],
-    "description": "Monthly values and the previous published value for each period, keyed by issue date. The issue date identifies the bulletin. It does not establish when every underlying figure was first available."
+      "SBP"
+    ]
   }
 ]
